@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具详情 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="tool-detail">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="tools.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回工具列表</a>
+
+      <section class="panel detail-hero">
+        <div class="detail-hero-top">
+          <div class="detail-identity">
+            <span class="detail-ico"><svg class="icon" aria-hidden="true"><use href="#i-wrench"></use></svg></span>
+            <div>
+              <div class="detail-name">
+                订单查询 API
+                <span class="badge badge-success">已启用</span>
+                <span class="badge badge-outline no-dot">HTTP API</span>
+              </div>
+              <p class="detail-desc">根据订单号查询订单状态、承运商与预计送达时间。</p>
+              <div class="detail-meta">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>get_order_status</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>创建者 admin</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>更新于 2026-12-16 15:20</span>
+              </div>
+            </div>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="tool-create.html"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑</a>
+            <button type="button" class="btn btn-secondary" data-loading data-toast="已禁用「订单查询 API」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg>禁用</button>
+            <button type="button" class="icon-btn" title="删除工具" aria-label="删除工具" data-confirm="删除后引用该工具的 Agent 将无法调用，且不可恢复。" data-confirm-title="删除工具" data-confirm-sub="订单查询 API" data-confirm-done="已删除工具「订单查询 API」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics mt-16 mb-16" aria-label="工具指标">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg>近 7 天调用</div>
+          <div class="metric-value">8,420</div>
+          <div class="metric-meta"><span class="delta up">+14.2%</span><span>较上周</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>成功率</div>
+          <div class="metric-value">99.2<small>%</small></div>
+          <div class="metric-meta"><span class="delta up">+0.3%</span><span>较上周</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>平均延迟</div>
+          <div class="metric-value">148<small>ms</small></div>
+          <div class="metric-meta"><span class="delta up">-12ms</span><span>较上周</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-bot"></use></svg>关联 Agent</div>
+          <div class="metric-value">4</div>
+          <div class="metric-meta"><span>智能客服 · 工单处理等</span></div>
+        </div>
+      </section>
+
+      <div class="grid-2-1 mb-16">
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">工具配置</div>
+            <a class="text-action" href="tool-create.html">编辑配置</a>
+          </div>
+          <div class="panel-body">
+            <dl class="kv">
+              <dt>请求方法</dt>
+              <dd><span class="tag">POST</span></dd>
+              <dt>请求地址</dt>
+              <dd class="mono">https://api.example.com/v1/orders/{{order_id}}</dd>
+              <dt>请求头</dt>
+              <dd><span class="tag-row"><span class="tag">Authorization: Bearer ••••••</span><span class="tag">Content-Type: application/json</span></span></dd>
+              <dt>超时时间</dt>
+              <dd class="num">5,000 ms</dd>
+              <dt>鉴权方式</dt>
+              <dd>Bearer Token（环境变量 ORDER_API_KEY）</dd>
+            </dl>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">调用质量</div>
+          </div>
+          <div class="panel-body">
+            <div class="meter-row mb-12">
+              <span class="meter-label">成功率</span>
+              <div class="progress"><div class="progress-bar teal w-99"></div></div>
+              <span class="meter-value">99.2%</span>
+            </div>
+            <div class="meter-row mb-12">
+              <span class="meter-label">超时率</span>
+              <div class="progress"><div class="progress-bar w-1"></div></div>
+              <span class="meter-value">0.5%</span>
+            </div>
+            <div class="meter-row mb-16">
+              <span class="meter-label">参数错误</span>
+              <div class="progress"><div class="progress-bar ochre w-1"></div></div>
+              <span class="meter-value">0.3%</span>
+            </div>
+            <dl class="kv">
+              <dt>最近测试</dt>
+              <dd>2026-12-18 14:10 · 成功 · 148 ms</dd>
+              <dt>最近错误</dt>
+              <dd>2026-12-15 09:42 · 参数缺少 order_id</dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">Function Calling 定义</div>
+              <div class="panel-sub">Agent 调用工具时使用的参数 Schema</div>
+            </div>
+            <button type="button" class="text-action" data-copy='{"name":"get_order_status"}'><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg>复制</button>
+          </div>
+          <div class="panel-body">
+            <pre class="code-block">{
+  "name": "get_order_status",
+  "description": "根据订单号查询订单状态、承运商与预计送达时间",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "订单编号，例如 20261218001"
+      }
+    },
+    "required": ["order_id"]
+  }
+}</pre>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">在线测试</div>
+              <div class="panel-sub">输入 JSON 参数并执行</div>
+            </div>
+            <span class="badge badge-info no-dot">tool:test</span>
+          </div>
+          <div class="panel-body">
+            <div class="field mb-12">
+              <label for="tool-detail-input">调用参数（JSON）</label>
+              <textarea class="textarea input-mono min-h-96" id="tool-detail-input">{
+  "order_id": "20261218001"
+}</textarea>
+            </div>
+            <div class="field">
+              <span class="field-label">执行结果</span>
+              <pre class="result-box" id="tool-detail-result" data-tool-result>{
+  "success": true,
+  "output": {
+    "order_id": "20261218001",
+    "status": "shipped",
+    "carrier": "顺丰速运",
+    "estimated_delivery": "2026-12-20"
+  },
+  "latency_ms": 148
+}</pre>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" data-tool-run data-tool-result="#tool-detail-result"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>执行测试</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

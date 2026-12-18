@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对话测试 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="agent-test">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="agent-detail.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回 Agent 详情</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">对话测试 · 智能客服 Agent</h1>
+          <p class="page-desc">在发布前验证 Prompt、知识库检索与工具调用的实际效果。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-secondary" data-chat-clear><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>清空会话</button>
+          <a class="btn btn-secondary" href="agent-versions.html">版本历史</a>
+          <button type="button" class="btn btn-primary" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>发布版本</button>
+        </div>
+      </div>
+
+      <div class="chat-layout" data-chat>
+        <aside class="chat-side">
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">测试配置</div>
+            </div>
+            <div class="panel-body">
+              <dl class="kv">
+                <dt>版本</dt>
+                <dd class="num">v1.2 <span class="badge badge-info no-dot">运行中</span></dd>
+                <dt>模型</dt>
+                <dd>GPT-4o</dd>
+                <dt>Temperature</dt>
+                <dd class="num">0.7</dd>
+                <dt>知识库</dt>
+                <dd>2 个 · hybrid · Top 5</dd>
+                <dt>工具</dt>
+                <dd>3 个</dd>
+                <dt>最大轮数</dt>
+                <dd class="num">20</dd>
+              </dl>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">本次会话</div>
+            </div>
+            <div class="panel-body">
+              <div class="stat-inline mb-8"><span class="value">2,860</span><span class="label">Token 消耗</span></div>
+              <div class="stat-inline mb-8"><span class="value">3.4s</span><span class="label">累计耗时</span></div>
+              <div class="stat-inline mb-8"><span class="value">3</span><span class="label">检索命中分段</span></div>
+              <div class="stat-inline"><span class="value">2</span><span class="label">工具调用</span></div>
+            </div>
+          </section>
+
+          <div class="banner">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+            <span>对话测试为前端 Mock 交互，不会产生真实模型调用，也不会写入对话日志。</span>
+          </div>
+        </aside>
+
+        <section class="panel chat-shell">
+          <div class="chat-top">
+            <div class="chat-top-title">
+              <span class="avatar avatar-sm">客</span>
+              <span>智能客服 Agent <span class="chat-top-meta">· GPT-4o · 温度 0.7</span></span>
+            </div>
+            <span class="badge badge-success">调试中</span>
+          </div>
+
+          <div class="chat-log" data-chat-log>
+            <div class="msg msg-assistant">
+              <span class="msg-avatar">辰</span>
+              <div class="msg-body">
+                <div class="msg-meta">辰光 Agent · 14:32</div>
+                <div class="bubble">你好！我是智能客服，有什么可以帮助你的吗？</div>
+              </div>
+            </div>
+
+            <div class="msg msg-user">
+              <span class="msg-avatar">我</span>
+              <div class="msg-body">
+                <div class="msg-meta">14:32</div>
+                <div class="bubble">你好，我想了解一下企业版套餐的价格和包含的功能。</div>
+              </div>
+            </div>
+
+            <div class="msg msg-assistant">
+              <span class="msg-avatar">辰</span>
+              <div class="msg-body">
+                <div class="msg-meta">辰光 Agent · 14:33</div>
+                <div class="bubble">企业版套餐为 ¥1,999/月，包含 10 个 Agent、50 万次月度调用、专属技术支持与 SLA 保障。
+
+根据《产品手册 2026》第 3.2 节，年度付费可享 8 折优惠。</div>
+                <div class="msg-refs">
+                  <span class="msg-ref"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>产品手册 2026 · 第 3.2 节「企业版套餐」· 相似度 0.92</span>
+                  <span class="msg-ref"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>技术支持 FAQ · 计费与优惠 · 相似度 0.81</span>
+                </div>
+                <div class="msg-tools">
+                  <span class="tag">知识库检索 312ms</span>
+                  <span class="tag">订单查询 API 148ms</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="msg msg-user">
+              <span class="msg-avatar">我</span>
+              <div class="msg-body">
+                <div class="msg-meta">14:34</div>
+                <div class="bubble">帮我查一下订单 20261218001 的状态</div>
+              </div>
+            </div>
+
+            <div class="msg msg-assistant">
+              <span class="msg-avatar">辰</span>
+              <div class="msg-body">
+                <div class="msg-meta">辰光 Agent · 14:34</div>
+                <div class="bubble">订单 20261218001 当前状态为「已发货」，承运商：顺丰速运，预计 12 月 20 日送达。如需修改收货地址，我可以为你创建工单。</div>
+                <div class="msg-tools">
+                  <span class="tag">订单查询 API 148ms</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-composer">
+            <div class="suggested-row">
+              <button type="button" class="suggest-chip" data-suggest="企业版和旗舰版有什么区别？">企业版和旗舰版有什么区别？</button>
+              <button type="button" class="suggest-chip" data-suggest="如何联系技术支持？">如何联系技术支持？</button>
+              <button type="button" class="suggest-chip" data-suggest="可以开具增值税专用发票吗？">可以开具增值税专用发票吗？</button>
+            </div>
+            <form class="composer-box" data-chat-form data-reply="企业版与旗舰版的主要区别在于 Agent 数量与调用额度：旗舰版包含 30 个 Agent、200 万次月度调用，并提供专属客户成功经理。你可以参考《产品手册 2026》第 3.3 节的版本对比表。">
+              <textarea rows="1" placeholder="输入测试消息，Enter 发送，Shift + Enter 换行" aria-label="测试消息"></textarea>
+              <button type="submit" class="composer-send" aria-label="发送"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></button>
+            </form>
+            <div class="composer-hint">
+              <span>回答由 Mock 规则生成，仅用于原型演示</span>
+              <span class="num">0 / 2000</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="publish-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="publish-title">发布新版本</div>
+        <div class="modal-sub">将当前配置保存为版本快照</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="test-changelog">变更说明 <span class="req">*</span></label>
+        <textarea class="textarea" id="test-changelog" placeholder="例如：根据测试结果调整欢迎语"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+      <button type="button" class="btn btn-primary" data-modal-close data-toast="已发布版本 v1.3（原型演示）">确认发布</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

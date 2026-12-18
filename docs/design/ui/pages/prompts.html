@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prompt 管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="prompts">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">Prompt 管理</h1>
+          <p class="page-desc">工程化管理提示词模板：变量定义、版本发布与回滚，让提示词可复用、可追溯。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-primary" href="prompt-create.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建 Prompt
+          </a>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="Prompt 概览">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>Prompt 总数</div>
+          <div class="metric-value">24</div>
+          <div class="metric-meta"><span>覆盖 6 个分类</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>已发布</div>
+          <div class="metric-value">19</div>
+          <div class="metric-meta"><span>5 个草稿待发布</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg>累计使用次数</div>
+          <div class="metric-value">45,678</div>
+          <div class="metric-meta"><span class="delta up">+8.2%</span><span>较上周</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>本周新增</div>
+          <div class="metric-value">3</div>
+          <div class="metric-meta"><span>较上周 +2</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Prompt 列表</div>
+          <span class="muted small">共 24 个 Prompt</span>
+        </div>
+        <div class="panel-body flush-bottom">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input type="search" placeholder="搜索名称、描述或正文关键词…" data-filter-target="#prompts-table" aria-label="搜索 Prompt">
+            </div>
+            <select class="filter-select" data-filter-target="#prompts-table" data-filter-key="category" aria-label="分类筛选">
+              <option value="">全部分类</option>
+              <option value="customer_service">客服</option>
+              <option value="coding">开发</option>
+              <option value="marketing">营销</option>
+              <option value="writing">写作</option>
+              <option value="analysis">分析</option>
+              <option value="general">通用</option>
+            </select>
+            <select class="filter-select" data-filter-target="#prompts-table" data-filter-key="status" aria-label="状态筛选">
+              <option value="">全部状态</option>
+              <option value="published">已发布</option>
+              <option value="draft">草稿</option>
+            </select>
+            <span class="grow"></span>
+            <button type="button" class="btn btn-secondary btn-sm" data-toast="已导出 Prompt 列表（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>导出</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="prompts-table">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>分类</th>
+                <th>标签</th>
+                <th>当前版本</th>
+                <th>状态</th>
+                <th class="right">变量数</th>
+                <th>创建者</th>
+                <th class="right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-category="customer_service" data-status="published">
+                <td><a class="cell-main" href="prompt-create.html"><span>客服问候模板<span class="cell-sub">通用客服开场白与身份说明</span></span></a></td>
+                <td><span class="badge badge-info no-dot">客服</span></td>
+                <td><span class="tag-row"><span class="tag">客服</span><span class="tag">开场白</span></span></td>
+                <td class="num">v3</td>
+                <td><span class="badge badge-success">已发布</span></td>
+                <td class="right num">3</td>
+                <td>admin</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="prompt-create.html" title="编辑" aria-label="编辑 Prompt"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <a class="icon-btn" href="prompt-versions.html" title="版本历史" aria-label="版本历史"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布 Prompt" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除 Prompt" data-confirm="删除后将同时移除该 Prompt 的全部版本快照，且不可恢复。" data-confirm-title="删除 Prompt" data-confirm-sub="客服问候模板" data-confirm-done="已删除「客服问候模板」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-category="customer_service" data-status="published">
+                <td><a class="cell-main" href="prompt-create.html"><span>售后处理话术<span class="cell-sub">处理退换货与投诉的标准流程</span></span></a></td>
+                <td><span class="badge badge-info no-dot">客服</span></td>
+                <td><span class="tag-row"><span class="tag">售后</span><span class="tag">投诉</span></span></td>
+                <td class="num">v2</td>
+                <td><span class="badge badge-success">已发布</span></td>
+                <td class="right num">4</td>
+                <td>operator</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="prompt-create.html" title="编辑" aria-label="编辑 Prompt"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <a class="icon-btn" href="prompt-versions.html" title="版本历史" aria-label="版本历史"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布 Prompt" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除 Prompt" data-confirm="删除后将同时移除该 Prompt 的全部版本快照，且不可恢复。" data-confirm-title="删除 Prompt" data-confirm-sub="售后处理话术" data-confirm-done="已删除「售后处理话术」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-category="coding" data-status="published">
+                <td><a class="cell-main" href="prompt-create.html"><span>代码审查清单<span class="cell-sub">检查代码质量、安全与性能问题</span></span></a></td>
+                <td><span class="badge badge-info no-dot">开发</span></td>
+                <td><span class="tag-row"><span class="tag">代码</span><span class="tag">安全</span></span></td>
+                <td class="num">v4</td>
+                <td><span class="badge badge-success">已发布</span></td>
+                <td class="right num">5</td>
+                <td>admin</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="prompt-create.html" title="编辑" aria-label="编辑 Prompt"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <a class="icon-btn" href="prompt-versions.html" title="版本历史" aria-label="版本历史"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布 Prompt" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除 Prompt" data-confirm="删除后将同时移除该 Prompt 的全部版本快照，且不可恢复。" data-confirm-title="删除 Prompt" data-confirm-sub="代码审查清单" data-confirm-done="已删除「代码审查清单」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-category="coding" data-status="published">
+                <td><a class="cell-main" href="prompt-create.html"><span>SQL 生成模板<span class="cell-sub">将自然语言需求转换为 SQL 查询</span></span></a></td>
+                <td><span class="badge badge-info no-dot">开发</span></td>
+                <td><span class="tag-row"><span class="tag">SQL</span><span class="tag">数据</span></span></td>
+                <td class="num">v2</td>
+                <td><span class="badge badge-success">已发布</span></td>
+                <td class="right num">3</td>
+                <td>admin</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="prompt-create.html" title="编辑" aria-label="编辑 Prompt"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <a class="icon-btn" href="prompt-versions.html" title="版本历史" aria-label="版本历史"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布 Prompt" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除 Prompt" data-confirm="删除后将同时移除该 Prompt 的全部版本快照，且不可恢复。" data-confirm-title="删除 Prompt" data-confirm-sub="SQL 生成模板" data-confirm-done="已删除「SQL 生成模板」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-category="marketing" data-status="draft">
+                <td><a class="cell-main" href="prompt-create.html"><span>营销文案生成<span class="cell-sub">生成产品卖点与推广文案</span></span></a></td>
+                <td><span class="badge badge-info no-dot">营销</span></td>
+                <td><span class="tag-row"><span class="tag">文案</span><span class="tag">营销</span></span></td>
+                <td class="num">v1</td>
+                <td><span class="badge badge-outline no-dot">草稿</span></td>
+                <td class="right num">4</td>
+                <td>operator</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="prompt-create.html" title="编辑" aria-label="编辑 Prompt"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <a class="icon-btn" href="prompt-versions.html" title="版本历史" aria-label="版本历史"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布 Prompt" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除 Prompt" data-confirm="删除后将同时移除该 Prompt 的全部版本快照，且不可恢复。" data-confirm-title="删除 Prompt" data-confirm-sub="营销文案生成" data-confirm-done="已删除「营销文案生成」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-category="writing" data-status="published">
+                <td><a class="cell-main" href="prompt-create.html"><span>会议纪要整理<span class="cell-sub">将会议记录整理为结构化纪要</span></span></a></td>
+                <td><span class="badge badge-info no-dot">写作</span></td>
+                <td><span class="tag-row"><span class="tag">纪要</span><span class="tag">总结</span></span></td>
+                <td class="num">v2</td>
+                <td><span class="badge badge-success">已发布</span></td>
+                <td class="right num">2</td>
+                <td>operator</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="prompt-create.html" title="编辑" aria-label="编辑 Prompt"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <a class="icon-btn" href="prompt-versions.html" title="版本历史" aria-label="版本历史"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布 Prompt" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除 Prompt" data-confirm="删除后将同时移除该 Prompt 的全部版本快照，且不可恢复。" data-confirm-title="删除 Prompt" data-confirm-sub="会议纪要整理" data-confirm-done="已删除「会议纪要整理」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-category="analysis" data-status="draft">
+                <td><a class="cell-main" href="prompt-create.html"><span>数据洞察报告<span class="cell-sub">基于指标数据输出分析结论</span></span></a></td>
+                <td><span class="badge badge-info no-dot">分析</span></td>
+                <td><span class="tag-row"><span class="tag">分析</span><span class="tag">报告</span></span></td>
+                <td class="num">v1</td>
+                <td><span class="badge badge-outline no-dot">草稿</span></td>
+                <td class="right num">3</td>
+                <td>admin</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="prompt-create.html" title="编辑" aria-label="编辑 Prompt"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <a class="icon-btn" href="prompt-versions.html" title="版本历史" aria-label="版本历史"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布 Prompt" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除 Prompt" data-confirm="删除后将同时移除该 Prompt 的全部版本快照，且不可恢复。" data-confirm-title="删除 Prompt" data-confirm-sub="数据洞察报告" data-confirm-done="已删除「数据洞察报告」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-category="general" data-status="published">
+                <td><a class="cell-main" href="prompt-create.html"><span>多语言翻译<span class="cell-sub">中英日韩互译，保留术语与格式</span></span></a></td>
+                <td><span class="badge badge-info no-dot">通用</span></td>
+                <td><span class="tag-row"><span class="tag">翻译</span><span class="tag">多语言</span></span></td>
+                <td class="num">v3</td>
+                <td><span class="badge badge-success">已发布</span></td>
+                <td class="right num">2</td>
+                <td>admin</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="prompt-create.html" title="编辑" aria-label="编辑 Prompt"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <a class="icon-btn" href="prompt-versions.html" title="版本历史" aria-label="版本历史"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布 Prompt" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除 Prompt" data-confirm="删除后将同时移除该 Prompt 的全部版本快照，且不可恢复。" data-confirm-title="删除 Prompt" data-confirm-sub="多语言翻译" data-confirm-done="已删除「多语言翻译」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-filter-empty" id="prompts-table-empty" hidden>没有匹配的 Prompt，请调整搜索或筛选条件。</div>
+        </div>
+        <div class="table-foot">
+          <span>共 24 条，当前显示 1–8 条</span>
+          <div class="pagination">
+            <button type="button" class="page-btn" disabled aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" class="page-btn is-active">1</button>
+            <button type="button" class="page-btn">2</button>
+            <button type="button" class="page-btn">3</button>
+            <button type="button" class="page-btn" aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="publish-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="publish-title">发布新版本</div>
+        <div class="modal-sub">当前正文将保存为版本快照，并设为当前版本</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="prompt-changelog">变更说明 <span class="req">*</span></label>
+        <textarea class="textarea" id="prompt-changelog" placeholder="例如：补充退款场景话术，调整变量默认值"></textarea>
+        <span class="form-hint">发布后会生成新版本号并标记为当前版本，可在版本历史中查看与回滚。</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+      <button type="button" class="btn btn-primary" data-modal-close data-toast="已发布新版本（原型演示）">确认发布</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

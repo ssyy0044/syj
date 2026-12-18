@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent 详情 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="agent-detail">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="agents.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回 Agent 列表</a>
+
+      <div class="tab-scope">
+        <section class="panel detail-hero">
+          <div class="detail-hero-top">
+            <div class="detail-identity">
+              <span class="detail-ico"><svg class="icon" aria-hidden="true"><use href="#i-bot"></use></svg></span>
+              <div>
+                <div class="detail-name">
+                  智能客服 Agent
+                  <span class="badge badge-success">运行中</span>
+                  <span class="badge badge-outline no-dot">对话型</span>
+                  <span class="badge badge-info no-dot">当前版本 v1.2</span>
+                </div>
+                <p class="detail-desc">处理客户咨询与问题解答，7×24 小时在线服务，支持知识库检索与订单查询。</p>
+                <div class="detail-meta">
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>GPT-4o</span>
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>2 个知识库</span>
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-wrench"></use></svg>3 个工具</span>
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>创建者 admin</span>
+                  <span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>更新于 2026-12-17 16:42</span>
+                </div>
+              </div>
+            </div>
+            <div class="page-actions">
+              <a class="btn btn-secondary" href="agent-create.html"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑</a>
+              <button type="button" class="btn btn-secondary" data-loading data-toast="已停止「智能客服 Agent」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg>停止</button>
+              <button type="button" class="btn btn-primary" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>发布版本</button>
+              <button type="button" class="icon-btn" title="删除 Agent" aria-label="删除 Agent" data-confirm="删除后将同时移除该 Agent 的全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-sub="智能客服 Agent" data-confirm-done="已删除「智能客服 Agent」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+            </div>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Agent 详情视图">
+            <button type="button" class="tab is-active" data-tab="overview" role="tab" aria-selected="true">概览</button>
+            <button type="button" class="tab" data-tab="config" role="tab" aria-selected="false">配置</button>
+          </div>
+        </section>
+
+        <div class="tab-panel" data-panel="overview">
+          <section class="metrics mb-16" aria-label="运行指标">
+            <div class="metric">
+              <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg>近 7 天调用</div>
+              <div class="metric-value">12,847</div>
+              <div class="metric-meta"><span class="delta up">+12.6%</span><span>较上周</span></div>
+            </div>
+            <div class="metric">
+              <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>成功率</div>
+              <div class="metric-value">98.5<small>%</small></div>
+              <div class="metric-meta"><span class="delta up">+0.4%</span><span>较上周</span></div>
+            </div>
+            <div class="metric">
+              <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>平均延迟</div>
+              <div class="metric-value">1.2<small>s</small></div>
+              <div class="metric-meta"><span class="delta up">-0.2s</span><span>较上周</span></div>
+            </div>
+            <div class="metric">
+              <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg>平均 Token / 次</div>
+              <div class="metric-value">1,420</div>
+              <div class="metric-meta"><span>输入 1,080 · 输出 340</span></div>
+            </div>
+          </section>
+
+          <div class="quick-grid flush-top">
+            <a class="quick-tile" href="agent-test.html">
+              <span class="quick-tile-head"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              <strong>对话测试</strong>
+              <span>发送测试消息，验证回答与检索效果</span>
+            </a>
+            <a class="quick-tile" href="agent-versions.html">
+              <span class="quick-tile-head"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              <strong>版本历史</strong>
+              <span>查看配置快照与回滚</span>
+            </a>
+            <a class="quick-tile" href="agent-monitor.html">
+              <span class="quick-tile-head"><svg class="icon" aria-hidden="true"><use href="#i-activity"></use></svg><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              <strong>运行监控</strong>
+              <span>调用趋势、延迟与错误分布</span>
+            </a>
+            <a class="quick-tile" href="agent-create.html">
+              <span class="quick-tile-head"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+              <strong>编辑配置</strong>
+              <span>调整模型、Prompt、工具与高级设置</span>
+            </a>
+          </div>
+
+          <div class="grid-2-1">
+            <section class="panel">
+              <div class="panel-head">
+                <div class="panel-title">配置摘要</div>
+                <button type="button" class="text-action" data-tab-jump="config">查看完整配置</button>
+              </div>
+              <div class="panel-body">
+                <dl class="kv">
+                  <dt>关联模型</dt>
+                  <dd>GPT-4o <span class="muted">· temperature 0.7 · max_tokens 2048 · top_p 1.0</span></dd>
+                  <dt>System Prompt</dt>
+                  <dd>你是一个专业、友好的客服人员，负责处理客户咨询。回答时优先引用知识库内容，涉及订单问题时调用订单查询工具，无法确认的信息请如实说明并转人工。</dd>
+                  <dt>知识库</dt>
+                  <dd><span class="tag-row"><span class="tag">产品手册 2026</span><span class="tag">技术支持 FAQ</span></span></dd>
+                  <dt>检索策略</dt>
+                  <dd>混合检索（hybrid）<span class="muted"> · Top K 5 · 相似度阈值 0.7</span></dd>
+                  <dt>工具</dt>
+                  <dd><span class="tag-row"><span class="tag">订单查询 API</span><span class="tag">知识库检索</span><span class="tag">工单创建</span></span></dd>
+                  <dt>欢迎语</dt>
+                  <dd>你好！我是智能客服，有什么可以帮助你的吗？</dd>
+                </dl>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div class="panel-title">版本动态</div>
+                <a class="text-action" href="agent-versions.html">全部版本</a>
+              </div>
+              <div class="panel-body">
+                <div class="timeline">
+                  <div class="timeline-item is-current">
+                    <div class="timeline-time">2026-12-17 16:42 · admin</div>
+                    <div class="timeline-title">v1.2 <span class="badge badge-info no-dot">当前</span></div>
+                    <div class="timeline-desc">优化退款流程回答，新增订单查询工具调用</div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-time">2026-12-05 10:18 · operator</div>
+                    <div class="timeline-title">v1.1</div>
+                    <div class="timeline-desc">接入产品手册知识库，调整 temperature 至 0.7</div>
+                  </div>
+                  <div class="timeline-item">
+                    <div class="timeline-time">2026-11-20 09:30 · admin</div>
+                    <div class="timeline-title">v1.0</div>
+                    <div class="timeline-desc">初始版本：客服问候 Prompt + FAQ 知识库</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <section class="panel mt-16">
+            <div class="panel-head">
+              <div class="panel-title">最近对话</div>
+              <a class="text-action" href="conversations.html">查看全部对话</a>
+            </div>
+            <div class="panel-body flush">
+              <div class="table-wrap">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th>会话 ID</th>
+                      <th>用户</th>
+                      <th class="right">轮次</th>
+                      <th>状态</th>
+                      <th class="right">Token</th>
+                      <th class="right">耗时</th>
+                      <th>开始时间</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><a class="mono link" href="conversation-detail.html">conv_9f3a2c</a></td>
+                      <td>用户 8421</td>
+                      <td class="right num">6</td>
+                      <td><span class="badge badge-success">已完成</span></td>
+                      <td class="right num">4,820</td>
+                      <td class="right num">6.8s</td>
+                      <td class="num muted">2026-12-18 14:32</td>
+                    </tr>
+                    <tr>
+                      <td><a class="mono link" href="conversation-detail.html">conv_7b1e04</a></td>
+                      <td>用户 1936</td>
+                      <td class="right num">4</td>
+                      <td><span class="badge badge-success">已完成</span></td>
+                      <td class="right num">3,140</td>
+                      <td class="right num">4.2s</td>
+                      <td class="num muted">2026-12-18 13:58</td>
+                    </tr>
+                    <tr>
+                      <td><a class="mono link" href="conversation-detail.html">conv_5c9d21</a></td>
+                      <td>用户 6608</td>
+                      <td class="right num">9</td>
+                      <td><span class="badge badge-success">已完成</span></td>
+                      <td class="right num">7,260</td>
+                      <td class="right num">9.4s</td>
+                      <td class="num muted">2026-12-18 13:21</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="tab-panel" data-panel="config" hidden>
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">完整配置（config JSON）</div>
+                <div class="panel-sub">后端 AgentConfigSchema 五段结构：model / prompt / rag / tools / advanced</div>
+              </div>
+              <a class="btn btn-secondary btn-sm" href="agent-create.html"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑配置</a>
+            </div>
+            <div class="panel-body">
+              <pre class="code-block">{
+  "model": {
+    "modelId": "gpt-4o",
+    "temperature": 0.7,
+    "maxTokens": 2048,
+    "topP": 1.0
+  },
+  "prompt": {
+    "systemPrompt": "你是一个专业、友好的客服人员，负责处理客户咨询……",
+    "promptTemplateId": "prompt-cs-greeting"
+  },
+  "rag": {
+    "enabled": true,
+    "knowledgeBaseIds": ["kb-product-2026", "kb-support-faq"],
+    "retrievalStrategy": "hybrid",
+    "topK": 5,
+    "similarityThreshold": 0.7
+  },
+  "tools": {
+    "enabled": true,
+    "toolIds": ["tool-order-query", "tool-kb-search", "tool-ticket-create"]
+  },
+  "advanced": {
+    "welcomeMessage": "你好！我是智能客服，有什么可以帮助你的吗？",
+    "suggestedQuestions": ["产品价格", "功能介绍", "技术支持"],
+    "maxTurns": 20,
+    "timeout": 30
+  }
+}</pre>
+              <div class="banner mt-16">
+                <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+                <span>配置中的 Prompt、知识库与工具为逻辑引用，不会随数据库外键级联删除；删除相关资源后请同步更新此处配置。</span>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="publish-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="publish-title">发布新版本</div>
+        <div class="modal-sub">当前配置将保存为版本快照</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="detail-changelog">变更说明 <span class="req">*</span></label>
+        <textarea class="textarea" id="detail-changelog" placeholder="例如：新增工单创建工具调用"></textarea>
+        <span class="form-hint">发布后将生成新版本号 v1.3，Agent 状态重置为「已停止」，需要手动启动。</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+      <button type="button" class="btn btn-primary" data-modal-close data-toast="已发布版本 v1.3（原型演示）">确认发布</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

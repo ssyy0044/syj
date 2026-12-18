@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人设置 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="settings">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">个人设置</h1>
+          <p class="page-desc">管理个人偏好、通知方式与账号安全设置。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="profile.html"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>个人信息</a>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">偏好设置</div>
+              <div class="panel-sub">界面语言、主题与列表显示</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="field">
+                <label for="pref-lang">界面语言</label>
+                <select class="select" id="pref-lang">
+                  <option selected>简体中文</option>
+                  <option>English</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pref-theme">主题</label>
+                <select class="select" id="pref-theme">
+                  <option selected>辰光淡蓝（浅色）</option>
+                  <option>辰光深色（规划中）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pref-pagesize">列表每页条数</label>
+                <select class="select" id="pref-pagesize">
+                  <option>10</option>
+                  <option selected>20</option>
+                  <option>50</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pref-time">时间格式</label>
+                <select class="select" id="pref-time">
+                  <option selected>24 小时制（14:32）</option>
+                  <option>12 小时制（02:32 PM）</option>
+                </select>
+              </div>
+            </div>
+            <div class="switch-row mt-16">
+              <div>
+                <div class="switch-row-title">侧边栏默认展开分组</div>
+                <div class="switch-row-desc">进入页面时自动展开包含当前菜单的分组</div>
+              </div>
+              <button type="button" class="switch" role="switch" aria-checked="true" aria-label="侧边栏默认展开分组"></button>
+            </div>
+            <div class="switch-row">
+              <div>
+                <div class="switch-row-title">表格紧凑模式</div>
+                <div class="switch-row-desc">减小表格行高以显示更多数据</div>
+              </div>
+              <button type="button" class="switch" role="switch" aria-checked="false" aria-label="表格紧凑模式"></button>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary" data-toast="偏好设置已保存（原型演示）">保存偏好</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="section-stack">
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">通知设置</div>
+                <div class="panel-sub">控制平台消息的接收方式</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="switch-row">
+                <div>
+                  <div class="switch-row-title">邮件通知</div>
+                  <div class="switch-row-desc">告警触发、评测任务完成时发送邮件到 admin@example.com</div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="true" aria-label="邮件通知"></button>
+              </div>
+              <div class="switch-row">
+                <div>
+                  <div class="switch-row-title">站内消息</div>
+                  <div class="switch-row-desc">在顶栏铃铛中展示系统通知与告警</div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="true" aria-label="站内消息"></button>
+              </div>
+              <div class="switch-row">
+                <div>
+                  <div class="switch-row-title">每周使用摘要</div>
+                  <div class="switch-row-desc">每周一发送上周调用量、费用与成功率汇总</div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="false" aria-label="每周使用摘要"></button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">修改密码</div>
+                <div class="panel-sub">修改后需要使用新密码重新登录</div>
+              </div>
+            </div>
+            <form data-demo-form data-toast="密码已更新，请使用新密码重新登录（原型演示）">
+              <div class="panel-body">
+                <div class="field mb-12">
+                  <label for="pwd-current">当前密码</label>
+                  <input class="input" id="pwd-current" type="password" placeholder="请输入当前密码" autocomplete="current-password">
+                </div>
+                <div class="field mb-12">
+                  <label for="pwd-new">新密码</label>
+                  <input class="input" id="pwd-new" type="password" placeholder="至少 6 位" autocomplete="new-password">
+                </div>
+                <div class="field">
+                  <label for="pwd-confirm">确认新密码</label>
+                  <input class="input" id="pwd-confirm" type="password" placeholder="再次输入新密码" autocomplete="new-password">
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">更新密码</button>
+                </div>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">登录与安全</div>
+            </div>
+            <div class="panel-body">
+              <dl class="kv">
+                <dt>当前会话</dt>
+                <dd>JWT Bearer · 有效期 30 分钟</dd>
+                <dt>最后登录</dt>
+                <dd class="num">2026-12-18 09:12:41</dd>
+                <dt>登录 IP</dt>
+                <dd class="mono">192.168.1.24</dd>
+              </dl>
+              <div class="form-actions">
+                <a class="btn btn-danger" href="login.html"><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>退出登录</a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

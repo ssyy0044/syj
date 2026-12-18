@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注册工具 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="tool-create">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="tools.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回工具列表</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">注册工具</h1>
+          <p class="page-desc">登记工具基本信息与调用配置，并定义 Function Calling 参数 Schema，供 Agent 在对话中调用。</p>
+        </div>
+      </div>
+
+      <form class="form-layout" data-demo-form data-toast="工具已注册（原型演示）">
+        <aside class="form-aside" aria-label="表单分区">
+          <div class="form-aside-title">配置分区</div>
+          <a class="form-nav-item is-current" href="#sec-basic"><i class="ico"></i>基本信息</a>
+          <a class="form-nav-item" href="#sec-config"><i class="ico"></i>调用配置</a>
+          <a class="form-nav-item" href="#sec-schema"><i class="ico"></i>Function Calling</a>
+          <div class="form-nav-tip">
+            <strong>提示</strong>
+            Function Calling 定义中的 <code>name</code> 建议使用小写蛇形命名，参数说明越清晰，模型调用越准确。
+          </div>
+        </aside>
+
+        <div class="form-main">
+          <section class="panel" id="sec-basic">
+            <div class="form-section-head">
+              <span class="section-index">01</span>
+              <div>
+                <div class="section-title">基本信息</div>
+                <div class="section-sub">工具名称、描述与类型</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="tool-name">工具名称 <span class="req">*</span></label>
+                  <input class="input" id="tool-name" type="text" placeholder="例如：订单查询 API" value="订单查询 API">
+                </div>
+                <div class="field">
+                  <label for="tool-status">初始状态</label>
+                  <select class="select" id="tool-status">
+                    <option selected>启用（enabled）</option>
+                    <option>禁用（disabled）</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label for="tool-desc">描述 <span class="req">*</span></label>
+                  <textarea class="textarea" id="tool-desc" placeholder="说明工具用途，模型会参考此描述决定何时调用">根据订单号查询订单状态、承运商与预计送达时间。</textarea>
+                </div>
+                <div class="field span-2">
+                  <span class="field-label">工具类型 <span class="req">*</span></span>
+                  <div class="type-cards">
+                    <label class="type-card">
+                      <input type="radio" name="tool-type" value="builtin">
+                      <span class="type-ico"><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg></span>
+                      <strong>内置工具</strong>
+                      <span>平台内置能力，如知识库检索、文档解析</span>
+                    </label>
+                    <label class="type-card">
+                      <input type="radio" name="tool-type" value="http_api" checked>
+                      <span class="type-ico"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
+                      <strong>HTTP API</strong>
+                      <span>通过 HTTP 请求调用外部服务接口</span>
+                    </label>
+                    <label class="type-card">
+                      <input type="radio" name="tool-type" value="custom_function">
+                      <span class="type-ico"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg></span>
+                      <strong>自定义函数</strong>
+                      <span>在服务端注册并执行的函数逻辑</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="sec-config">
+            <div class="form-section-head">
+              <span class="section-index">02</span>
+              <div>
+                <div class="section-title">HTTP API 配置</div>
+                <div class="section-sub">仅 HTTP API 类型需要填写；密钥建议使用环境变量占位符</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="tool-method">请求方法</label>
+                  <select class="select" id="tool-method">
+                    <option>GET</option>
+                    <option selected>POST</option>
+                    <option>PUT</option>
+                    <option>DELETE</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tool-url">请求地址 <span class="req">*</span></label>
+                  <input class="input input-mono" id="tool-url" type="url" value="https://api.example.com/v1/orders/{{order_id}}">
+                </div>
+                <div class="field">
+                  <label for="tool-timeout">超时时间</label>
+                  <div class="input-affix">
+                    <input class="input" id="tool-timeout" type="number" value="5000">
+                    <span class="affix">ms</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="tool-auth">鉴权方式</label>
+                  <select class="select" id="tool-auth">
+                    <option selected>Bearer Token</option>
+                    <option>API Key Header</option>
+                    <option>无鉴权</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field mt-16">
+                <span class="field-label">请求头（Headers）</span>
+                <div class="kv-editor">
+                  <div class="kv-row">
+                    <input class="input input-sm input-mono" value="Authorization" aria-label="Header 名称">
+                    <input class="input input-sm input-mono" value="Bearer {{ORDER_API_KEY}}" aria-label="Header 值">
+                    <button type="button" class="icon-btn" aria-label="删除 Header" data-toast="已移除 Header（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                  </div>
+                  <div class="kv-row">
+                    <input class="input input-sm input-mono" value="Content-Type" aria-label="Header 名称">
+                    <input class="input input-sm input-mono" value="application/json" aria-label="Header 值">
+                    <button type="button" class="icon-btn" aria-label="删除 Header" data-toast="已移除 Header（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                  </div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm mt-8" data-toast="已添加 Header 行（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>添加 Header</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="sec-schema">
+            <div class="form-section-head">
+              <span class="section-index">03</span>
+              <div>
+                <div class="section-title">Function Calling 定义</div>
+                <div class="section-sub">描述工具名称、用途与参数 JSON Schema</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="field mb-16">
+                <label for="tool-fn-name">函数名（function name）</label>
+                <input class="input input-mono" id="tool-fn-name" type="text" value="get_order_status">
+              </div>
+              <div class="field">
+                <label for="tool-schema">parameters（JSON Schema）</label>
+                <textarea class="textarea input-mono min-h-190" id="tool-schema">{
+  "type": "object",
+  "properties": {
+    "order_id": {
+      "type": "string",
+      "description": "订单编号，例如 20261218001"
+    }
+  },
+  "required": ["order_id"]
+}</textarea>
+                <span class="form-hint">保存前会校验 JSON 合法性；参数描述会直接影响模型的调用准确率。</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <span class="left">注册后可在工具详情页进行在线测试</span>
+            <a class="btn btn-secondary" href="tools.html">取消</a>
+            <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg>保存工具</button>
+          </div>
+        </div>
+      </form>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

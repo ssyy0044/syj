@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>创建 Prompt · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="prompt-create">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="prompts.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回 Prompt 列表</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">创建 Prompt</h1>
+          <p class="page-desc">编写正文并定义变量；保存草稿或直接发布新版本。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="prompt-versions.html"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>版本历史</a>
+        </div>
+      </div>
+
+      <form data-demo-form data-toast="Prompt 草稿已保存（原型演示）">
+        <section class="panel mb-16">
+          <div class="panel-body">
+            <div class="form-grid">
+              <div class="field">
+                <label for="prompt-name">名称 <span class="req">*</span></label>
+                <input class="input" id="prompt-name" type="text" placeholder="例如：客服问候模板" value="客服问候模板">
+              </div>
+              <div class="field">
+                <label for="prompt-category">分类</label>
+                <select class="select" id="prompt-category">
+                  <option selected>客服（customer_service）</option>
+                  <option>开发（coding）</option>
+                  <option>营销（marketing）</option>
+                  <option>写作（writing）</option>
+                  <option>分析（analysis）</option>
+                  <option>通用（general）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="prompt-tags">标签</label>
+                <input class="input" id="prompt-tags" type="text" placeholder="用逗号分隔" value="客服, 开场白">
+              </div>
+              <div class="field">
+                <label for="prompt-desc">描述</label>
+                <input class="input" id="prompt-desc" type="text" placeholder="一句话说明用途" value="通用客服开场白与身份说明">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="prompt-editor-layout">
+          <section class="editor-surface">
+            <div class="editor-toolbar">
+              <span class="num">正文（支持 Markdown 与 {{变量}}）</span>
+              <span class="grow"></span>
+              <button type="button" class="btn btn-ghost btn-sm" data-toast="已插入变量 {{date}}（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>插入变量</button>
+              <button type="button" class="btn btn-ghost btn-sm" data-toast="已格式化正文（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-code"></use></svg>格式化</button>
+            </div>
+            <textarea class="editor-area" aria-label="Prompt 正文">你是一位专业、友好的{{brand_name}}客服人员。
+
+当前日期：{{date}}
+用户昵称：{{user_name}}
+
+请遵循以下要求回答用户问题：
+1. 回答简洁准确，控制在 200 字以内；
+2. 涉及订单问题时，先确认订单号再查询；
+3. 无法确认的信息请如实说明，并引导用户转人工客服；
+4. 回答语气保持礼貌、耐心，不使用夸张承诺。</textarea>
+            <div class="editor-foot">
+              <span>UTF-8 · 12 行 · 186 字符</span>
+              <span>变量以 <code class="code-inline">{{name}}</code> 形式书写</span>
+            </div>
+          </section>
+
+          <div class="section-stack">
+            <section class="panel">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-title">变量定义</div>
+                  <div class="panel-sub">共 3 个变量</div>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" data-toast="已添加变量行（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>添加变量</button>
+              </div>
+              <div class="panel-body flush">
+                <div class="table-wrap">
+                  <table class="table var-table">
+                    <thead>
+                      <tr>
+                        <th>名称</th>
+                        <th>类型</th>
+                        <th>默认值</th>
+                        <th>必填</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><input class="input input-sm input-mono" value="brand_name" aria-label="变量名"></td>
+                        <td>
+                          <select class="select input-sm" aria-label="变量类型">
+                            <option selected>text</option>
+                            <option>number</option>
+                            <option>select</option>
+                          </select>
+                        </td>
+                        <td><input class="input input-sm" value="辰光 Agent" aria-label="默认值"></td>
+                        <td><label class="check"><input type="checkbox" checked> 必填</label></td>
+                      </tr>
+                      <tr>
+                        <td><input class="input input-sm input-mono" value="date" aria-label="变量名"></td>
+                        <td>
+                          <select class="select input-sm" aria-label="变量类型">
+                            <option selected>text</option>
+                            <option>number</option>
+                            <option>select</option>
+                          </select>
+                        </td>
+                        <td><input class="input input-sm" value="2026-12-18" aria-label="默认值"></td>
+                        <td><label class="check"><input type="checkbox" checked> 必填</label></td>
+                      </tr>
+                      <tr>
+                        <td><input class="input input-sm input-mono" value="user_name" aria-label="变量名"></td>
+                        <td>
+                          <select class="select input-sm" aria-label="变量类型">
+                            <option selected>text</option>
+                            <option>number</option>
+                            <option>select</option>
+                          </select>
+                        </td>
+                        <td><input class="input input-sm" value="访客" aria-label="默认值"></td>
+                        <td><label class="check"><input type="checkbox"> 必填</label></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-head">
+                <div class="panel-title">实时预览</div>
+                <span class="badge badge-info no-dot">使用默认值渲染</span>
+              </div>
+              <div class="panel-body">
+                <div class="var-preview">你是一位专业、友好的<span class="var-token">辰光 Agent</span>客服人员。
+
+当前日期：<span class="var-token">2026-12-18</span>
+用户昵称：<span class="var-token">访客</span>
+
+请遵循以下要求回答用户问题：
+1. 回答简洁准确，控制在 200 字以内；
+2. 涉及订单问题时，先确认订单号再查询；
+3. 无法确认的信息请如实说明，并引导用户转人工客服；
+4. 回答语气保持礼貌、耐心，不使用夸张承诺。</div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <span class="left">保存草稿不会生成新版本；发布后会生成版本快照</span>
+          <a class="btn btn-secondary" href="prompts.html">取消</a>
+          <button type="submit" class="btn btn-secondary">保存草稿</button>
+          <button type="button" class="btn btn-primary" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>发布新版本</button>
+        </div>
+      </form>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="publish-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="publish-title">发布新版本</div>
+        <div class="modal-sub">将当前正文保存为版本快照并设为当前版本</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="publish-changelog">变更说明 <span class="req">*</span></label>
+        <textarea class="textarea" id="publish-changelog" placeholder="例如：增加转人工规则，调整长度限制"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+      <button type="button" class="btn btn-primary" data-modal-close data-toast="已发布版本 v4（原型演示）">确认发布</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

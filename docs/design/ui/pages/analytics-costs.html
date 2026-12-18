@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成本分析 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="analytics-costs">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">成本分析</h1>
+          <p class="page-desc">按模型与供应商拆分成本，跟踪月度预算使用情况；价格口径为每 1K tokens。</p>
+        </div>
+        <div class="page-actions">
+          <div class="segmented" role="group" aria-label="时间范围">
+            <button type="button" class="segmented-btn is-active">本月</button>
+            <button type="button" class="segmented-btn">上月</button>
+            <button type="button" class="segmented-btn">近 30 天</button>
+          </div>
+          <button type="button" class="btn btn-secondary" data-loading data-toast="成本报表已导出（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>导出</button>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="成本概览">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>本月总成本</div>
+          <div class="metric-value">¥28,460</div>
+          <div class="metric-meta"><span class="delta down">+12.4%</span><span>较上月同期</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg>日均成本</div>
+          <div class="metric-value">¥1,580</div>
+          <div class="metric-meta"><span>按 18 天计</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg>Token 总量</div>
+          <div class="metric-value">45.6<small>M</small></div>
+          <div class="metric-meta"><span>平均 ¥0.62 / 1K tokens</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>预计月底成本</div>
+          <div class="metric-value">¥36,200</div>
+          <div class="metric-meta"><span>预算内（91%）</span></div>
+        </div>
+      </section>
+
+      <div class="grid-2-1 mb-16">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">成本趋势</div>
+              <div class="panel-sub">近 7 天每日成本（元）</div>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="legend-swatch"></i>每日成本</span>
+              <span class="legend-item"><i class="legend-swatch light"></i>预算参考线</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="chart">
+              <svg viewBox="0 0 640 224" role="img" aria-label="近 7 天成本趋势图">
+                <defs>
+                  <linearGradient id="cost-area" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#4c97c8" stop-opacity=".26"/>
+                    <stop offset="1" stop-color="#4c97c8" stop-opacity=".02"/>
+                  </linearGradient>
+                </defs>
+                <line class="grid-line" x1="48" y1="190" x2="632" y2="190"/>
+                <line class="grid-line" x1="48" y1="150" x2="632" y2="150"/>
+                <line class="grid-line" x1="48" y1="110" x2="632" y2="110"/>
+                <line class="grid-line" x1="48" y1="70" x2="632" y2="70"/>
+                <line class="grid-line" x1="48" y1="30" x2="632" y2="30"/>
+                <text class="axis-text" x="38" y="194" text-anchor="end">0</text>
+                <text class="axis-text" x="38" y="154" text-anchor="end">600</text>
+                <text class="axis-text" x="38" y="114" text-anchor="end">1200</text>
+                <text class="axis-text" x="38" y="74" text-anchor="end">1800</text>
+                <text class="axis-text" x="38" y="34" text-anchor="end">2400</text>
+                <line x1="48" y1="60" x2="632" y2="60" stroke="#afd1e9" stroke-width="1.2" stroke-dasharray="5 5"/>
+                <path d="M48 118 L145 104 L241 112 L338 88 L435 80 L531 90 L628 72 L628 190 L48 190 Z" fill="url(#cost-area)"/>
+                <path d="M48 118 L145 104 L241 112 L338 88 L435 80 L531 90 L628 72" fill="none" stroke="#2b7db4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <line class="axis-line" x1="48" y1="190" x2="632" y2="190"/>
+                <g fill="#ffffff" stroke="#2b7db4" stroke-width="2">
+                  <circle cx="48" cy="118" r="3.4"/>
+                  <circle cx="145" cy="104" r="3.4"/>
+                  <circle cx="241" cy="112" r="3.4"/>
+                  <circle cx="338" cy="88" r="3.4"/>
+                  <circle cx="435" cy="80" r="3.4"/>
+                  <circle cx="531" cy="90" r="3.4"/>
+                  <circle cx="628" cy="72" r="4.4"/>
+                </g>
+                <circle cx="628" cy="72" r="8.5" fill="none" stroke="#7fb6da" stroke-width="1.4" opacity=".7"/>
+                <g class="axis-text" text-anchor="middle">
+                  <text x="48" y="212">12/12</text>
+                  <text x="145" y="212">12/13</text>
+                  <text x="241" y="212">12/14</text>
+                  <text x="338" y="212">12/15</text>
+                  <text x="435" y="212">12/16</text>
+                  <text x="531" y="212">12/17</text>
+                  <text x="628" y="212">12/18</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">月度预算</div>
+              <div class="panel-sub">预算周期：2026-12-01 至 2026-12-31</div>
+            </div>
+            <span class="badge badge-warn no-dot">已用 71%</span>
+          </div>
+          <div class="panel-body">
+            <div class="stat-inline mb-8">
+              <span class="value">¥28,460</span>
+              <span class="label">/ ¥40,000 预算</span>
+            </div>
+            <div class="progress mb-16"><div class="progress-bar w-71"></div></div>
+            <dl class="kv">
+              <dt>已使用</dt>
+              <dd class="num">¥28,460（71.2%）</dd>
+              <dt>剩余额度</dt>
+              <dd class="num">¥11,540</dd>
+              <dt>日均消耗</dt>
+              <dd class="num">¥1,580</dd>
+              <dt>预计月底</dt>
+              <dd class="num">¥36,200（90.5%）</dd>
+            </dl>
+            <div class="banner warn mt-16">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <span>预算使用率已超过 70%，建议关注 GPT-4o 调用占比或设置单模型预算上限。</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">按模型成本</div>
+              <div class="panel-sub">本月各模型费用与占比</div>
+            </div>
+          </div>
+          <div class="panel-body flush">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>模型</th>
+                    <th class="right">调用量</th>
+                    <th class="right">费用</th>
+                    <th>占比</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="cell-title">GPT-4o</span><span class="cell-sub mono">$0.005 / $0.015</span></td>
+                    <td class="right num">67,890</td>
+                    <td class="right num">¥12,480</td>
+                    <td>
+                      <div class="meter-row">
+                        <div class="progress"><div class="progress-bar w-44"></div></div>
+                        <span class="meter-value">43.8%</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="cell-title">Claude Sonnet 4.5</span><span class="cell-sub mono">$0.003 / $0.015</span></td>
+                    <td class="right num">38,420</td>
+                    <td class="right num">¥7,120</td>
+                    <td>
+                      <div class="meter-row">
+                        <div class="progress"><div class="progress-bar w-25"></div></div>
+                        <span class="meter-value">25.0%</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="cell-title">GPT-4o mini</span><span class="cell-sub mono">$0.00015 / $0.0006</span></td>
+                    <td class="right num">45,678</td>
+                    <td class="right num">¥3,860</td>
+                    <td>
+                      <div class="meter-row">
+                        <div class="progress"><div class="progress-bar w-14"></div></div>
+                        <span class="meter-value">13.6%</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="cell-title">DeepSeek-V3</span><span class="cell-sub mono">¥0.002 / ¥0.008</span></td>
+                    <td class="right num">14,801</td>
+                    <td class="right num">¥2,410</td>
+                    <td>
+                      <div class="meter-row">
+                        <div class="progress"><div class="progress-bar w-9"></div></div>
+                        <span class="meter-value">8.5%</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="cell-title">Qwen-Max</span><span class="cell-sub mono">¥0.02 / ¥0.06</span></td>
+                    <td class="right num">4,120</td>
+                    <td class="right num">¥1,640</td>
+                    <td>
+                      <div class="meter-row">
+                        <div class="progress"><div class="progress-bar w-6"></div></div>
+                        <span class="meter-value">5.8%</span>
+                      </div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><span class="cell-title">其他模型</span><span class="cell-sub">Gemini · Embedding</span></td>
+                    <td class="right num">2,310</td>
+                    <td class="right num">¥950</td>
+                    <td>
+                      <div class="meter-row">
+                        <div class="progress"><div class="progress-bar w-3"></div></div>
+                        <span class="meter-value">3.3%</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">按供应商成本</div>
+              <div class="panel-sub">本月各供应商费用占比</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="meter-row mb-12">
+              <span class="meter-label">OpenAI</span>
+              <div class="progress"><div class="progress-bar w-57"></div></div>
+              <span class="meter-value">56.8%</span>
+            </div>
+            <div class="meter-row mb-12">
+              <span class="meter-label">Anthropic</span>
+              <div class="progress"><div class="progress-bar w-25"></div></div>
+              <span class="meter-value">25.2%</span>
+            </div>
+            <div class="meter-row mb-12">
+              <span class="meter-label">DeepSeek</span>
+              <div class="progress"><div class="progress-bar w-9"></div></div>
+              <span class="meter-value">8.5%</span>
+            </div>
+            <div class="meter-row mb-12">
+              <span class="meter-label">阿里云百炼</span>
+              <div class="progress"><div class="progress-bar w-6"></div></div>
+              <span class="meter-value">5.8%</span>
+            </div>
+            <div class="meter-row mb-16">
+              <span class="meter-label">Google AI</span>
+              <div class="progress"><div class="progress-bar w-4"></div></div>
+              <span class="meter-value">3.7%</span>
+            </div>
+            <div class="banner">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              <span>价格口径：按每 1K tokens 计费，费用按当前模型单价与当月 Token 用量估算。</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

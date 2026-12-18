@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模型测试 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="model-test">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="models.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回模型列表</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">模型测试 · GPT-4o</h1>
+          <p class="page-desc">发送消息验证模型连通性、响应速度与生成效果；测试在页面内完成，不写入业务数据。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-secondary" data-chat-clear><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>清空会话</button>
+          <a class="btn btn-secondary" href="model-providers.html"><svg class="icon" aria-hidden="true"><use href="#i-server"></use></svg>供应商</a>
+        </div>
+      </div>
+
+      <div class="chat-layout" data-chat>
+        <aside class="chat-side">
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">模型信息</div>
+              <span class="badge badge-success">可用</span>
+            </div>
+            <div class="panel-body">
+              <dl class="kv">
+                <dt>模型标识</dt>
+                <dd class="mono">gpt-4o</dd>
+                <dt>供应商</dt>
+                <dd>OpenAI</dd>
+                <dt>上下文</dt>
+                <dd class="num">128,000 tokens</dd>
+                <dt>输入价格</dt>
+                <dd class="num">$0.005 / 1K</dd>
+                <dt>输出价格</dt>
+                <dd class="num">$0.015 / 1K</dd>
+                <dt>能力</dt>
+                <dd><span class="tag-row"><span class="tag">function_call</span><span class="tag">vision</span><span class="tag">streaming</span></span></dd>
+              </dl>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">测试参数</div>
+            </div>
+            <div class="panel-body">
+              <div class="field mb-12">
+                <label for="test-temp">Temperature</label>
+                <input class="input input-sm" id="test-temp" type="number" min="0" max="2" step="0.1" value="0.7">
+              </div>
+              <div class="field mb-12">
+                <label for="test-max">Max Tokens</label>
+                <input class="input input-sm" id="test-max" type="number" value="1024">
+              </div>
+              <div class="switch-row no-bottom">
+                <div>
+                  <div class="switch-row-title">流式输出</div>
+                  <div class="switch-row-desc">逐字返回生成内容</div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="true" aria-label="流式输出"></button>
+              </div>
+            </div>
+          </section>
+
+          <div class="banner">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+            <span>模型测试页为原型演示，回复内容由 Mock 规则生成，不会产生真实调用费用。</span>
+          </div>
+        </aside>
+
+        <section class="panel chat-shell">
+          <div class="chat-top">
+            <div class="chat-top-title">
+              <span class="avatar avatar-sm">O</span>
+              <span>GPT-4o <span class="chat-top-meta">· OpenAI · temperature 0.7</span></span>
+            </div>
+            <span class="badge badge-info">连通正常</span>
+          </div>
+
+          <div class="chat-log" data-chat-log>
+            <div class="msg msg-assistant">
+              <span class="msg-avatar">辰</span>
+              <div class="msg-body">
+                <div class="msg-meta">GPT-4o · 14:20</div>
+                <div class="bubble">你好，我是 GPT-4o。可以在下方输入任意提示词，测试模型的连通性、响应速度与生成质量。</div>
+              </div>
+            </div>
+            <div class="msg msg-user">
+              <span class="msg-avatar">我</span>
+              <div class="msg-body">
+                <div class="msg-meta">14:21</div>
+                <div class="bubble">用一句话解释什么是 RAG。</div>
+              </div>
+            </div>
+            <div class="msg msg-assistant">
+              <span class="msg-avatar">辰</span>
+              <div class="msg-body">
+                <div class="msg-meta">GPT-4o · 14:21 <span class="tag">首字 0.42s</span> <span class="tag">共 1.1s</span></div>
+                <div class="bubble">RAG（检索增强生成）是先从外部知识库检索与问题相关的资料，再把这些资料连同问题一起交给大模型生成回答的技术，能有效降低幻觉并让回答有据可查。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chat-composer">
+            <div class="suggested-row">
+              <button type="button" class="suggest-chip" data-suggest="请总结这段文字的要点：……">总结要点</button>
+              <button type="button" class="suggest-chip" data-suggest="用 Python 写一个快速排序函数">写一个快排</button>
+              <button type="button" class="suggest-chip" data-suggest="把「今天的会议改到下午三点」翻译成英文">翻译成英文</button>
+            </div>
+            <form class="composer-box" data-chat-form data-reply="这是一个原型演示回复：GPT-4o 在日常问答、代码生成与工具调用任务上表现稳定。接入真实供应商后，此处会返回模型的实际生成结果。">
+              <textarea rows="1" placeholder="输入测试提示词，Enter 发送，Shift + Enter 换行" aria-label="测试提示词"></textarea>
+              <button type="submit" class="composer-send" aria-label="发送"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></button>
+            </form>
+            <div class="composer-hint">
+              <span>用于验证模型连通性与效果</span>
+              <span class="num">0 / 4000</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

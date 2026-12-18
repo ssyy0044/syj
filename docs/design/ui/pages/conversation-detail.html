@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对话详情 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="conversation-detail">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="conversations.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回对话列表</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">对话详情 · <span class="mono">conv_9f3a2c</span></h1>
+          <p class="page-desc">智能客服 Agent · v1.2 · GPT-4o · 2026-12-18 14:32:08 开始，共 6 轮对话。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-secondary" data-loading data-toast="已导出对话记录（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>导出</button>
+          <button type="button" class="btn btn-secondary" data-loading data-toast="已重新运行该对话（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>重放</button>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="对话汇总">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>对话轮次</div>
+          <div class="metric-value">6</div>
+          <div class="metric-meta"><span>用户 3 轮 · 助手 3 轮</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-cpu"></use></svg>总 Token</div>
+          <div class="metric-value">4,820</div>
+          <div class="metric-meta"><span>输入 3,640 · 输出 1,180</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>总耗时</div>
+          <div class="metric-value">6.8<small>s</small></div>
+          <div class="metric-meta"><span>首字延迟 0.42s</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>费用估算</div>
+          <div class="metric-value">¥0.38</div>
+          <div class="metric-meta"><span>按 GPT-4o 价格计算</span></div>
+        </div>
+      </section>
+
+      <div class="conv-layout">
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">对话内容</div>
+            <span class="badge badge-success">已完成</span>
+          </div>
+          <div class="panel-body">
+            <div class="conv-transcript">
+              <div class="msg msg-user">
+                <span class="msg-avatar">用</span>
+                <div class="msg-body">
+                  <div class="msg-meta">用户 8421 · 14:32:10</div>
+                  <div class="bubble">你好，我想了解一下企业版套餐的价格和包含的功能。</div>
+                </div>
+              </div>
+              <div class="msg msg-assistant">
+                <span class="msg-avatar">辰</span>
+                <div class="msg-body">
+                  <div class="msg-meta">智能客服 Agent · 14:32:13 <span class="tag">2.4s</span></div>
+                  <div class="bubble">企业版套餐为 ¥1,999/月，包含 10 个 Agent、50 万次月度调用、专属技术支持与 SLA 保障。
+
+根据《产品手册 2026》第 3.2 节，年度付费可享 8 折优惠。</div>
+                  <div class="msg-refs">
+                    <span class="msg-ref"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>产品手册 2026 · 第 3.2 节「企业版套餐」· 相似度 0.92</span>
+                    <span class="msg-ref"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>技术支持 FAQ · 计费与优惠 · 相似度 0.81</span>
+                  </div>
+                  <div class="msg-tools"><span class="tag">知识库检索 312ms</span></div>
+                </div>
+              </div>
+              <div class="msg msg-user">
+                <span class="msg-avatar">用</span>
+                <div class="msg-body">
+                  <div class="msg-meta">用户 8421 · 14:32:20</div>
+                  <div class="bubble">帮我查一下订单 20261218001 的状态</div>
+                </div>
+              </div>
+              <div class="msg msg-assistant">
+                <span class="msg-avatar">辰</span>
+                <div class="msg-body">
+                  <div class="msg-meta">智能客服 Agent · 14:32:23 <span class="tag">1.6s</span></div>
+                  <div class="bubble">订单 20261218001 当前状态为「已发货」，承运商：顺丰速运，预计 12 月 20 日送达。</div>
+                  <div class="msg-tools"><span class="tag">订单查询 API 148ms</span></div>
+                </div>
+              </div>
+              <div class="msg msg-user">
+                <span class="msg-avatar">用</span>
+                <div class="msg-body">
+                  <div class="msg-meta">用户 8421 · 14:32:30</div>
+                  <div class="bubble">可以开增值税专用发票吗？</div>
+                </div>
+              </div>
+              <div class="msg msg-assistant">
+                <span class="msg-avatar">辰</span>
+                <div class="msg-body">
+                  <div class="msg-meta">智能客服 Agent · 14:32:33 <span class="tag">1.4s</span></div>
+                  <div class="bubble">可以。企业版支持开具增值税专用发票，请在「企业信息 - 开票设置」中填写开票资料，我们将在 3 个工作日内寄出。</div>
+                  <div class="msg-tools"><span class="tag">知识库检索 286ms</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="chat-side">
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">链路追踪</div>
+              <span class="muted small">3 轮助手回复</span>
+            </div>
+            <div class="panel-body">
+              <div class="trace-item">
+                <div class="trace-head"><span>第 1 轮 · 套餐咨询</span><span class="badge badge-success no-dot">成功</span></div>
+                <div class="trace-rows">
+                  <span class="trace-row"><span>模型 / 温度</span><b>GPT-4o · 0.7</b></span>
+                  <span class="trace-row"><span>输入 / 输出 Token</span><b>1,120 / 360</b></span>
+                  <span class="trace-row"><span>耗时 / 首字</span><b>2.4s / 0.42s</b></span>
+                  <span class="trace-row"><span>知识库检索</span><b>2 命中 · 312ms</b></span>
+                </div>
+              </div>
+              <div class="trace-item">
+                <div class="trace-head"><span>第 2 轮 · 订单查询</span><span class="badge badge-success no-dot">成功</span></div>
+                <div class="trace-rows">
+                  <span class="trace-row"><span>模型 / 温度</span><b>GPT-4o · 0.7</b></span>
+                  <span class="trace-row"><span>输入 / 输出 Token</span><b>1,480 / 240</b></span>
+                  <span class="trace-row"><span>耗时 / 首字</span><b>1.6s / 0.38s</b></span>
+                  <span class="trace-row"><span>工具调用</span><b>订单查询 API · 148ms</b></span>
+                </div>
+              </div>
+              <div class="trace-item">
+                <div class="trace-head"><span>第 3 轮 · 发票咨询</span><span class="badge badge-success no-dot">成功</span></div>
+                <div class="trace-rows">
+                  <span class="trace-row"><span>模型 / 温度</span><b>GPT-4o · 0.7</b></span>
+                  <span class="trace-row"><span>输入 / 输出 Token</span><b>1,040 / 580</b></span>
+                  <span class="trace-row"><span>耗时 / 首字</span><b>1.4s / 0.40s</b></span>
+                  <span class="trace-row"><span>知识库检索</span><b>1 命中 · 286ms</b></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">人工标注</div>
+              <span class="badge badge-success no-dot">满意</span>
+            </div>
+            <div class="panel-body">
+              <div class="field mb-12">
+                <span class="field-label">满意度评价</span>
+                <div class="check-pill-row">
+                  <label class="check-pill"><input type="radio" name="sat" checked><span>满意</span></label>
+                  <label class="check-pill"><input type="radio" name="sat"><span>一般</span></label>
+                  <label class="check-pill"><input type="radio" name="sat"><span>不满意</span></label>
+                </div>
+              </div>
+              <div class="field mb-12">
+                <label for="conv-note">标注备注</label>
+                <textarea class="textarea min-h-70" id="conv-note" placeholder="记录问题类型或改进建议">回答准确，知识库引用清晰。</textarea>
+              </div>
+              <button type="button" class="btn btn-primary btn-block" data-toast="标注已保存（原型演示）">保存标注</button>
+            </div>
+          </section>
+        </aside>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

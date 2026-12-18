@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>API 密钥 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="system-api-keys">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">API 密钥</h1>
+          <p class="page-desc">管理外部系统调用开放接口的 API Key；密钥只在创建时完整展示一次，列表仅显示前缀。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-primary" data-modal-open="key-modal"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建密钥</button>
+        </div>
+      </div>
+
+      <div class="banner mb-16">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span>本页为前端 Mock 页面，后端 API Key 模块尚未实现，本期仅需登录、不控权；接口落地后将补充权限码。</span>
+      </div>
+
+      <section class="metrics mb-16" aria-label="密钥概览">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>密钥总数</div>
+          <div class="metric-value">5</div>
+          <div class="metric-meta"><span>4 个活跃</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>活跃密钥</div>
+          <div class="metric-value">4</div>
+          <div class="metric-meta"><span>1 个已禁用</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg>本月调用</div>
+          <div class="metric-value">82,410</div>
+          <div class="metric-meta"><span class="delta up">+9.4%</span><span>较上月</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>即将过期</div>
+          <div class="metric-value">1</div>
+          <div class="metric-meta"><span>2026-12-31 到期</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">密钥列表</div>
+          <span class="muted small">共 5 个密钥</span>
+        </div>
+        <div class="panel-body flush">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>名称</th>
+                  <th>密钥前缀</th>
+                  <th>权限范围</th>
+                  <th>状态</th>
+                  <th>最近使用</th>
+                  <th>过期时间</th>
+                  <th class="right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="cell-title">生产环境 · 客服集成</span><span class="cell-sub">创建于 2026-08-12 · admin</span></td>
+                  <td><span class="mono">sk-cg-••••9f2a</span></td>
+                  <td><span class="tag-row"><span class="tag">agent:list</span><span class="tag">knowledge:retrieve</span></span></td>
+                  <td><span class="badge badge-success">活跃</span></td>
+                  <td class="num muted">2 分钟前</td>
+                  <td class="num muted">永不过期</td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="icon-btn" title="复制密钥" aria-label="复制密钥" data-copy="sk-cg-demo-9f2a"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+                      <button type="button" class="icon-btn" title="禁用" aria-label="禁用密钥" data-loading data-toast="已禁用密钥「生产环境 · 客服集成」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg></button>
+                      <button type="button" class="icon-btn" title="删除" aria-label="删除密钥" data-confirm="删除后使用该密钥的外部调用将立即失败，且不可恢复。" data-confirm-title="删除 API 密钥" data-confirm-sub="生产环境 · 客服集成" data-confirm-done="已删除密钥「生产环境 · 客服集成」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="cell-title">数据看板 · 只读</span><span class="cell-sub">创建于 2026-09-03 · operator</span></td>
+                  <td><span class="mono">sk-cg-••••4c1e</span></td>
+                  <td><span class="tag-row"><span class="tag">agent:list</span><span class="tag">analytics:read</span></span></td>
+                  <td><span class="badge badge-success">活跃</span></td>
+                  <td class="num muted">1 小时前</td>
+                  <td class="num muted">2027-06-30</td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="icon-btn" title="复制密钥" aria-label="复制密钥" data-copy="sk-cg-demo-4c1e"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+                      <button type="button" class="icon-btn" title="禁用" aria-label="禁用密钥" data-loading data-toast="已禁用密钥「数据看板 · 只读」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg></button>
+                      <button type="button" class="icon-btn" title="删除" aria-label="删除密钥" data-confirm="删除后使用该密钥的外部调用将立即失败，且不可恢复。" data-confirm-title="删除 API 密钥" data-confirm-sub="数据看板 · 只读" data-confirm-done="已删除密钥「数据看板 · 只读」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="cell-title">测试环境</span><span class="cell-sub">创建于 2026-11-20 · admin</span></td>
+                  <td><span class="mono">sk-cg-••••7b03</span></td>
+                  <td><span class="tag-row"><span class="tag">agent:*</span></span></td>
+                  <td><span class="badge badge-success">活跃</span></td>
+                  <td class="num muted">3 天前</td>
+                  <td class="num"><span class="badge badge-warn no-dot">2026-12-31 到期</span></td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="icon-btn" title="复制密钥" aria-label="复制密钥" data-copy="sk-cg-demo-7b03"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+                      <button type="button" class="icon-btn" title="禁用" aria-label="禁用密钥" data-loading data-toast="已禁用密钥「测试环境」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg></button>
+                      <button type="button" class="icon-btn" title="删除" aria-label="删除密钥" data-confirm="删除后使用该密钥的外部调用将立即失败，且不可恢复。" data-confirm-title="删除 API 密钥" data-confirm-sub="测试环境" data-confirm-done="已删除密钥「测试环境」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="cell-title">旧版集成</span><span class="cell-sub">创建于 2026-04-08 · admin</span></td>
+                  <td><span class="mono">sk-cg-••••2d8f</span></td>
+                  <td><span class="tag-row"><span class="tag">agent:list</span></span></td>
+                  <td><span class="badge badge-neutral">已禁用</span></td>
+                  <td class="num muted">2026-10-12</td>
+                  <td class="num muted">已过期</td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="icon-btn" title="启用" aria-label="启用密钥" data-loading data-toast="已启用密钥「旧版集成」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+                      <button type="button" class="icon-btn" title="删除" aria-label="删除密钥" data-confirm="删除后使用该密钥的外部调用将立即失败，且不可恢复。" data-confirm-title="删除 API 密钥" data-confirm-sub="旧版集成" data-confirm-done="已删除密钥「旧版集成」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="cell-title">定时任务</span><span class="cell-sub">创建于 2026-10-15 · operator</span></td>
+                  <td><span class="mono">sk-cg-••••a55c</span></td>
+                  <td><span class="tag-row"><span class="tag">tool:test</span></span></td>
+                  <td><span class="badge badge-success">活跃</span></td>
+                  <td class="num muted">昨天 23:00</td>
+                  <td class="num muted">永不过期</td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="icon-btn" title="复制密钥" aria-label="复制密钥" data-copy="sk-cg-demo-a55c"><svg class="icon" aria-hidden="true"><use href="#i-copy"></use></svg></button>
+                      <button type="button" class="icon-btn" title="禁用" aria-label="禁用密钥" data-loading data-toast="已禁用密钥「定时任务」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg></button>
+                      <button type="button" class="icon-btn" title="删除" aria-label="删除密钥" data-confirm="删除后使用该密钥的外部调用将立即失败，且不可恢复。" data-confirm-title="删除 API 密钥" data-confirm-sub="定时任务" data-confirm-done="已删除密钥「定时任务」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="table-foot">
+          <span>共 5 条，当前显示 1–5 条</span>
+          <a class="link" href="system-audit.html">查看审计日志</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="key-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="key-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="key-title">新建 API 密钥</div>
+        <div class="modal-sub">创建后请立即保存完整密钥，页面关闭后不再展示</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <form data-demo-form data-toast="API 密钥已创建（原型演示）">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="key-name">名称 <span class="req">*</span></label>
+            <input class="input" id="key-name" type="text" placeholder="例如：生产环境 · 客服集成">
+          </div>
+          <div class="field span-2">
+            <span class="field-label">权限范围</span>
+            <div class="check-pill-row">
+              <label class="check-pill"><input type="checkbox" checked><span>agent:list</span></label>
+              <label class="check-pill"><input type="checkbox"><span>agent:create</span></label>
+              <label class="check-pill"><input type="checkbox" checked><span>knowledge:retrieve</span></label>
+              <label class="check-pill"><input type="checkbox"><span>tool:test</span></label>
+              <label class="check-pill"><input type="checkbox"><span>analytics:read</span></label>
+            </div>
+          </div>
+          <div class="field span-2">
+            <label for="key-expire">过期时间</label>
+            <select class="select" id="key-expire">
+              <option selected>永不过期</option>
+              <option>30 天后</option>
+              <option>90 天后</option>
+              <option>1 年后</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+        <button type="submit" class="btn btn-primary">创建密钥</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

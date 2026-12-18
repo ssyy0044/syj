@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>对话日志 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="conversations">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">对话日志</h1>
+          <p class="page-desc">查看与分析平台对话记录，支持按 Agent、状态、满意度筛选并进入详情查看链路追踪。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-secondary" data-loading data-toast="对话日志已导出（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>导出</button>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="对话概览">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>对话总数</div>
+          <div class="metric-value">12,847</div>
+          <div class="metric-meta"><span class="delta up">+12.6%</span><span>较昨日</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>平均轮数</div>
+          <div class="metric-value">4.2<small>轮</small></div>
+          <div class="metric-meta"><span>较上周 +0.3 轮</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>平均耗时</div>
+          <div class="metric-value">3.5<small>s</small></div>
+          <div class="metric-meta"><span class="delta up">-0.4s</span><span>较上周</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>满意度</div>
+          <div class="metric-value">92<small>%</small></div>
+          <div class="metric-meta"><span>基于 1,284 条有效评价</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">对话列表</div>
+          <span class="muted small">今日 1,247 条对话</span>
+        </div>
+        <div class="panel-body flush-bottom">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input type="search" placeholder="搜索会话 ID、用户…" data-filter-target="#conv-table" aria-label="搜索对话">
+            </div>
+            <select class="filter-select" data-filter-target="#conv-table" data-filter-key="agent" aria-label="Agent 筛选">
+              <option value="">全部 Agent</option>
+              <option value="cs">智能客服 Agent</option>
+              <option value="cr">代码审查 Agent</option>
+              <option value="da">数据分析 Agent</option>
+              <option value="cg">内容生成 Agent</option>
+              <option value="tr">翻译助手 Agent</option>
+              <option value="tk">工单处理 Agent</option>
+            </select>
+            <select class="filter-select" data-filter-target="#conv-table" data-filter-key="status" aria-label="状态筛选">
+              <option value="">全部状态</option>
+              <option value="completed">已完成</option>
+              <option value="active">进行中</option>
+              <option value="error">异常</option>
+              <option value="failed">失败</option>
+            </select>
+            <select class="filter-select" data-filter-target="#conv-table" data-filter-key="satisfaction" aria-label="满意度筛选">
+              <option value="">全部满意度</option>
+              <option value="good">满意</option>
+              <option value="bad">不满意</option>
+              <option value="none">未评价</option>
+            </select>
+            <span class="grow"></span>
+            <div class="segmented" role="group" aria-label="时间范围">
+              <button type="button" class="segmented-btn is-active">今天</button>
+              <button type="button" class="segmented-btn">昨天</button>
+              <button type="button" class="segmented-btn">近 7 天</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="conv-table">
+            <thead>
+              <tr>
+                <th>会话 ID</th>
+                <th>Agent</th>
+                <th>用户 / 渠道</th>
+                <th class="right">轮次</th>
+                <th>状态</th>
+                <th class="right">Token</th>
+                <th class="right">耗时</th>
+                <th>满意度</th>
+                <th>标注</th>
+                <th>开始时间</th>
+                <th class="right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-agent="cs" data-status="completed" data-satisfaction="good">
+                <td><a class="mono link" href="conversation-detail.html">conv_9f3a2c</a></td>
+                <td>智能客服 Agent</td>
+                <td>用户 8421<span class="cell-sub">Web 渠道</span></td>
+                <td class="right num">6</td>
+                <td><span class="badge badge-success">已完成</span></td>
+                <td class="right num">4,820</td>
+                <td class="right num">6.8s</td>
+                <td><span class="badge badge-success no-dot">满意</span></td>
+                <td><span class="badge badge-neutral no-dot">已标注</span></td>
+                <td class="num muted">2026-12-18 14:32</td>
+                <td class="right"><a class="text-action" href="conversation-detail.html">查看</a></td>
+              </tr>
+              <tr data-agent="cr" data-status="completed" data-satisfaction="good">
+                <td><a class="mono link" href="conversation-detail.html">conv_8d71be</a></td>
+                <td>代码审查 Agent</td>
+                <td>用户 2107<span class="cell-sub">API 调用</span></td>
+                <td class="right num">3</td>
+                <td><span class="badge badge-success">已完成</span></td>
+                <td class="right num">12,640</td>
+                <td class="right num">18.2s</td>
+                <td><span class="badge badge-success no-dot">满意</span></td>
+                <td><span class="badge badge-neutral no-dot">未标注</span></td>
+                <td class="num muted">2026-12-18 14:18</td>
+                <td class="right"><a class="text-action" href="conversation-detail.html">查看</a></td>
+              </tr>
+              <tr data-agent="da" data-status="active" data-satisfaction="none">
+                <td><a class="mono link" href="conversation-detail.html">conv_7a53c1</a></td>
+                <td>数据分析 Agent</td>
+                <td>用户 5519<span class="cell-sub">Web 渠道</span></td>
+                <td class="right num">8</td>
+                <td><span class="badge badge-info">进行中</span></td>
+                <td class="right num">9,210</td>
+                <td class="right num">24.6s</td>
+                <td><span class="muted">未评价</span></td>
+                <td><span class="badge badge-neutral no-dot">未标注</span></td>
+                <td class="num muted">2026-12-18 14:05</td>
+                <td class="right"><a class="text-action" href="conversation-detail.html">查看</a></td>
+              </tr>
+              <tr data-agent="cg" data-status="error" data-satisfaction="bad">
+                <td><a class="mono link" href="conversation-detail.html">conv_6c20aa</a></td>
+                <td>内容生成 Agent</td>
+                <td>用户 3302<span class="cell-sub">Web 渠道</span></td>
+                <td class="right num">4</td>
+                <td><span class="badge badge-warn">异常</span></td>
+                <td class="right num">3,405</td>
+                <td class="right num">12.1s</td>
+                <td><span class="badge badge-danger no-dot">不满意</span></td>
+                <td><span class="badge badge-neutral no-dot">已标注</span></td>
+                <td class="num muted">2026-12-18 13:47</td>
+                <td class="right"><a class="text-action" href="conversation-detail.html">查看</a></td>
+              </tr>
+              <tr data-agent="tr" data-status="completed" data-satisfaction="good">
+                <td><a class="mono link" href="conversation-detail.html">conv_5f1e92</a></td>
+                <td>翻译助手 Agent</td>
+                <td>用户 7741<span class="cell-sub">API 调用</span></td>
+                <td class="right num">2</td>
+                <td><span class="badge badge-success">已完成</span></td>
+                <td class="right num">1,180</td>
+                <td class="right num">2.4s</td>
+                <td><span class="badge badge-success no-dot">满意</span></td>
+                <td><span class="badge badge-neutral no-dot">已标注</span></td>
+                <td class="num muted">2026-12-18 13:20</td>
+                <td class="right"><a class="text-action" href="conversation-detail.html">查看</a></td>
+              </tr>
+              <tr data-agent="cs" data-status="completed" data-satisfaction="good">
+                <td><a class="mono link" href="conversation-detail.html">conv_4b8d07</a></td>
+                <td>智能客服 Agent</td>
+                <td>用户 1936<span class="cell-sub">Web 渠道</span></td>
+                <td class="right num">5</td>
+                <td><span class="badge badge-success">已完成</span></td>
+                <td class="right num">3,920</td>
+                <td class="right num">5.9s</td>
+                <td><span class="badge badge-success no-dot">满意</span></td>
+                <td><span class="badge badge-neutral no-dot">未标注</span></td>
+                <td class="num muted">2026-12-18 13:58</td>
+                <td class="right"><a class="text-action" href="conversation-detail.html">查看</a></td>
+              </tr>
+              <tr data-agent="tk" data-status="completed" data-satisfaction="good">
+                <td><a class="mono link" href="conversation-detail.html">conv_3a7c55</a></td>
+                <td>工单处理 Agent</td>
+                <td>用户 6608<span class="cell-sub">企业微信</span></td>
+                <td class="right num">7</td>
+                <td><span class="badge badge-success">已完成</span></td>
+                <td class="right num">6,480</td>
+                <td class="right num">11.4s</td>
+                <td><span class="badge badge-success no-dot">满意</span></td>
+                <td><span class="badge badge-neutral no-dot">已标注</span></td>
+                <td class="num muted">2026-12-18 12:40</td>
+                <td class="right"><a class="text-action" href="conversation-detail.html">查看</a></td>
+              </tr>
+              <tr data-agent="cs" data-status="failed" data-satisfaction="none">
+                <td><a class="mono link" href="conversation-detail.html">conv_2d6e18</a></td>
+                <td>智能客服 Agent</td>
+                <td>用户 9055<span class="cell-sub">Web 渠道</span></td>
+                <td class="right num">3</td>
+                <td><span class="badge badge-danger">失败</span></td>
+                <td class="right num">1,240</td>
+                <td class="right num">30.0s</td>
+                <td><span class="muted">未评价</span></td>
+                <td><span class="badge badge-neutral no-dot">未标注</span></td>
+                <td class="num muted">2026-12-18 12:12</td>
+                <td class="right"><a class="text-action" href="conversation-detail.html">查看</a></td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-filter-empty" id="conv-table-empty" hidden>没有匹配的对话，请调整搜索或筛选条件。</div>
+        </div>
+        <div class="table-foot">
+          <span>共 12,847 条，当前显示 1–8 条</span>
+          <div class="pagination">
+            <button type="button" class="page-btn" disabled aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" class="page-btn is-active">1</button>
+            <button type="button" class="page-btn">2</button>
+            <button type="button" class="page-btn">3</button>
+            <button type="button" class="page-btn" aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

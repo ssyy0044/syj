@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>系统配置 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="system-settings">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">系统配置</h1>
+          <p class="page-desc">配置平台基础信息、模型默认参数、存储与安全策略；当前为 Mock 页面，保存仅做原型演示。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-secondary" data-confirm="恢复默认配置将覆盖当前全部系统设置。" data-confirm-title="恢复默认配置" data-confirm-sub="系统配置" data-confirm-ok="确认恢复" data-confirm-done="已恢复默认配置（原型演示）">恢复默认</button>
+        </div>
+      </div>
+
+      <form class="form-layout" data-demo-form data-toast="系统配置已保存（原型演示）">
+        <aside class="form-aside" aria-label="配置分区">
+          <div class="form-aside-title">配置分区</div>
+          <a class="form-nav-item is-current" href="#set-basic"><i class="ico"></i>基础设置</a>
+          <a class="form-nav-item" href="#set-model"><i class="ico"></i>模型与调用</a>
+          <a class="form-nav-item" href="#set-storage"><i class="ico"></i>存储与索引</a>
+          <a class="form-nav-item" href="#set-security"><i class="ico"></i>安全策略</a>
+          <div class="form-nav-tip">
+            <strong>提示</strong>
+            本地开发默认使用 SQLite、fakeredis 与本地文件存储；切换为 MySQL / Redis / MinIO 需要同时调整后端环境变量与基础设施。
+          </div>
+        </aside>
+
+        <div class="form-main">
+          <section class="panel" id="set-basic">
+            <div class="form-section-head">
+              <span class="section-index">01</span>
+              <div>
+                <div class="section-title">基础设置</div>
+                <div class="section-sub">平台名称、访问地址与区域设置</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="set-name">平台名称</label>
+                  <input class="input" id="set-name" type="text" value="辰光 Agent">
+                </div>
+                <div class="field">
+                  <label for="set-url">站点访问地址</label>
+                  <input class="input input-mono" id="set-url" type="url" value="http://localhost:5173">
+                </div>
+                <div class="field">
+                  <label for="set-lang">默认语言</label>
+                  <select class="select" id="set-lang">
+                    <option selected>简体中文</option>
+                    <option>English</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="set-tz">时区</label>
+                  <select class="select" id="set-tz">
+                    <option selected>Asia/Shanghai（UTC+8）</option>
+                    <option>UTC</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="set-model">
+            <div class="form-section-head">
+              <span class="section-index">02</span>
+              <div>
+                <div class="section-title">模型与调用</div>
+                <div class="section-sub">平台级默认模型参数与月度预算</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid cols-3">
+                <div class="field">
+                  <label for="set-default-model">默认模型</label>
+                  <select class="select" id="set-default-model">
+                    <option selected>GPT-4o</option>
+                    <option>Claude Sonnet 4.5</option>
+                    <option>DeepSeek-V3</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="set-temp">默认 Temperature</label>
+                  <input class="input" id="set-temp" type="number" min="0" max="2" step="0.1" value="0.7">
+                </div>
+                <div class="field">
+                  <label for="set-timeout">单次调用超时（秒）</label>
+                  <input class="input" id="set-timeout" type="number" value="30">
+                </div>
+                <div class="field">
+                  <label for="set-budget">月度预算（¥）</label>
+                  <input class="input" id="set-budget" type="number" value="40000">
+                </div>
+                <div class="field">
+                  <label for="set-max-retry">失败重试次数</label>
+                  <input class="input" id="set-max-retry" type="number" min="0" max="5" value="2">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="set-storage">
+            <div class="form-section-head">
+              <span class="section-index">03</span>
+              <div>
+                <div class="section-title">存储与索引</div>
+                <div class="section-sub">对象存储后端与知识库上传限制</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="set-storage-backend">存储后端</label>
+                  <select class="select" id="set-storage-backend">
+                    <option selected>本地文件存储（local）</option>
+                    <option>MinIO（minio）</option>
+                  </select>
+                  <span class="form-hint">本地模式文件落 <code>storage/</code> 目录，可通过环境变量切换为 MinIO</span>
+                </div>
+                <div class="field">
+                  <label for="set-max-size">单文件大小上限（MB）</label>
+                  <input class="input" id="set-max-size" type="number" value="50">
+                </div>
+                <div class="field span-2">
+                  <label for="set-file-types">允许上传的文件类型</label>
+                  <input class="input input-mono" id="set-file-types" type="text" value="pdf, docx, md, txt, html, csv">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="set-security">
+            <div class="form-section-head">
+              <span class="section-index">04</span>
+              <div>
+                <div class="section-title">安全策略</div>
+                <div class="section-sub">Token 有效期、验证码与新用户默认角色</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid cols-3">
+                <div class="field">
+                  <label for="set-jwt">JWT 有效期（分钟）</label>
+                  <input class="input" id="set-jwt" type="number" value="30">
+                </div>
+                <div class="field">
+                  <label for="set-captcha-ttl">验证码有效期（分钟）</label>
+                  <input class="input" id="set-captcha-ttl" type="number" value="5">
+                </div>
+                <div class="field">
+                  <label for="set-default-role">新用户默认角色</label>
+                  <select class="select" id="set-default-role">
+                    <option selected>只读用户（viewer）</option>
+                    <option>运营人员（operator）</option>
+                  </select>
+                </div>
+              </div>
+              <div class="switch-row mt-16">
+                <div>
+                  <div class="switch-row-title">验证码一次性使用</div>
+                  <div class="switch-row-desc">验证码首次校验后立即失效（成功或失败均消费），防止同一 key 暴力重试。</div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="true" aria-label="验证码一次性使用"></button>
+              </div>
+              <div class="switch-row">
+                <div>
+                  <div class="switch-row-title">提权保护</div>
+                  <div class="switch-row-desc">非超级管理员不得分配 admin 角色、修改 admin 角色权限、删除自己或内置 admin 角色。</div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="true" aria-label="提权保护"></button>
+              </div>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <span class="left">配置保存后立即生效（原型演示）</span>
+            <button type="button" class="btn btn-secondary" data-toast="已重置为上次保存的配置（原型演示）">重置修改</button>
+            <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg>保存配置</button>
+          </div>
+        </div>
+      </form>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>文档管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="knowledge-documents">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="knowledge-detail.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回知识库详情</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">文档管理 · 产品手册 2026</h1>
+          <p class="page-desc">上传、重试与删除知识库文档；失败文档会展示错误原因，可一键重试解析。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="knowledge-segments.html"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>分段管理</a>
+          <a class="btn btn-secondary" href="knowledge-test.html"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>检索测试</a>
+        </div>
+      </div>
+
+      <section class="panel mb-16">
+        <div class="panel-body">
+          <label class="dropzone">
+            <input type="file" data-upload multiple aria-label="选择要上传的文档">
+            <span class="dropzone-ico"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></span>
+            <strong>拖拽文件到此处，或点击选择文件</strong>
+            <span>支持 pdf / docx / md / txt / html / csv，单文件不超过 50 MB；上传后将自动解析并建立索引</span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">文档列表</div>
+          <span class="muted small">共 128 个文档</span>
+        </div>
+        <div class="panel-body flush-bottom">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input type="search" placeholder="搜索文件名…" data-filter-target="#docs-table" aria-label="搜索文档">
+            </div>
+            <select class="filter-select" data-filter-target="#docs-table" data-filter-key="status" aria-label="状态筛选">
+              <option value="">全部状态</option>
+              <option value="completed">已完成</option>
+              <option value="processing">处理中</option>
+              <option value="pending">待处理</option>
+              <option value="failed">失败</option>
+            </select>
+            <select class="filter-select" data-filter-target="#docs-table" data-filter-key="type" aria-label="类型筛选">
+              <option value="">全部类型</option>
+              <option value="pdf">PDF</option>
+              <option value="docx">DOCX</option>
+              <option value="md">Markdown</option>
+              <option value="txt">TXT</option>
+              <option value="html">HTML</option>
+              <option value="csv">CSV</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="docs-table">
+            <thead>
+              <tr>
+                <th>文件名</th>
+                <th>类型</th>
+                <th class="right">大小</th>
+                <th>状态</th>
+                <th class="right">分段数</th>
+                <th class="right">字数</th>
+                <th>上传人</th>
+                <th>上传时间</th>
+                <th class="right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="completed" data-type="pdf">
+                <td>
+                  <div class="cell-main">
+                    <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                    <span>产品功能总览.pdf</span>
+                  </div>
+                </td>
+                <td><span class="tag">pdf</span></td>
+                <td class="right num">2.4 MB</td>
+                <td><span class="badge badge-success">已完成</span></td>
+                <td class="right num">186</td>
+                <td class="right num">42,310</td>
+                <td>admin</td>
+                <td class="num muted">2026-12-18 10:12</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="text-action" href="knowledge-segments.html">查看分段</a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除文档" data-confirm="将同时删除该文档的 186 个分段，且不可恢复。" data-confirm-title="删除文档" data-confirm-sub="产品功能总览.pdf" data-confirm-done="已删除文档「产品功能总览.pdf」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="completed" data-type="docx">
+                <td>
+                  <div class="cell-main">
+                    <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                    <span>定价与套餐说明.docx</span>
+                  </div>
+                </td>
+                <td><span class="tag">docx</span></td>
+                <td class="right num">860 KB</td>
+                <td><span class="badge badge-success">已完成</span></td>
+                <td class="right num">64</td>
+                <td class="right num">12,840</td>
+                <td>admin</td>
+                <td class="num muted">2026-12-18 10:12</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="text-action" href="knowledge-segments.html">查看分段</a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除文档" data-confirm="将同时删除该文档的 64 个分段，且不可恢复。" data-confirm-title="删除文档" data-confirm-sub="定价与套餐说明.docx" data-confirm-done="已删除文档「定价与套餐说明.docx」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="completed" data-type="md">
+                <td>
+                  <div class="cell-main">
+                    <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                    <span>快速上手指南.md</span>
+                  </div>
+                </td>
+                <td><span class="tag">md</span></td>
+                <td class="right num">128 KB</td>
+                <td><span class="badge badge-success">已完成</span></td>
+                <td class="right num">48</td>
+                <td class="right num">9,260</td>
+                <td>operator</td>
+                <td class="num muted">2026-12-17 16:40</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="text-action" href="knowledge-segments.html">查看分段</a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除文档" data-confirm="将同时删除该文档的 48 个分段，且不可恢复。" data-confirm-title="删除文档" data-confirm-sub="快速上手指南.md" data-confirm-done="已删除文档「快速上手指南.md」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="completed" data-type="pdf">
+                <td>
+                  <div class="cell-main">
+                    <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                    <span>API 接入文档.pdf</span>
+                  </div>
+                </td>
+                <td><span class="tag">pdf</span></td>
+                <td class="right num">5.1 MB</td>
+                <td><span class="badge badge-success">已完成</span></td>
+                <td class="right num">312</td>
+                <td class="right num">86,420</td>
+                <td>admin</td>
+                <td class="num muted">2026-12-17 14:22</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="text-action" href="knowledge-segments.html">查看分段</a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除文档" data-confirm="将同时删除该文档的 312 个分段，且不可恢复。" data-confirm-title="删除文档" data-confirm-sub="API 接入文档.pdf" data-confirm-done="已删除文档「API 接入文档.pdf」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="completed" data-type="txt">
+                <td>
+                  <div class="cell-main">
+                    <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                    <span>版本发布记录.txt</span>
+                  </div>
+                </td>
+                <td><span class="tag">txt</span></td>
+                <td class="right num">96 KB</td>
+                <td><span class="badge badge-success">已完成</span></td>
+                <td class="right num">22</td>
+                <td class="right num">4,180</td>
+                <td>operator</td>
+                <td class="num muted">2026-12-16 11:05</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="text-action" href="knowledge-segments.html">查看分段</a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除文档" data-confirm="将同时删除该文档的 22 个分段，且不可恢复。" data-confirm-title="删除文档" data-confirm-sub="版本发布记录.txt" data-confirm-done="已删除文档「版本发布记录.txt」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="completed" data-type="html">
+                <td>
+                  <div class="cell-main">
+                    <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                    <span>常见问题汇总.html</span>
+                  </div>
+                </td>
+                <td><span class="tag">html</span></td>
+                <td class="right num">640 KB</td>
+                <td><span class="badge badge-success">已完成</span></td>
+                <td class="right num">74</td>
+                <td class="right num">18,330</td>
+                <td>admin</td>
+                <td class="num muted">2026-12-15 09:30</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="text-action" href="knowledge-segments.html">查看分段</a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除文档" data-confirm="将同时删除该文档的 74 个分段，且不可恢复。" data-confirm-title="删除文档" data-confirm-sub="常见问题汇总.html" data-confirm-done="已删除文档「常见问题汇总.html」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="processing" data-type="pdf">
+                <td>
+                  <div class="cell-main">
+                    <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                    <span>渠道政策补充说明.pdf</span>
+                  </div>
+                </td>
+                <td><span class="tag">pdf</span></td>
+                <td class="right num">3.2 MB</td>
+                <td><span class="badge badge-info">处理中</span></td>
+                <td class="right num muted">—</td>
+                <td class="right num muted">—</td>
+                <td>operator</td>
+                <td class="num muted">2026-12-18 10:18</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <span class="muted xsmall">解析中…</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="failed" data-type="csv">
+                <td>
+                  <div class="cell-main">
+                    <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                    <span>旧版报价单.csv<span class="cell-sub">解析失败：编码不支持，仅支持 UTF-8 编码的 CSV 文件</span></span>
+                  </div>
+                </td>
+                <td><span class="tag">csv</span></td>
+                <td class="right num">42 KB</td>
+                <td><span class="badge badge-danger">失败</span></td>
+                <td class="right num muted">—</td>
+                <td class="right num muted">—</td>
+                <td>operator</td>
+                <td class="num muted">2026-12-14 15:48</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-loading data-toast="已重新提交解析任务（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>重试</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除文档" data-confirm="删除后不可恢复，可重新上传正确编码的文件。" data-confirm-title="删除文档" data-confirm-sub="旧版报价单.csv" data-confirm-done="已删除文档「旧版报价单.csv」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-filter-empty" id="docs-table-empty" hidden>没有匹配的文档，请调整搜索或筛选条件。</div>
+        </div>
+        <div class="table-foot">
+          <span>共 128 条，当前显示 1–8 条</span>
+          <div class="pagination">
+            <button type="button" class="page-btn" disabled aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" class="page-btn is-active">1</button>
+            <button type="button" class="page-btn">2</button>
+            <button type="button" class="page-btn">3</button>
+            <button type="button" class="page-btn" aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

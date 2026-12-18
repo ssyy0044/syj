@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人信息 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="profile">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">个人信息</h1>
+          <p class="page-desc">查看当前登录账号、角色与有效权限；权限变更后可点击下方按钮重新拉取。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="settings.html"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>个人设置</a>
+          <button type="button" class="btn btn-primary" data-loading data-toast="已重新拉取 /users/me（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>刷新权限</button>
+        </div>
+      </div>
+
+      <section class="panel profile-hero mb-16">
+        <span class="avatar avatar-xl">管</span>
+        <div class="grow">
+          <div class="detail-name">
+            管理员
+            <span class="badge badge-info">超级管理员</span>
+            <span class="badge badge-outline no-dot">is_superuser · true</span>
+          </div>
+          <div class="profile-meta">
+            <span><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>admin</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>admin@example.com</span>
+            <span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>最后登录 2026-12-18 09:12</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-secondary" data-toast="资料编辑功能暂未开放（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑资料</button>
+      </section>
+
+      <div class="grid-2-1 mb-16">
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">账号信息</div>
+          </div>
+          <div class="panel-body">
+            <dl class="kv">
+              <dt>用户 ID</dt>
+              <dd class="num">1</dd>
+              <dt>用户名</dt>
+              <dd>admin</dd>
+              <dt>邮箱</dt>
+              <dd>admin@example.com</dd>
+              <dt>账号状态</dt>
+              <dd><span class="badge badge-success">启用</span></dd>
+              <dt>超级管理员</dt>
+              <dd>是 · 直接放行所有权限校验</dd>
+              <dt>最后登录</dt>
+              <dd class="num">2026-12-18 09:12:41</dd>
+              <dt>创建时间</dt>
+              <dd class="num">2026-01-05 10:00:00</dd>
+            </dl>
+          </div>
+        </section>
+
+        <div class="section-stack">
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">角色</div>
+            </div>
+            <div class="panel-body">
+              <div class="rank-item">
+                <span class="avatar avatar-sm">管</span>
+                <div class="rank-main">
+                  <div class="rank-name">管理员 <span class="badge badge-info no-dot">内置</span></div>
+                  <div class="rank-meta"><span class="mono">admin</span> · 拥有全部权限码</div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div class="banner">
+            <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+            <span>后端每次请求都会从数据库实时读取角色与权限，管理员调整权限后无需重新登录。</span>
+          </div>
+        </div>
+      </div>
+
+      <section class="panel mb-16">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">有效权限</div>
+            <div class="panel-sub">来自 GET /api/v1/users/me 的权限码去重并集；超级管理员返回系统全部权限</div>
+          </div>
+          <span class="badge badge-info no-dot">42 项</span>
+        </div>
+        <div class="panel-body">
+          <div class="perm-chips">
+            <span class="perm-chip">user:list</span>
+            <span class="perm-chip">user:create</span>
+            <span class="perm-chip">user:assign</span>
+            <span class="perm-chip">user:delete</span>
+            <span class="perm-chip">role:list</span>
+            <span class="perm-chip">role:create</span>
+            <span class="perm-chip">role:update</span>
+            <span class="perm-chip">role:assign</span>
+            <span class="perm-chip">role:delete</span>
+            <span class="perm-chip">permission:list</span>
+            <span class="perm-chip">provider:list</span>
+            <span class="perm-chip">provider:create</span>
+            <span class="perm-chip">provider:test</span>
+            <span class="perm-chip">model:list</span>
+            <span class="perm-chip">model:create</span>
+            <span class="perm-chip">prompt:list</span>
+            <span class="perm-chip">prompt:publish</span>
+            <span class="perm-chip">knowledge:list</span>
+            <span class="perm-chip">knowledge:upload</span>
+            <span class="perm-chip">knowledge:retrieve</span>
+            <span class="perm-chip">tool:list</span>
+            <span class="perm-chip">tool:test</span>
+            <span class="perm-chip">agent:list</span>
+            <span class="perm-chip">agent:create</span>
+            <span class="perm-chip">agent:update</span>
+            <span class="perm-chip">agent:publish</span>
+            <span class="perm-chip">agent:delete</span>
+            <span class="perm-chip">agent:*</span>
+            <span class="perm-chip">model:*</span>
+            <span class="perm-chip">prompt:*</span>
+            <span class="perm-chip">knowledge:*</span>
+            <span class="perm-chip">tool:*</span>
+            <span class="perm-chip">+10 项</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">最近操作</div>
+          <a class="text-action" href="system-audit.html">查看审计日志</a>
+        </div>
+        <div class="panel-body flush">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>时间</th>
+                  <th>操作</th>
+                  <th>模块</th>
+                  <th>对象</th>
+                  <th>详情</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num muted">14:32:15</td>
+                  <td><span class="badge badge-info no-dot">创建</span></td>
+                  <td>Agent</td>
+                  <td>智能客服 Agent</td>
+                  <td>创建 Agent 并保存为草稿 v0.1</td>
+                </tr>
+                <tr>
+                  <td class="num muted">14:28:10</td>
+                  <td><span class="badge badge-danger no-dot">删除</span></td>
+                  <td>知识库</td>
+                  <td>测试知识库</td>
+                  <td>级联删除 4 个文档与 36 个分段</td>
+                </tr>
+                <tr>
+                  <td class="num muted">14:12:41</td>
+                  <td><span class="badge badge-info no-dot">更新</span></td>
+                  <td>模型管理</td>
+                  <td>GPT-4o</td>
+                  <td>将 GPT-4o 设为默认模型</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

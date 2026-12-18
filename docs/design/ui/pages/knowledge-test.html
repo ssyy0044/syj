@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>检索测试 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="knowledge-test">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="knowledge-detail.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回知识库详情</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">检索测试 · 产品手册 2026</h1>
+          <p class="page-desc">输入问题验证检索效果与分段命中情况；可临时调整检索方式、Top K 与相似度阈值。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="knowledge-segments.html"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>分段管理</a>
+          <a class="btn btn-secondary" href="knowledge-documents.html"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>文档管理</a>
+        </div>
+      </div>
+
+      <div class="retrieval-layout">
+        <aside class="retrieval-side">
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">检索参数</div>
+              <span class="badge badge-info no-dot">默认取自知识库配置</span>
+            </div>
+            <div class="panel-body">
+              <div class="field mb-12">
+                <label for="retrieval-query">查询问题</label>
+                <textarea class="textarea min-h-84" id="retrieval-query">企业版套餐包含哪些功能？</textarea>
+              </div>
+              <div class="field mb-12">
+                <label for="retrieval-strategy">检索方式</label>
+                <select class="select" id="retrieval-strategy">
+                  <option selected>混合检索（hybrid）</option>
+                  <option>向量检索（vector）</option>
+                  <option>全文检索（fulltext）</option>
+                </select>
+              </div>
+              <div class="form-grid">
+                <div class="field">
+                  <label for="retrieval-topk">Top K</label>
+                  <input class="input" id="retrieval-topk" type="number" min="1" max="20" value="5">
+                </div>
+                <div class="field">
+                  <label for="retrieval-threshold">相似度阈值</label>
+                  <input class="input" id="retrieval-threshold" type="number" min="0" max="1" step="0.05" value="0.7">
+                </div>
+              </div>
+              <button type="button" class="btn btn-primary btn-block mt-16" data-retrieval-run>
+                <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>执行检索
+              </button>
+              <span class="form-hint mt-8">执行检索需要 <code>knowledge:retrieve</code> 权限</span>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <div class="panel-title">知识库信息</div>
+            </div>
+            <div class="panel-body">
+              <dl class="kv">
+                <dt>知识库</dt>
+                <dd>产品手册 2026</dd>
+                <dt>文档数</dt>
+                <dd class="num">128</dd>
+                <dt>分段数</dt>
+                <dd class="num">1,284</dd>
+                <dt>向量化模型</dt>
+                <dd class="mono">text-embedding-3-large</dd>
+                <dt>分段策略</dt>
+                <dd>fixed · 500 字 · 重叠 50</dd>
+              </dl>
+            </div>
+          </section>
+        </aside>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">检索结果</div>
+              <div class="panel-sub">查询：<span id="retrieval-echo">企业版套餐包含哪些功能？</span></div>
+            </div>
+            <span class="badge badge-success no-dot">命中 5 个分段 · 86 ms</span>
+          </div>
+          <div class="panel-body">
+            <div id="retrieval-results">
+              <div class="result-item">
+                <div class="result-head">
+                  <span class="score-badge">0.92</span>
+                  <span class="result-source">产品功能总览.pdf</span>
+                  <span class="result-pos">分段 #128 · 第 3 页</span>
+                </div>
+                <p class="result-text"><mark>企业版套餐</mark>包含 10 个 Agent 配额、50 万次月度调用、专属技术支持与 SLA 保障，支持多知识库混合检索与工具编排。年度付费可享 8 折优惠，超出套餐额度后按实际调用量计费。</p>
+                <div class="result-score-row">
+                  <div class="progress thin"><div class="progress-bar w-92"></div></div>
+                  <span class="num">相似度 0.92</span>
+                </div>
+              </div>
+
+              <div class="result-item">
+                <div class="result-head">
+                  <span class="score-badge">0.84</span>
+                  <span class="result-source">定价与套餐说明.docx</span>
+                  <span class="result-pos">分段 #130 · 第 2 节</span>
+                </div>
+                <p class="result-text">标准版定价 ¥699/月，<mark>企业版</mark> ¥1,999/月，旗舰版 ¥4,999/月。不同版本在 Agent 配额、月度调用次数、知识库容量与技术支持响应时效上有所区别。</p>
+                <div class="result-score-row">
+                  <div class="progress thin"><div class="progress-bar w-84"></div></div>
+                  <span class="num">相似度 0.84</span>
+                </div>
+              </div>
+
+              <div class="result-item">
+                <div class="result-head">
+                  <span class="score-badge">0.78</span>
+                  <span class="result-source">产品功能总览.pdf</span>
+                  <span class="result-pos">分段 #129 · 第 3 页</span>
+                </div>
+                <p class="result-text">旗舰版在<mark>企业版</mark>基础上增加 30 个 Agent 配额、200 万次月度调用、专属客户成功经理与私有化部署选项，适合多业务线的大型组织。</p>
+                <div class="result-score-row">
+                  <div class="progress thin"><div class="progress-bar w-78"></div></div>
+                  <span class="num">相似度 0.78</span>
+                </div>
+              </div>
+
+              <div class="result-item">
+                <div class="result-head">
+                  <span class="score-badge">0.71</span>
+                  <span class="result-source">常见问题汇总.html</span>
+                  <span class="result-pos">分段 #42</span>
+                </div>
+                <p class="result-text">问：升级到<mark>企业版</mark>后原有数据如何处理？答：升级即时生效，已有 Agent、知识库与对话记录保持不变，配额将在下一个计费周期自动调整。</p>
+                <div class="result-score-row">
+                  <div class="progress thin"><div class="progress-bar w-71"></div></div>
+                  <span class="num">相似度 0.71</span>
+                </div>
+              </div>
+
+              <div class="result-item">
+                <div class="result-head">
+                  <span class="score-badge">0.69</span>
+                  <span class="result-source">快速上手指南.md</span>
+                  <span class="result-pos">分段 #12</span>
+                </div>
+                <p class="result-text">创建第一个客服 Agent 时，建议选用<mark>企业版</mark>以上套餐以启用工具调用与混合检索；初始配置可参考「客服问候模板」与「产品手册 2026」知识库。</p>
+                <div class="result-score-row">
+                  <div class="progress thin"><div class="progress-bar w-69"></div></div>
+                  <span class="num">相似度 0.69 · 低于阈值 0.7</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="empty-state" id="retrieval-empty" hidden>
+              <span class="empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></span>
+              <div class="empty-title">暂无检索结果</div>
+              <div class="empty-desc">调整问题表述、降低相似度阈值或切换检索方式后重试。</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

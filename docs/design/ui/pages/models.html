@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>模型管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="models">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">模型管理</h1>
+          <p class="page-desc">管理平台可用的 LLM 模型、能力标签、价格与默认模型配置。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="model-providers.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-server"></use></svg>模型供应商
+          </a>
+          <a class="btn btn-primary" href="model-create.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>添加模型
+          </a>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="模型概览">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>模型总数</div>
+          <div class="metric-value">8</div>
+          <div class="metric-meta"><span>来自 5 个供应商</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>可用模型</div>
+          <div class="metric-value">7</div>
+          <div class="metric-meta"><span>1 个已停用</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg>近 7 天调用</div>
+          <div class="metric-value">45.2<small>K</small></div>
+          <div class="metric-meta"><span class="delta up">+12.5%</span><span>较上周</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>本月费用</div>
+          <div class="metric-value">¥8,234</div>
+          <div class="metric-meta"><span class="delta down">+6.1%</span><span>较上月同期</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">模型列表</div>
+          <span class="muted small">共 8 个模型</span>
+        </div>
+        <div class="panel-body flush-bottom">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input type="search" placeholder="搜索模型名称或标识…" data-filter-target="#models-table" aria-label="搜索模型">
+            </div>
+            <select class="filter-select" data-filter-target="#models-table" data-filter-key="provider" aria-label="供应商筛选">
+              <option value="">全部供应商</option>
+              <option value="openai">OpenAI</option>
+              <option value="anthropic">Anthropic</option>
+              <option value="deepseek">DeepSeek</option>
+              <option value="aliyun">阿里云</option>
+              <option value="google">Google</option>
+            </select>
+            <select class="filter-select" data-filter-target="#models-table" data-filter-key="status" aria-label="状态筛选">
+              <option value="">全部状态</option>
+              <option value="available">可用</option>
+              <option value="disabled">已停用</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="models-table">
+            <thead>
+              <tr>
+                <th>模型名称</th>
+                <th>供应商</th>
+                <th>能力标签</th>
+                <th class="right">上下文长度</th>
+                <th>价格（输入 / 输出）</th>
+                <th>状态</th>
+                <th>默认</th>
+                <th class="right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-provider="openai" data-status="available">
+                <td><span class="cell-title">GPT-4o</span><span class="cell-sub mono">gpt-4o</span></td>
+                <td>OpenAI</td>
+                <td><span class="tag-row"><span class="tag">function_call</span><span class="tag">vision</span><span class="tag">streaming</span></span></td>
+                <td class="right num">128K</td>
+                <td><span class="num">$0.005 / $0.015</span><span class="cell-sub">每 1K tokens</span></td>
+                <td><span class="badge badge-success">可用</span></td>
+                <td><span class="badge badge-info no-dot"><svg class="icon icon-xs" aria-hidden="true"><use href="#i-star"></use></svg>默认</span></td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="model-test.html" title="测试" aria-label="测试模型"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></a>
+                    <a class="icon-btn" href="model-create.html" title="编辑" aria-label="编辑模型"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除模型" data-confirm="引用该模型的 Agent 将失去模型关联（model_id 置空），且不可恢复。" data-confirm-title="删除模型" data-confirm-sub="GPT-4o（gpt-4o）" data-confirm-done="已删除模型 GPT-4o（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-provider="openai" data-status="available">
+                <td><span class="cell-title">GPT-4o mini</span><span class="cell-sub mono">gpt-4o-mini</span></td>
+                <td>OpenAI</td>
+                <td><span class="tag-row"><span class="tag">function_call</span><span class="tag">vision</span><span class="tag">streaming</span></span></td>
+                <td class="right num">128K</td>
+                <td><span class="num">$0.00015 / $0.0006</span><span class="cell-sub">每 1K tokens</span></td>
+                <td><span class="badge badge-success">可用</span></td>
+                <td><span class="muted">—</span></td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="model-test.html" title="测试" aria-label="测试模型"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></a>
+                    <a class="icon-btn" href="model-create.html" title="编辑" aria-label="编辑模型"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除模型" data-confirm="引用该模型的 Agent 将失去模型关联（model_id 置空），且不可恢复。" data-confirm-title="删除模型" data-confirm-sub="GPT-4o mini（gpt-4o-mini）" data-confirm-done="已删除模型 GPT-4o mini（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-provider="anthropic" data-status="available">
+                <td><span class="cell-title">Claude Sonnet 4.5</span><span class="cell-sub mono">claude-sonnet-4-5</span></td>
+                <td>Anthropic</td>
+                <td><span class="tag-row"><span class="tag">function_call</span><span class="tag">vision</span><span class="tag">streaming</span></span></td>
+                <td class="right num">200K</td>
+                <td><span class="num">$0.003 / $0.015</span><span class="cell-sub">每 1K tokens</span></td>
+                <td><span class="badge badge-success">可用</span></td>
+                <td><span class="muted">—</span></td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="model-test.html" title="测试" aria-label="测试模型"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></a>
+                    <a class="icon-btn" href="model-create.html" title="编辑" aria-label="编辑模型"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除模型" data-confirm="引用该模型的 Agent 将失去模型关联（model_id 置空），且不可恢复。" data-confirm-title="删除模型" data-confirm-sub="Claude Sonnet 4.5（claude-sonnet-4-5）" data-confirm-done="已删除模型 Claude Sonnet 4.5（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-provider="anthropic" data-status="available">
+                <td><span class="cell-title">Claude Opus 4.1</span><span class="cell-sub mono">claude-opus-4-1</span></td>
+                <td>Anthropic</td>
+                <td><span class="tag-row"><span class="tag">function_call</span><span class="tag">vision</span></span></td>
+                <td class="right num">200K</td>
+                <td><span class="num">$0.015 / $0.075</span><span class="cell-sub">每 1K tokens</span></td>
+                <td><span class="badge badge-success">可用</span></td>
+                <td><span class="muted">—</span></td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="model-test.html" title="测试" aria-label="测试模型"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></a>
+                    <a class="icon-btn" href="model-create.html" title="编辑" aria-label="编辑模型"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除模型" data-confirm="引用该模型的 Agent 将失去模型关联（model_id 置空），且不可恢复。" data-confirm-title="删除模型" data-confirm-sub="Claude Opus 4.1（claude-opus-4-1）" data-confirm-done="已删除模型 Claude Opus 4.1（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-provider="deepseek" data-status="available">
+                <td><span class="cell-title">DeepSeek-V3</span><span class="cell-sub mono">deepseek-chat</span></td>
+                <td>DeepSeek</td>
+                <td><span class="tag-row"><span class="tag">function_call</span><span class="tag">streaming</span></span></td>
+                <td class="right num">64K</td>
+                <td><span class="num">¥0.002 / ¥0.008</span><span class="cell-sub">每 1K tokens</span></td>
+                <td><span class="badge badge-success">可用</span></td>
+                <td><span class="muted">—</span></td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="model-test.html" title="测试" aria-label="测试模型"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></a>
+                    <a class="icon-btn" href="model-create.html" title="编辑" aria-label="编辑模型"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除模型" data-confirm="引用该模型的 Agent 将失去模型关联（model_id 置空），且不可恢复。" data-confirm-title="删除模型" data-confirm-sub="DeepSeek-V3（deepseek-chat）" data-confirm-done="已删除模型 DeepSeek-V3（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-provider="aliyun" data-status="available">
+                <td><span class="cell-title">Qwen-Max</span><span class="cell-sub mono">qwen-max</span></td>
+                <td>阿里云</td>
+                <td><span class="tag-row"><span class="tag">function_call</span><span class="tag">streaming</span></span></td>
+                <td class="right num">32K</td>
+                <td><span class="num">¥0.02 / ¥0.06</span><span class="cell-sub">每 1K tokens</span></td>
+                <td><span class="badge badge-success">可用</span></td>
+                <td><span class="muted">—</span></td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="model-test.html" title="测试" aria-label="测试模型"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></a>
+                    <a class="icon-btn" href="model-create.html" title="编辑" aria-label="编辑模型"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除模型" data-confirm="引用该模型的 Agent 将失去模型关联（model_id 置空），且不可恢复。" data-confirm-title="删除模型" data-confirm-sub="Qwen-Max（qwen-max）" data-confirm-done="已删除模型 Qwen-Max（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-provider="google" data-status="disabled">
+                <td><span class="cell-title">Gemini 2.5 Pro</span><span class="cell-sub mono">gemini-2.5-pro</span></td>
+                <td>Google</td>
+                <td><span class="tag-row"><span class="tag">function_call</span><span class="tag">vision</span><span class="tag">streaming</span></span></td>
+                <td class="right num">1M</td>
+                <td><span class="num">$0.00125 / $0.01</span><span class="cell-sub">每 1K tokens</span></td>
+                <td><span class="badge badge-neutral">已停用</span></td>
+                <td><span class="muted">—</span></td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="model-test.html" title="测试" aria-label="测试模型"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></a>
+                    <a class="icon-btn" href="model-create.html" title="编辑" aria-label="编辑模型"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除模型" data-confirm="引用该模型的 Agent 将失去模型关联（model_id 置空），且不可恢复。" data-confirm-title="删除模型" data-confirm-sub="Gemini 2.5 Pro（gemini-2.5-pro）" data-confirm-done="已删除模型 Gemini 2.5 Pro（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-provider="openai" data-status="available">
+                <td><span class="cell-title">text-embedding-3-large</span><span class="cell-sub mono">text-embedding-3-large</span></td>
+                <td>OpenAI</td>
+                <td><span class="tag-row"><span class="tag">embedding</span></span></td>
+                <td class="right num">8K</td>
+                <td><span class="num">$0.00013 / —</span><span class="cell-sub">每 1K tokens</span></td>
+                <td><span class="badge badge-success">可用</span></td>
+                <td><span class="muted">—</span></td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="model-test.html" title="测试" aria-label="测试模型"><svg class="icon" aria-hidden="true"><use href="#i-terminal"></use></svg></a>
+                    <a class="icon-btn" href="model-create.html" title="编辑" aria-label="编辑模型"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除模型" data-confirm="引用该模型的 Agent 将失去模型关联（model_id 置空），且不可恢复。" data-confirm-title="删除模型" data-confirm-sub="text-embedding-3-large" data-confirm-done="已删除模型 text-embedding-3-large（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-filter-empty" id="models-table-empty" hidden>没有匹配的模型，请调整搜索或筛选条件。</div>
+        </div>
+        <div class="table-foot">
+          <span>共 8 条，当前显示 1–8 条</span>
+          <div class="pagination">
+            <button type="button" class="page-btn" disabled aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" class="page-btn is-active">1</button>
+            <button type="button" class="page-btn" disabled aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

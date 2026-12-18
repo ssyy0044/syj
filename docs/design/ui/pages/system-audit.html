@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>审计日志 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="system-audit">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">审计日志</h1>
+          <p class="page-desc">追踪平台关键操作记录，便于问题排查与合规审计；当前为 Mock 演示数据，后端审计落库模块尚未实现。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-secondary" data-loading data-toast="审计日志已导出（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>导出</button>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="审计概览">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg>今日操作</div>
+          <div class="metric-value">248</div>
+          <div class="metric-meta"><span class="delta up">+18</span><span>较昨日</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>今日登录</div>
+          <div class="metric-value">36</div>
+          <div class="metric-meta"><span>含 2 次失败登录</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>敏感操作</div>
+          <div class="metric-value">2</div>
+          <div class="metric-meta"><span>删除知识库 · 分配管理员角色</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>活跃用户</div>
+          <div class="metric-value">12</div>
+          <div class="metric-meta"><span>今日有操作记录</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">操作记录</div>
+          <span class="muted small">今日 248 条记录</span>
+        </div>
+        <div class="panel-body flush-bottom">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input type="search" placeholder="搜索用户、操作对象或详情…" data-filter-target="#audit-table" aria-label="搜索审计日志">
+            </div>
+            <select class="filter-select" data-filter-target="#audit-table" data-filter-key="module" aria-label="模块筛选">
+              <option value="">全部模块</option>
+              <option value="agent">Agent</option>
+              <option value="prompt">Prompt</option>
+              <option value="knowledge">知识库</option>
+              <option value="model">模型</option>
+              <option value="system">系统管理</option>
+              <option value="auth">认证</option>
+            </select>
+            <span class="grow"></span>
+            <div class="segmented" role="group" aria-label="时间范围">
+              <button type="button" class="segmented-btn is-active">今天</button>
+              <button type="button" class="segmented-btn">近 7 天</button>
+              <button type="button" class="segmented-btn">近 30 天</button>
+            </div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="audit-table">
+            <thead>
+              <tr>
+                <th>时间</th>
+                <th>用户</th>
+                <th>操作</th>
+                <th>模块</th>
+                <th>对象</th>
+                <th>详情</th>
+                <th>IP 地址</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-module="agent">
+                <td class="num muted">14:32:15</td>
+                <td>admin</td>
+                <td><span class="badge badge-info no-dot">创建</span></td>
+                <td>Agent</td>
+                <td>智能客服 Agent</td>
+                <td>创建 Agent 并保存为草稿 v0.1</td>
+                <td class="mono">192.168.1.24</td>
+              </tr>
+              <tr data-module="prompt">
+                <td class="num muted">14:30:22</td>
+                <td>zhangsan</td>
+                <td><span class="badge badge-info no-dot">编辑</span></td>
+                <td>Prompt</td>
+                <td>客服问候模板</td>
+                <td>修改变量默认值，保存草稿</td>
+                <td class="mono">192.168.1.88</td>
+              </tr>
+              <tr data-module="knowledge">
+                <td class="num muted">14:28:10</td>
+                <td>admin</td>
+                <td><span class="badge badge-danger no-dot">删除</span></td>
+                <td>知识库</td>
+                <td>测试知识库</td>
+                <td>级联删除 4 个文档与 36 个分段</td>
+                <td class="mono">192.168.1.24</td>
+              </tr>
+              <tr data-module="agent">
+                <td class="num muted">14:25:33</td>
+                <td>operator</td>
+                <td><span class="badge badge-info no-dot">发布</span></td>
+                <td>Agent</td>
+                <td>数据分析 Agent</td>
+                <td>发布版本 v1.4，状态重置为已停止</td>
+                <td class="mono">192.168.1.56</td>
+              </tr>
+              <tr data-module="system">
+                <td class="num muted">14:20:08</td>
+                <td>admin</td>
+                <td><span class="badge badge-warn no-dot">分配角色</span></td>
+                <td>用户管理</td>
+                <td>wangwu</td>
+                <td>分配自定义角色「内容运营」</td>
+                <td class="mono">192.168.1.24</td>
+              </tr>
+              <tr data-module="model">
+                <td class="num muted">14:12:41</td>
+                <td>admin</td>
+                <td><span class="badge badge-info no-dot">更新</span></td>
+                <td>模型管理</td>
+                <td>GPT-4o</td>
+                <td>将 GPT-4o 设为默认模型</td>
+                <td class="mono">192.168.1.24</td>
+              </tr>
+              <tr data-module="auth">
+                <td class="num muted">14:05:02</td>
+                <td>viewer</td>
+                <td><span class="badge badge-neutral no-dot">登录</span></td>
+                <td>认证</td>
+                <td>viewer</td>
+                <td>登录成功（验证码校验通过）</td>
+                <td class="mono">10.0.8.112</td>
+              </tr>
+              <tr data-module="knowledge">
+                <td class="num muted">13:58:47</td>
+                <td>operator</td>
+                <td><span class="badge badge-info no-dot">上传</span></td>
+                <td>知识库</td>
+                <td>产品手册 2026</td>
+                <td>上传文档「渠道政策补充说明.pdf」</td>
+                <td class="mono">192.168.1.56</td>
+              </tr>
+              <tr data-module="system">
+                <td class="num muted">13:46:19</td>
+                <td>admin</td>
+                <td><span class="badge badge-warn no-dot">禁用</span></td>
+                <td>用户管理</td>
+                <td>lisi</td>
+                <td>禁用用户账号，token 立即失效</td>
+                <td class="mono">192.168.1.24</td>
+              </tr>
+              <tr data-module="system">
+                <td class="num muted">13:30:05</td>
+                <td>admin</td>
+                <td><span class="badge badge-info no-dot">修改权限</span></td>
+                <td>角色管理</td>
+                <td>运营人员 operator</td>
+                <td>新增授予 knowledge:retrieve</td>
+                <td class="mono">192.168.1.24</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-filter-empty" id="audit-table-empty" hidden>没有匹配的操作记录，请调整搜索或筛选条件。</div>
+        </div>
+        <div class="table-foot">
+          <span>共 248 条，当前显示 1–10 条</span>
+          <div class="pagination">
+            <button type="button" class="page-btn" disabled aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" class="page-btn is-active">1</button>
+            <button type="button" class="page-btn">2</button>
+            <button type="button" class="page-btn">3</button>
+            <button type="button" class="page-btn" aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

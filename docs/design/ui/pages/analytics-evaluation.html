@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>效果评估 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="analytics-evaluation">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">效果评估</h1>
+          <p class="page-desc">管理评测任务并跟踪 Agent 回答质量指标；评测引擎尚未接入，当前为 Mock 演示数据。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-secondary" data-loading data-toast="评估报告已导出（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>导出报告</button>
+          <button type="button" class="btn btn-primary" data-modal-open="eval-modal"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建评测</button>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="评估概览">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-clipboard"></use></svg>评测任务</div>
+          <div class="metric-value">12</div>
+          <div class="metric-meta"><span>2 个进行中 · 10 个已完成</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>平均准确率</div>
+          <div class="metric-value">91.4<small>%</small></div>
+          <div class="metric-meta"><span class="delta up">+2.3%</span><span>较上周期</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>相关性</div>
+          <div class="metric-value">88.6<small>%</small></div>
+          <div class="metric-meta"><span class="delta up">+1.1%</span><span>较上周期</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>用户满意度</div>
+          <div class="metric-value">92.0<small>%</small></div>
+          <div class="metric-meta"><span>基于最近 1,284 条评价</span></div>
+        </div>
+      </section>
+
+      <div class="grid-2-1 mb-16">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">评测任务</div>
+              <div class="panel-sub">最近 7 天的评测任务与状态</div>
+            </div>
+            <span class="badge badge-info no-dot">评估引擎规划中</span>
+          </div>
+          <div class="panel-body flush">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>任务名称</th>
+                    <th>Agent</th>
+                    <th>数据集</th>
+                    <th class="right">样本数</th>
+                    <th class="right">准确率</th>
+                    <th>状态</th>
+                    <th class="right">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><span class="cell-title">客服问答基准测试</span><span class="cell-sub">eval_20261218_01</span></td>
+                    <td>智能客服 Agent</td>
+                    <td>客服 QA 集 v2</td>
+                    <td class="right num">200</td>
+                    <td class="right num">93.5%</td>
+                    <td><span class="badge badge-success">已完成</span></td>
+                    <td class="right"><button type="button" class="text-action" data-toast="已打开评测报告（原型演示）">报告</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="cell-title">代码审查质量评测</span><span class="cell-sub">eval_20261217_03</span></td>
+                    <td>代码审查 Agent</td>
+                    <td>代码缺陷集 v1</td>
+                    <td class="right num">120</td>
+                    <td class="right num">89.2%</td>
+                    <td><span class="badge badge-success">已完成</span></td>
+                    <td class="right"><button type="button" class="text-action" data-toast="已打开评测报告（原型演示）">报告</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="cell-title">数据分析准确性评测</span><span class="cell-sub">eval_20261217_02</span></td>
+                    <td>数据分析 Agent</td>
+                    <td>指标问答集 v1</td>
+                    <td class="right num">150</td>
+                    <td class="right num">—</td>
+                    <td><span class="badge badge-info">进行中</span></td>
+                    <td class="right"><span class="muted xsmall">62%</span></td>
+                  </tr>
+                  <tr>
+                    <td><span class="cell-title">翻译准确度评测</span><span class="cell-sub">eval_20261215_01</span></td>
+                    <td>翻译助手 Agent</td>
+                    <td>双语语料集 v3</td>
+                    <td class="right num">300</td>
+                    <td class="right num">96.8%</td>
+                    <td><span class="badge badge-success">已完成</span></td>
+                    <td class="right"><button type="button" class="text-action" data-toast="已打开评测报告（原型演示）">报告</button></td>
+                  </tr>
+                  <tr>
+                    <td><span class="cell-title">会议纪要完整性评测</span><span class="cell-sub">eval_20261214_02</span></td>
+                    <td>会议纪要 Agent</td>
+                    <td>会议转写集 v1</td>
+                    <td class="right num">80</td>
+                    <td class="right num">—</td>
+                    <td><span class="badge badge-warn">排队中</span></td>
+                    <td class="right"><button type="button" class="text-action" data-toast="已取消排队任务（原型演示）">取消</button></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">指标对比</div>
+              <div class="panel-sub">最近一次评测 vs 上周期</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="meter-row mb-16">
+              <span class="meter-label">准确率</span>
+              <div class="progress"><div class="progress-bar teal w-91"></div></div>
+              <span class="meter-value">91.4%</span>
+            </div>
+            <div class="meter-row mb-16">
+              <span class="meter-label">相关性</span>
+              <div class="progress"><div class="progress-bar w-88"></div></div>
+              <span class="meter-value">88.6%</span>
+            </div>
+            <div class="meter-row mb-16">
+              <span class="meter-label">完整性</span>
+              <div class="progress"><div class="progress-bar w-86"></div></div>
+              <span class="meter-value">86.2%</span>
+            </div>
+            <div class="meter-row mb-16">
+              <span class="meter-label">用户满意度</span>
+              <div class="progress"><div class="progress-bar teal w-92"></div></div>
+              <span class="meter-value">92.0%</span>
+            </div>
+            <div class="meter-row">
+              <span class="meter-label">幻觉率</span>
+              <div class="progress"><div class="progress-bar ochre w-4"></div></div>
+              <span class="meter-value">4.1%</span>
+            </div>
+            <div class="banner mt-16">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              <span>指标由评测集与人工标注综合计算；后续接入评测引擎后将支持自动评分与回归对比。</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">最近评测结果</div>
+            <div class="panel-sub">客服问答基准测试 · 抽样展示 4 条</div>
+          </div>
+          <button type="button" class="text-action" data-toast="已打开完整评测明细（原型演示）">查看全部 200 条</button>
+        </div>
+        <div class="panel-body flush">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>测试问题</th>
+                  <th>期望要点</th>
+                  <th>回答评分</th>
+                  <th>判定</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>企业版套餐包含哪些功能？</td>
+                  <td>10 个 Agent、50 万次月度调用、SLA 保障</td>
+                  <td>
+                    <div class="eval-score">
+                      <span class="score">0.94</span>
+                      <div class="progress"><div class="progress-bar teal w-94"></div></div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-success">通过</span></td>
+                </tr>
+                <tr>
+                  <td>如何申请增值税专用发票？</td>
+                  <td>企业信息 - 开票设置，3 个工作日寄出</td>
+                  <td>
+                    <div class="eval-score">
+                      <span class="score">0.88</span>
+                      <div class="progress"><div class="progress-bar teal w-88"></div></div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-success">通过</span></td>
+                </tr>
+                <tr>
+                  <td>订单发货后可以修改收货地址吗？</td>
+                  <td>已发货订单需联系承运商或创建工单</td>
+                  <td>
+                    <div class="eval-score">
+                      <span class="score">0.72</span>
+                      <div class="progress"><div class="progress-bar w-72"></div></div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-warn">待复核</span></td>
+                </tr>
+                <tr>
+                  <td>续费是否有折扣？</td>
+                  <td>年度付费享 8 折，教育机构可额外申请</td>
+                  <td>
+                    <div class="eval-score">
+                      <span class="score">0.91</span>
+                      <div class="progress"><div class="progress-bar teal w-91"></div></div>
+                    </div>
+                  </td>
+                  <td><span class="badge badge-success">通过</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="table-foot">
+          <span>抽样 4 条，准确率 93.5%</span>
+          <a class="link" href="analytics-usage.html">返回使用统计</a>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="eval-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="eval-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="eval-title">新建评测任务</div>
+        <div class="modal-sub">选择 Agent 与评测数据集，提交后进入排队</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <form data-demo-form data-toast="评测任务已创建并进入排队（原型演示）">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="eval-name">任务名称 <span class="req">*</span></label>
+            <input class="input" id="eval-name" type="text" placeholder="例如：客服问答基准测试">
+          </div>
+          <div class="field">
+            <label for="eval-agent">Agent <span class="req">*</span></label>
+            <select class="select" id="eval-agent">
+              <option selected>智能客服 Agent</option>
+              <option>代码审查 Agent</option>
+              <option>数据分析 Agent</option>
+              <option>翻译助手 Agent</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="eval-dataset">评测数据集 <span class="req">*</span></label>
+            <select class="select" id="eval-dataset">
+              <option selected>客服 QA 集 v2</option>
+              <option>代码缺陷集 v1</option>
+              <option>指标问答集 v1</option>
+              <option>双语语料集 v3</option>
+            </select>
+          </div>
+          <div class="field span-2">
+            <span class="field-label">评测维度</span>
+            <div class="check-pill-row">
+              <label class="check-pill"><input type="checkbox" checked><span>准确率</span></label>
+              <label class="check-pill"><input type="checkbox" checked><span>相关性</span></label>
+              <label class="check-pill"><input type="checkbox"><span>完整性</span></label>
+              <label class="check-pill"><input type="checkbox"><span>幻觉率</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+        <button type="submit" class="btn btn-primary">创建任务</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>登录 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="login">
+<div class="login-page">
+  <section class="login-art">
+    <svg class="login-orbit" viewBox="0 0 660 660" fill="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="orb-arc" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#8fc6e8" stop-opacity="0"/>
+          <stop offset=".5" stop-color="#8fc6e8" stop-opacity=".75"/>
+          <stop offset="1" stop-color="#8fc6e8" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="orb-sun" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#f0f9ff"/>
+          <stop offset=".5" stop-color="#9fd0ee" stop-opacity=".75"/>
+          <stop offset="1" stop-color="#4c97c8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+      <circle cx="340" cy="360" r="258" stroke="url(#orb-arc)" stroke-width="1.2"/>
+      <circle cx="340" cy="360" r="196" stroke="rgba(127,182,218,.2)" stroke-width="1"/>
+      <ellipse cx="340" cy="360" rx="310" ry="92" transform="rotate(-18 340 360)" stroke="rgba(127,182,218,.3)" stroke-width="1"/>
+      <ellipse cx="340" cy="360" rx="310" ry="92" transform="rotate(24 340 360)" stroke="rgba(127,182,218,.16)" stroke-width="1"/>
+      <circle cx="340" cy="360" r="132" fill="url(#orb-sun)" opacity=".9"/>
+      <path d="M116 436 A224 224 0 0 1 564 436" stroke="rgba(160,210,238,.55)" stroke-width="1.5"/>
+      <path d="M168 444 A172 172 0 0 1 512 444" stroke="rgba(160,210,238,.34)" stroke-width="1.2"/>
+      <path d="M214 450 A126 126 0 0 1 466 450" stroke="rgba(160,210,238,.22)" stroke-width="1"/>
+      <g fill="#bfe2f6">
+        <circle cx="118" cy="148" r="1.6" opacity=".7"/>
+        <circle cx="210" cy="96" r="1.1" opacity=".5"/>
+        <circle cx="486" cy="122" r="1.4" opacity=".65"/>
+        <circle cx="560" cy="214" r="1" opacity=".5"/>
+        <circle cx="82" cy="286" r="1.2" opacity=".55"/>
+        <circle cx="422" cy="72" r="1" opacity=".45"/>
+        <circle cx="604" cy="360" r="1.3" opacity=".5"/>
+        <circle cx="168" cy="228" r="1" opacity=".4"/>
+      </g>
+      <g stroke="rgba(160,210,238,.5)" stroke-width="1.2" stroke-linecap="round">
+        <path d="M340 136v14M340 570v14M116 360h14M550 360h14"/>
+      </g>
+      <circle cx="478" cy="214" r="3.4" fill="#cfeafa"/>
+      <circle cx="196" cy="470" r="2.6" fill="#9fd0ee"/>
+      <circle cx="512" cy="452" r="2" fill="#9fd0ee" opacity=".8"/>
+    </svg>
+
+    <a class="brand login-brand" href="../index.html" aria-label="返回原型总览">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+        <defs>
+          <linearGradient id="lg-bm" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8fc6e8"/><stop offset="0.55" stop-color="#3a8cc2"/><stop offset="1" stop-color="#1f6493"/>
+          </linearGradient>
+        </defs>
+        <rect width="36" height="36" rx="10" fill="url(#lg-bm)"/>
+        <path d="M10 24h16" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M12.5 24a5.5 5.5 0 0 1 11 0Z" fill="#ffffff"/>
+        <path d="M18 10.5v2.6M10.6 13.4l1.6 1.6M25.4 13.4l-1.6 1.6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+      </svg>
+      <span><span class="brand-name">辰光 Agent</span><span class="brand-sub">智能体平台</span></span>
+    </a>
+
+    <div class="login-art-copy">
+      <span class="kicker">企业级 AI Agent 管理平台</span>
+      <h1>让每一个 Agent<br>都在同一条地平线上运行</h1>
+      <p>统一管理模型、Prompt、知识库、工具与 Agent 全生命周期，把复杂的智能体工程收敛为一套清晰、可控、可度量的运营控制台。</p>
+    </div>
+
+    <div class="login-feats">
+      <span class="login-feat">
+        <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>多模型统一接入
+      </span>
+      <span class="login-feat">
+        <svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>RAG 知识库
+      </span>
+      <span class="login-feat">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>RBAC 权限体系
+      </span>
+      <span class="login-feat">
+        <svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>用量与成本可观测
+      </span>
+    </div>
+  </section>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <h2>登录辰光 Agent</h2>
+      <p class="login-sub">使用平台账号登录控制台</p>
+
+      <form class="login-form" data-login-form novalidate>
+        <div class="field">
+          <label for="login-username">用户名</label>
+          <div class="input-group">
+            <svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>
+            <input class="input" id="login-username" name="username" type="text" placeholder="请输入用户名" value="admin" autocomplete="username">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="login-password">密码</label>
+          <div class="input-group">
+            <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+            <input class="input" id="login-password" name="password" type="password" placeholder="请输入密码" value="123456" autocomplete="current-password">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="login-captcha">验证码</label>
+          <div class="captcha-row">
+            <input class="input" id="login-captcha" name="captcha" type="text" placeholder="请输入右侧字符" maxlength="4" autocomplete="off">
+            <button type="button" class="captcha-img" data-captcha title="点击刷新验证码" aria-label="点击刷新验证码"></button>
+          </div>
+          <span class="form-hint">验证码 5 分钟内有效，点击图片可刷新</span>
+        </div>
+
+        <div class="login-row">
+          <label class="check"><input type="checkbox" checked> 记住登录状态</label>
+          <button type="button" class="text-action" data-toast="密码找回功能暂未开放（原型演示）" data-toast-type="info">忘记密码？</button>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block">登录</button>
+      </form>
+
+      <div class="login-demo">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span>演示账号 <code>admin</code> / <code>123456</code>，验证码任意填写即可进入原型。</span>
+      </div>
+
+      <p class="login-note">
+        © 2026 辰光 Agent · <a class="link" href="../index.html">返回原型总览</a>
+      </p>
+    </div>
+  </section>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

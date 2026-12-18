@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>分段管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="knowledge-segments">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="knowledge-detail.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回知识库详情</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">分段管理 · 产品手册 2026</h1>
+          <p class="page-desc">查看、编辑与删除文档分段，支持按文档筛选；编辑与删除分别需要 knowledge:update / knowledge:delete 权限。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="knowledge-documents.html"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>文档管理</a>
+          <a class="btn btn-secondary" href="knowledge-test.html"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>检索测试</a>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">分段列表</div>
+          <span class="muted small">共 1,284 个分段</span>
+        </div>
+        <div class="panel-body flush-bottom">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input type="search" placeholder="搜索分段内容…" data-filter-target="#segments-table" aria-label="搜索分段">
+            </div>
+            <select class="filter-select" data-filter-target="#segments-table" data-filter-key="doc" aria-label="按文档筛选">
+              <option value="">全部文档</option>
+              <option value="doc1">产品功能总览.pdf</option>
+              <option value="doc2">定价与套餐说明.docx</option>
+              <option value="doc3">快速上手指南.md</option>
+              <option value="doc4">API 接入文档.pdf</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="segments-table">
+            <thead>
+              <tr>
+                <th>序号</th>
+                <th>所属文档</th>
+                <th>内容摘要</th>
+                <th class="right">字数</th>
+                <th class="right">Token</th>
+                <th class="right">命中次数</th>
+                <th class="right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-doc="doc1">
+                <td class="num muted">#128</td>
+                <td><span class="cell-title">产品功能总览.pdf</span></td>
+                <td><span class="cell-desc">企业版套餐包含 10 个 Agent 配额、50 万次月度调用、专属技术支持与 SLA 保障，支持多知识库混合检索与工具编排……</span></td>
+                <td class="right num">386</td>
+                <td class="right num">512</td>
+                <td class="right num">42</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-modal-open="segment-modal"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除分段" data-confirm="删除该分段后，检索将不再命中此内容，且不可恢复。" data-confirm-title="删除分段" data-confirm-sub="分段 #128 · 产品功能总览.pdf" data-confirm-done="已删除分段 #128（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-doc="doc1">
+                <td class="num muted">#129</td>
+                <td><span class="cell-title">产品功能总览.pdf</span></td>
+                <td><span class="cell-desc">旗舰版在标准版基础上增加 30 个 Agent 配额、200 万次月度调用、专属客户成功经理与私有化部署选项……</span></td>
+                <td class="right num">402</td>
+                <td class="right num">548</td>
+                <td class="right num">31</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-modal-open="segment-modal"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除分段" data-confirm="删除该分段后，检索将不再命中此内容，且不可恢复。" data-confirm-title="删除分段" data-confirm-sub="分段 #129 · 产品功能总览.pdf" data-confirm-done="已删除分段 #129（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-doc="doc2">
+                <td class="num muted">#130</td>
+                <td><span class="cell-title">定价与套餐说明.docx</span></td>
+                <td><span class="cell-desc">标准版定价 ¥699/月，企业版 ¥1,999/月；年度付费享 8 折优惠，教育与非营利机构可申请额外折扣……</span></td>
+                <td class="right num">348</td>
+                <td class="right num">470</td>
+                <td class="right num">37</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-modal-open="segment-modal"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除分段" data-confirm="删除该分段后，检索将不再命中此内容，且不可恢复。" data-confirm-title="删除分段" data-confirm-sub="分段 #130 · 定价与套餐说明.docx" data-confirm-done="已删除分段 #130（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-doc="doc2">
+                <td class="num muted">#131</td>
+                <td><span class="cell-title">定价与套餐说明.docx</span></td>
+                <td><span class="cell-desc">超出套餐额度后按实际用量计费：GPT-4o 输入 $0.005 / 1K tokens、输出 $0.015 / 1K tokens；支持设置月度预算告警……</span></td>
+                <td class="right num">372</td>
+                <td class="right num">506</td>
+                <td class="right num">28</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-modal-open="segment-modal"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除分段" data-confirm="删除该分段后，检索将不再命中此内容，且不可恢复。" data-confirm-title="删除分段" data-confirm-sub="分段 #131 · 定价与套餐说明.docx" data-confirm-done="已删除分段 #131（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-doc="doc3">
+                <td class="num muted">#132</td>
+                <td><span class="cell-title">快速上手指南.md</span></td>
+                <td><span class="cell-desc">首次使用请在「模型管理」中确认默认模型，随后创建知识库并上传文档，等待索引完成后即可在 Agent 中启用检索……</span></td>
+                <td class="right num">356</td>
+                <td class="right num">482</td>
+                <td class="right num">19</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-modal-open="segment-modal"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除分段" data-confirm="删除该分段后，检索将不再命中此内容，且不可恢复。" data-confirm-title="删除分段" data-confirm-sub="分段 #132 · 快速上手指南.md" data-confirm-done="已删除分段 #132（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-doc="doc4">
+                <td class="num muted">#133</td>
+                <td><span class="cell-title">API 接入文档.pdf</span></td>
+                <td><span class="cell-desc">调用 Agent 对话接口需在请求头携带 Bearer Token；单次响应最长 60 秒，支持流式输出与工具调用事件回调……</span></td>
+                <td class="right num">418</td>
+                <td class="right num">566</td>
+                <td class="right num">24</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-modal-open="segment-modal"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除分段" data-confirm="删除该分段后，检索将不再命中此内容，且不可恢复。" data-confirm-title="删除分段" data-confirm-sub="分段 #133 · API 接入文档.pdf" data-confirm-done="已删除分段 #133（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-filter-empty" id="segments-table-empty" hidden>没有匹配的分段，请调整搜索或筛选条件。</div>
+        </div>
+        <div class="table-foot">
+          <span>共 1,284 条，当前显示 1–6 条</span>
+          <div class="pagination">
+            <button type="button" class="page-btn" disabled aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" class="page-btn is-active">1</button>
+            <button type="button" class="page-btn">2</button>
+            <button type="button" class="page-btn">3</button>
+            <button type="button" class="page-btn" aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="segment-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="segment-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="segment-title">编辑分段 · #128</div>
+        <div class="modal-sub">所属文档：产品功能总览.pdf · 386 字 · 512 Token</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="segment-content">分段内容</label>
+        <textarea class="textarea min-h-180" id="segment-content">企业版套餐包含 10 个 Agent 配额、50 万次月度调用、专属技术支持与 SLA 保障，支持多知识库混合检索与工具编排。年度付费可享 8 折优惠，超出套餐额度后按实际调用量计费。</textarea>
+        <span class="form-hint">修改分段内容后需要重新向量化，保存后立即生效。</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+      <button type="button" class="btn btn-primary" data-modal-close data-toast="分段已保存并重新向量化（原型演示）">保存分段</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

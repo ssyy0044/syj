@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>角色管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="system-roles">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">角色管理</h1>
+          <p class="page-desc">管理角色定义与权限矩阵；内置角色 admin 不可删除，分配 admin 角色与修改其权限受提权保护。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-primary" data-modal-open="role-modal"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建角色</button>
+        </div>
+      </div>
+
+      <div class="role-cards">
+        <div class="role-card">
+          <div class="role-card-top">
+            <span class="avatar avatar-sm">管</span>
+            <span class="badge badge-info no-dot">内置</span>
+          </div>
+          <h3>管理员</h3>
+          <p><code class="code-inline">admin</code> · 拥有全部权限，演示账号同时为超级管理员</p>
+          <div class="role-card-foot">
+            <span>2 个用户</span>
+            <button type="button" class="text-action" data-modal-open="perm-modal">分配权限</button>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-card-top">
+            <span class="avatar avatar-sm avatar-teal">运</span>
+            <span class="badge badge-info no-dot">内置</span>
+          </div>
+          <h3>运营人员</h3>
+          <p><code class="code-inline">operator</code> · 业务模块可增改/发布，不可删除；系统模块只读</p>
+          <div class="role-card-foot">
+            <span>8 个用户</span>
+            <button type="button" class="text-action" data-modal-open="perm-modal">分配权限</button>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-card-top">
+            <span class="avatar avatar-sm avatar-neutral">只</span>
+            <span class="badge badge-info no-dot">内置</span>
+          </div>
+          <h3>只读用户</h3>
+          <p><code class="code-inline">viewer</code> · 仅可查看各模块（仅 *:list 类权限）</p>
+          <div class="role-card-foot">
+            <span>5 个用户</span>
+            <button type="button" class="text-action" data-modal-open="perm-modal">分配权限</button>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-card-top">
+            <span class="avatar avatar-sm avatar-teal">内</span>
+            <span class="badge badge-outline no-dot">自定义</span>
+          </div>
+          <h3>内容运营</h3>
+          <p><code class="code-inline">content_ops</code> · Prompt 与知识库的编辑、发布与上传</p>
+          <div class="role-card-foot">
+            <span>3 个用户</span>
+            <button type="button" class="text-action" data-modal-open="perm-modal">分配权限</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">权限矩阵预览</div>
+            <div class="panel-sub">内置角色默认授权，可在「分配权限」中调整；管理员始终拥有全部权限</div>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>已授予</span>
+            <span class="legend-item"><span class="matrix-no"></span>未授予</span>
+          </div>
+        </div>
+        <div class="panel-body flush">
+          <div class="table-wrap">
+            <table class="table matrix-table">
+              <thead>
+                <tr>
+                  <th>权限码</th>
+                  <th class="center">管理员</th>
+                  <th class="center">运营人员</th>
+                  <th class="center">只读用户</th>
+                  <th class="center">内容运营</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="mono">user:list</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">user:create / user:assign / user:delete</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">role:list</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">role:create / role:update / role:assign / role:delete</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">permission:list</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">provider:list / model:list</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">provider:create / provider:update / provider:test</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">prompt:list</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">prompt:create / prompt:update / prompt:publish</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">knowledge:list / knowledge:upload / knowledge:retrieve</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">tool:list / tool:test</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">agent:list</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">agent:create / agent:update / agent:publish</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">*/delete（prompt / knowledge / tool / agent）</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                </tr>
+                <tr>
+                  <td><span class="mono">agent:* · model:* · prompt:* · knowledge:* · tool:*（通配）</span></td>
+                  <td class="center"><span class="matrix-check"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                  <td class="center"><span class="matrix-no"></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="table-foot">
+          <span>矩阵为默认授权；管理员可在 /system/roles 中调整，调整后用户刷新页面即生效</span>
+          <button type="button" class="text-action" data-toast="已保存权限矩阵（原型演示）">保存矩阵</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="role-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="role-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="role-title">新建角色</div>
+        <div class="modal-sub">自定义角色按权限码自由组合</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <form data-demo-form data-toast="角色已创建（原型演示）">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="role-name">角色名称 <span class="req">*</span></label>
+            <input class="input" id="role-name" type="text" placeholder="例如：内容运营">
+          </div>
+          <div class="field">
+            <label for="role-code">角色编码 <span class="req">*</span></label>
+            <input class="input input-mono" id="role-code" type="text" placeholder="例如：content_ops">
+          </div>
+          <div class="field span-2">
+            <label for="role-desc">描述</label>
+            <textarea class="textarea" id="role-desc" placeholder="说明该角色的职责范围"></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+        <button type="submit" class="btn btn-primary">创建角色</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-layer" id="perm-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="perm-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="perm-title">分配权限 · 运营人员</div>
+        <div class="modal-sub">按资源分组勾选该角色拥有的权限码；修改保存后立即对后端生效</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="perm-grid">
+        <div class="perm-group">
+          <div class="perm-group-head">Agent 管理 <span class="count">4 / 5</span></div>
+          <div class="perm-list">
+            <label class="perm-item"><span><span class="mono">agent:list</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">agent:create</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">agent:update</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">agent:publish</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">agent:delete</span></span><input type="checkbox"></label>
+          </div>
+        </div>
+        <div class="perm-group">
+          <div class="perm-group-head">Prompt 管理 <span class="count">4 / 5</span></div>
+          <div class="perm-list">
+            <label class="perm-item"><span><span class="mono">prompt:list</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">prompt:create</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">prompt:update</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">prompt:publish</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">prompt:delete</span></span><input type="checkbox"></label>
+          </div>
+        </div>
+        <div class="perm-group">
+          <div class="perm-group-head">知识库 <span class="count">5 / 6</span></div>
+          <div class="perm-list">
+            <label class="perm-item"><span><span class="mono">knowledge:list</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">knowledge:create</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">knowledge:update</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">knowledge:upload</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">knowledge:retrieve</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">knowledge:delete</span></span><input type="checkbox"></label>
+          </div>
+        </div>
+        <div class="perm-group">
+          <div class="perm-group-head">工具管理 <span class="count">4 / 5</span></div>
+          <div class="perm-list">
+            <label class="perm-item"><span><span class="mono">tool:list</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">tool:create</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">tool:update</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">tool:test</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">tool:delete</span></span><input type="checkbox"></label>
+          </div>
+        </div>
+        <div class="perm-group">
+          <div class="perm-group-head">模型与供应商 <span class="count">2 / 8</span></div>
+          <div class="perm-list">
+            <label class="perm-item"><span><span class="mono">model:list</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">provider:list</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">model:create</span></span><input type="checkbox"></label>
+            <label class="perm-item"><span><span class="mono">provider:create</span></span><input type="checkbox"></label>
+          </div>
+        </div>
+        <div class="perm-group">
+          <div class="perm-group-head">系统管理 <span class="count">3 / 11</span></div>
+          <div class="perm-list">
+            <label class="perm-item"><span><span class="mono">user:list</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">role:list</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">permission:list</span></span><input type="checkbox" checked></label>
+            <label class="perm-item"><span><span class="mono">user:create</span></span><input type="checkbox"></label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+      <button type="button" class="btn btn-primary" data-modal-close data-toast="已保存角色权限（原型演示）">保存权限</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

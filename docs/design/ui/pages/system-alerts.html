@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>告警规则 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="system-alerts">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">告警规则</h1>
+          <p class="page-desc">配置告警阈值与通知方式，查看当前活跃告警；当前为 Mock 页面，告警引擎尚未接入后端。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-primary" data-modal-open="alert-modal"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建规则</button>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="告警概览">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>活跃告警</div>
+          <div class="metric-value">2</div>
+          <div class="metric-meta"><span>1 严重 · 1 警告</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>告警规则</div>
+          <div class="metric-value">5</div>
+          <div class="metric-meta"><span>4 条启用 · 1 条停用</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>今日通知</div>
+          <div class="metric-value">18</div>
+          <div class="metric-meta"><span>邮件 12 · Webhook 6</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>平均恢复时长</div>
+          <div class="metric-value">12<small>分钟</small></div>
+          <div class="metric-meta"><span class="delta up">-3 分钟</span><span>较上周</span></div>
+        </div>
+      </section>
+
+      <div class="grid-2-1 mb-16">
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">活跃告警</div>
+            <span class="badge badge-warn no-dot">2 条待处理</span>
+          </div>
+          <div class="panel-body">
+            <div class="alert-item">
+              <span class="alert-ico"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg></span>
+              <div class="grow">
+                <div class="alert-title">邮件处理 Agent 错误率达到 6.8%，超过阈值 5%</div>
+                <div class="alert-meta">规则「Agent 错误率过高」· 08 分钟前触发 · 已持续 12 分钟 · 条件：错误率 &gt; 5% 持续 5 分钟</div>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="text-action" data-loading data-toast="已确认该告警（原型演示）">确认</button>
+                <button type="button" class="text-action" data-loading data-toast="已静默该告警 1 小时（原型演示）">静默</button>
+              </div>
+            </div>
+            <div class="alert-item">
+              <span class="alert-ico"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
+              <div class="grow">
+                <div class="alert-title">本月 Token 配额已使用 68%，预计月底达到 91%</div>
+                <div class="alert-meta">规则「月度预算预警」· 1 小时前触发 · 条件：预算使用率 ≥ 80% 预警 / ≥ 100% 严重</div>
+              </div>
+              <div class="row-actions">
+                <button type="button" class="text-action" data-loading data-toast="已确认该告警（原型演示）">确认</button>
+                <button type="button" class="text-action" data-loading data-toast="已静默该告警 1 小时（原型演示）">静默</button>
+              </div>
+            </div>
+            <div class="alert-item">
+              <span class="alert-ico info"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+              <div class="grow">
+                <div class="alert-title">知识库「产品手册 2026」索引构建完成</div>
+                <div class="alert-meta">规则「知识库索引失败」· 26 分钟前通知 · 共 1,284 个分段</div>
+              </div>
+              <div class="row-actions"><span class="badge badge-success no-dot">已恢复</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">通知渠道</div>
+            <button type="button" class="text-action" data-toast="已打开通知渠道配置（原型演示）">配置</button>
+          </div>
+          <div class="panel-body">
+            <dl class="kv">
+              <dt>邮件通知</dt>
+              <dd><span class="status-dot success"></span> 已配置 · admin@example.com</dd>
+              <dt>Webhook</dt>
+              <dd><span class="status-dot success"></span> 已配置 · 企业微信群机器人</dd>
+              <dt>企业微信</dt>
+              <dd><span class="status-dot"></span> 未配置</dd>
+              <dt>站内通知</dt>
+              <dd><span class="status-dot success"></span> 已启用</dd>
+            </dl>
+            <div class="banner mt-16">
+              <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+              <span>严重级别告警会同时通过邮件与 Webhook 通知；警告与提示只发送站内通知与邮件。</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">告警规则列表</div>
+          <span class="muted small">共 5 条规则</span>
+        </div>
+        <div class="panel-body flush">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>规则名称</th>
+                  <th>监控对象</th>
+                  <th>触发条件</th>
+                  <th>级别</th>
+                  <th>通知方式</th>
+                  <th>启用</th>
+                  <th class="right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="cell-title">Agent 错误率过高</span><span class="cell-sub">rule_agent_error_rate</span></td>
+                  <td>邮件处理 Agent</td>
+                  <td>错误率 &gt; 5%，持续 5 分钟</td>
+                  <td><span class="badge badge-danger">严重</span></td>
+                  <td>邮件 + Webhook</td>
+                  <td><button type="button" class="switch" role="switch" aria-checked="true" aria-label="启用规则" data-switch-msg="规则{state}"></button></td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="icon-btn" title="编辑" aria-label="编辑规则" data-toast="已打开规则编辑（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+                      <button type="button" class="icon-btn" title="删除" aria-label="删除规则" data-confirm="删除后该规则不再触发告警。" data-confirm-title="删除告警规则" data-confirm-sub="Agent 错误率过高" data-confirm-done="已删除规则「Agent 错误率过高」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="cell-title">模型延迟升高</span><span class="cell-sub">rule_model_latency</span></td>
+                  <td>全部模型</td>
+                  <td>平均延迟 &gt; 3s，持续 10 分钟</td>
+                  <td><span class="badge badge-warn">警告</span></td>
+                  <td>邮件</td>
+                  <td><button type="button" class="switch" role="switch" aria-checked="true" aria-label="启用规则" data-switch-msg="规则{state}"></button></td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="icon-btn" title="编辑" aria-label="编辑规则" data-toast="已打开规则编辑（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+                      <button type="button" class="icon-btn" title="删除" aria-label="删除规则" data-confirm="删除后该规则不再触发告警。" data-confirm-title="删除告警规则" data-confirm-sub="模型延迟升高" data-confirm-done="已删除规则「模型延迟升高」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="cell-title">月度预算预警</span><span class="cell-sub">rule_monthly_budget</span></td>
+                  <td>费用预算</td>
+                  <td>使用率 ≥ 80%</td>
+                  <td><span class="badge badge-warn">警告</span></td>
+                  <td>邮件 + 企业微信</td>
+                  <td><button type="button" class="switch" role="switch" aria-checked="true" aria-label="启用规则" data-switch-msg="规则{state}"></button></td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="icon-btn" title="编辑" aria-label="编辑规则" data-toast="已打开规则编辑（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+                      <button type="button" class="icon-btn" title="删除" aria-label="删除规则" data-confirm="删除后该规则不再触发告警。" data-confirm-title="删除告警规则" data-confirm-sub="月度预算预警" data-confirm-done="已删除规则「月度预算预警」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="cell-title">知识库索引失败</span><span class="cell-sub">rule_kb_index_failed</span></td>
+                  <td>全部知识库</td>
+                  <td>索引任务失败 ≥ 1 次</td>
+                  <td><span class="badge badge-info">提示</span></td>
+                  <td>站内通知</td>
+                  <td><button type="button" class="switch" role="switch" aria-checked="true" aria-label="启用规则" data-switch-msg="规则{state}"></button></td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="icon-btn" title="编辑" aria-label="编辑规则" data-toast="已打开规则编辑（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+                      <button type="button" class="icon-btn" title="删除" aria-label="删除规则" data-confirm="删除后该规则不再触发告警。" data-confirm-title="删除告警规则" data-confirm-sub="知识库索引失败" data-confirm-done="已删除规则「知识库索引失败」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><span class="cell-title">工具调用失败率</span><span class="cell-sub">rule_tool_failure_rate</span></td>
+                  <td>全部工具</td>
+                  <td>失败率 &gt; 10%，持续 5 分钟</td>
+                  <td><span class="badge badge-warn">警告</span></td>
+                  <td>Webhook</td>
+                  <td><button type="button" class="switch" role="switch" aria-checked="false" aria-label="启用规则" data-switch-msg="规则{state}"></button></td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="icon-btn" title="编辑" aria-label="编辑规则" data-toast="已打开规则编辑（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></button>
+                      <button type="button" class="icon-btn" title="删除" aria-label="删除规则" data-confirm="删除后该规则不再触发告警。" data-confirm-title="删除告警规则" data-confirm-sub="工具调用失败率" data-confirm-done="已删除规则「工具调用失败率」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="alert-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="alert-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="alert-title">新建告警规则</div>
+        <div class="modal-sub">设置监控对象、阈值条件与通知方式</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <form data-demo-form data-toast="告警规则已创建（原型演示）">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field span-2">
+            <label for="alert-name">规则名称 <span class="req">*</span></label>
+            <input class="input" id="alert-name" type="text" placeholder="例如：Agent 错误率过高">
+          </div>
+          <div class="field">
+            <label for="alert-target">监控对象</label>
+            <select class="select" id="alert-target">
+              <option selected>全部 Agent</option>
+              <option>指定 Agent</option>
+              <option>全部模型</option>
+              <option>全部知识库</option>
+              <option>费用预算</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="alert-level">级别</label>
+            <select class="select" id="alert-level">
+              <option>严重</option>
+              <option selected>警告</option>
+              <option>提示</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="alert-metric">监控指标</label>
+            <select class="select" id="alert-metric">
+              <option selected>错误率</option>
+              <option>平均延迟</option>
+              <option>调用量</option>
+              <option>预算使用率</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="alert-threshold">阈值</label>
+            <div class="input-affix">
+              <input class="input" id="alert-threshold" type="number" value="5">
+              <span class="affix">%</span>
+            </div>
+          </div>
+          <div class="field span-2">
+            <span class="field-label">通知方式</span>
+            <div class="check-pill-row">
+              <label class="check-pill"><input type="checkbox" checked><span>邮件</span></label>
+              <label class="check-pill"><input type="checkbox"><span>Webhook</span></label>
+              <label class="check-pill"><input type="checkbox"><span>企业微信</span></label>
+              <label class="check-pill"><input type="checkbox" checked><span>站内通知</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+        <button type="submit" class="btn btn-primary">创建规则</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

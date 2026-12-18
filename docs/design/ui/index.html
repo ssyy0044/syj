@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent · UI 原型总览</title>
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/shell.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="index">
+<main class="gallery-page">
+
+  <section class="gallery-hero">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 36 36" aria-hidden="true">
+        <defs>
+          <linearGradient id="idx-bm" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8fc6e8"/><stop offset="0.55" stop-color="#3a8cc2"/><stop offset="1" stop-color="#1f6493"/>
+          </linearGradient>
+        </defs>
+        <rect width="36" height="36" rx="10" fill="url(#idx-bm)"/>
+        <path d="M10 24h16" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M12.5 24a5.5 5.5 0 0 1 11 0Z" fill="#ffffff"/>
+        <path d="M18 10.5v2.6M10.6 13.4l1.6 1.6M25.4 13.4l-1.6 1.6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/>
+      </svg>
+      <span><span class="brand-name">辰光 Agent</span><span class="brand-sub">智能体平台</span></span>
+    </div>
+    <h1>辰光 Agent · UI 原型总览</h1>
+    <p>「Dawn Observatory」淡蓝商用科技主题：深墨蓝导航、天青主色与 DIN 数字读数，覆盖工作台、Agent、模型、Prompt、知识库、工具、对话日志、数据统计与 RBAC 系统管理共 39 个页面。所有页面均为独立 HTML + CSS + JavaScript 静态原型，含 Mock 数据与页面跳转链接，并附带 2× 高清 PNG 截图。</p>
+    <div class="page-actions mt-20">
+      <a class="btn btn-primary" href="pages/login.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>打开原型（登录页）</a>
+      <a class="btn btn-secondary" href="pages/dashboard.html">进入工作台</a>
+      <a class="btn btn-ghost" href="ChenguangAgentDesign.md">设计系统文档</a>
+    </div>
+    <div class="gallery-tokens">
+      <span class="token-chip"><i class="sw-ink"></i>Ink #0F2739</span>
+      <span class="token-chip"><i class="sw-canvas"></i>Canvas #EDF4F9</span>
+      <span class="token-chip"><i class="sw-primary"></i>Primary #2B7DB4</span>
+      <span class="token-chip"><i class="sw-mist"></i>Mist #D1E5F4</span>
+      <span class="token-chip"><i class="sw-teal"></i>Teal #157F78</span>
+      <span class="token-chip"><i class="sw-ochre"></i>Ochre #A86A22</span>
+    </div>
+  </section>
+
+  <section class="gallery-group">
+    <div class="gallery-group-head">
+      <h2>入口与工作台</h2>
+      <span>2 个页面</span>
+    </div>
+    <div class="gallery-grid">
+      <a class="gallery-card" href="pages/login.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">01 · login</span>
+          <img src="screenshots/01-login.png" alt="登录页原型截图">
+        </div>
+        <div class="gallery-card-body">
+          <span><strong>登录</strong><code>/login</code></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </div>
+      </a>
+      <a class="gallery-card" href="pages/dashboard.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">02 · dashboard</span>
+          <img src="screenshots/02-dashboard.png" alt="工作台原型截图">
+        </div>
+        <div class="gallery-card-body">
+          <span><strong>工作台</strong><code>/</code></span>
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="gallery-group">
+    <div class="gallery-group-head">
+      <h2>Agent 管理</h2>
+      <span>6 个页面</span>
+    </div>
+    <div class="gallery-grid">
+      <a class="gallery-card" href="pages/agents.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">03 · agents</span>
+          <img src="screenshots/03-agents.png" alt="Agent 管理列表截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>Agent 列表</strong><code>/agents</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/agent-create.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">04 · agent-create</span>
+          <img src="screenshots/04-agent-create.png" alt="创建 Agent 截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>创建 / 编辑 Agent</strong><code>/agents/create</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/agent-detail.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">05 · agent-detail</span>
+          <img src="screenshots/05-agent-detail.png" alt="Agent 详情截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>Agent 详情</strong><code>/agents/:id</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/agent-test.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">06 · agent-test</span>
+          <img src="screenshots/06-agent-test.png" alt="Agent 对话测试截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>对话测试</strong><code>/agents/:id/test</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/agent-versions.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">07 · agent-versions</span>
+          <img src="screenshots/07-agent-versions.png" alt="Agent 版本历史截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>版本历史</strong><code>/agents/:id/versions</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/agent-monitor.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">08 · agent-monitor</span>
+          <img src="screenshots/08-agent-monitor.png" alt="Agent 运行监控截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>运行监控</strong><code>/agents/:id/monitor</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="gallery-group">
+    <div class="gallery-group-head">
+      <h2>模型管理</h2>
+      <span>4 个页面</span>
+    </div>
+    <div class="gallery-grid">
+      <a class="gallery-card" href="pages/models.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">09 · models</span>
+          <img src="screenshots/09-models.png" alt="模型管理列表截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>模型列表</strong><code>/models</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/model-create.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">10 · model-create</span>
+          <img src="screenshots/10-model-create.png" alt="添加模型截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>添加 / 编辑模型</strong><code>/models/create</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/model-providers.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">11 · model-providers</span>
+          <img src="screenshots/11-model-providers.png" alt="模型供应商截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>模型供应商</strong><code>/models/providers</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/model-test.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">12 · model-test</span>
+          <img src="screenshots/12-model-test.png" alt="模型测试截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>模型测试</strong><code>/models/:id/test</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="gallery-group">
+    <div class="gallery-group-head">
+      <h2>Prompt 管理</h2>
+      <span>3 个页面</span>
+    </div>
+    <div class="gallery-grid">
+      <a class="gallery-card" href="pages/prompts.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">13 · prompts</span>
+          <img src="screenshots/13-prompts.png" alt="Prompt 管理列表截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>Prompt 列表</strong><code>/prompts</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/prompt-create.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">14 · prompt-create</span>
+          <img src="screenshots/14-prompt-create.png" alt="创建 Prompt 截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>创建 / 编辑 Prompt</strong><code>/prompts/create</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/prompt-versions.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">15 · prompt-versions</span>
+          <img src="screenshots/15-prompt-versions.png" alt="Prompt 版本历史截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>Prompt 版本历史</strong><code>/prompts/:id/versions</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="gallery-group">
+    <div class="gallery-group-head">
+      <h2>知识库管理</h2>
+      <span>6 个页面</span>
+    </div>
+    <div class="gallery-grid">
+      <a class="gallery-card" href="pages/knowledge.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">16 · knowledge</span>
+          <img src="screenshots/16-knowledge.png" alt="知识库列表截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>知识库列表</strong><code>/knowledge</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/knowledge-create.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">17 · knowledge-create</span>
+          <img src="screenshots/17-knowledge-create.png" alt="新建知识库截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>新建知识库</strong><code>/knowledge/create</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/knowledge-detail.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">18 · knowledge-detail</span>
+          <img src="screenshots/18-knowledge-detail.png" alt="知识库详情截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>知识库详情</strong><code>/knowledge/:id</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/knowledge-documents.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">19 · knowledge-documents</span>
+          <img src="screenshots/19-knowledge-documents.png" alt="文档管理截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>文档管理</strong><code>/knowledge/:id/documents</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/knowledge-segments.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">20 · knowledge-segments</span>
+          <img src="screenshots/20-knowledge-segments.png" alt="分段管理截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>分段管理</strong><code>/knowledge/:id/segments</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/knowledge-test.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">21 · knowledge-test</span>
+          <img src="screenshots/21-knowledge-test.png" alt="知识库检索测试截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>检索测试</strong><code>/knowledge/:id/test</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="gallery-group">
+    <div class="gallery-group-head">
+      <h2>工具管理</h2>
+      <span>3 个页面</span>
+    </div>
+    <div class="gallery-grid">
+      <a class="gallery-card" href="pages/tools.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">22 · tools</span>
+          <img src="screenshots/22-tools.png" alt="工具管理列表截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>工具列表</strong><code>/tools</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/tool-create.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">23 · tool-create</span>
+          <img src="screenshots/23-tool-create.png" alt="注册工具截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>注册 / 编辑工具</strong><code>/tools/create</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/tool-detail.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">24 · tool-detail</span>
+          <img src="screenshots/24-tool-detail.png" alt="工具详情截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>工具详情</strong><code>/tools/:id</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="gallery-group">
+    <div class="gallery-group-head">
+      <h2>对话日志与数据统计</h2>
+      <span>5 个页面</span>
+    </div>
+    <div class="gallery-grid">
+      <a class="gallery-card" href="pages/conversations.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">25 · conversations</span>
+          <img src="screenshots/25-conversations.png" alt="对话日志列表截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>对话日志列表</strong><code>/conversations</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/conversation-detail.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">26 · conversation-detail</span>
+          <img src="screenshots/26-conversation-detail.png" alt="对话详情截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>对话详情与链路追踪</strong><code>/conversations/:id</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/analytics-usage.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">27 · analytics-usage</span>
+          <img src="screenshots/27-analytics-usage.png" alt="使用统计截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>使用统计</strong><code>/analytics</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/analytics-costs.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">28 · analytics-costs</span>
+          <img src="screenshots/28-analytics-costs.png" alt="成本分析截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>成本分析</strong><code>/analytics/costs</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/analytics-evaluation.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">29 · analytics-evaluation</span>
+          <img src="screenshots/29-analytics-evaluation.png" alt="效果评估截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>效果评估</strong><code>/analytics/evaluation</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="gallery-group">
+    <div class="gallery-group-head">
+      <h2>系统管理</h2>
+      <span>7 个页面</span>
+    </div>
+    <div class="gallery-grid">
+      <a class="gallery-card" href="pages/system-users.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">30 · system-users</span>
+          <img src="screenshots/30-system-users.png" alt="用户管理截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>用户管理</strong><code>/system/users</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/system-roles.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">31 · system-roles</span>
+          <img src="screenshots/31-system-roles.png" alt="角色管理截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>角色管理</strong><code>/system/roles</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/system-permissions.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">32 · system-permissions</span>
+          <img src="screenshots/32-system-permissions.png" alt="权限管理截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>权限管理</strong><code>/system/permissions</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/system-api-keys.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">33 · system-api-keys</span>
+          <img src="screenshots/33-system-api-keys.png" alt="API 密钥截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>API 密钥</strong><code>/system/api-keys</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/system-audit.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">34 · system-audit</span>
+          <img src="screenshots/34-system-audit.png" alt="审计日志截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>审计日志</strong><code>/system/audit</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/system-alerts.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">35 · system-alerts</span>
+          <img src="screenshots/35-system-alerts.png" alt="告警规则截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>告警规则</strong><code>/system/alerts</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/system-settings.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">36 · system-settings</span>
+          <img src="screenshots/36-system-settings.png" alt="系统配置截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>系统配置</strong><code>/system/settings</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="gallery-group">
+    <div class="gallery-group-head">
+      <h2>个人中心与权限态</h2>
+      <span>3 个页面</span>
+    </div>
+    <div class="gallery-grid">
+      <a class="gallery-card" href="pages/profile.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">37 · profile</span>
+          <img src="screenshots/37-profile.png" alt="个人信息截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>个人信息</strong><code>/profile</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/settings.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">38 · settings</span>
+          <img src="screenshots/38-settings.png" alt="个人设置截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>个人设置</strong><code>/settings</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+      <a class="gallery-card" href="pages/forbidden.html">
+        <div class="gallery-thumb">
+          <span class="thumb-fallback">39 · forbidden</span>
+          <img src="screenshots/39-forbidden.png" alt="403 无权限页面截图">
+        </div>
+        <div class="gallery-card-body"><span><strong>403 无权限页</strong><code>/403</code></span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></div>
+      </a>
+    </div>
+  </section>
+
+  <footer class="panel panel-tint">
+    <div class="panel-body flex between wrap gap-12 center">
+      <div>
+        <div class="section-title">辰光 Agent · UI 原型</div>
+        <div class="section-sub">独立 HTML / CSS / JavaScript 文件 · 2× 高清 PNG 截图位于 screenshots/</div>
+      </div>
+      <div class="page-actions">
+        <a class="btn btn-secondary" href="pages/login.html">从登录页开始</a>
+        <a class="btn btn-secondary" href="pages/dashboard.html">进入工作台</a>
+      </div>
+    </div>
+  </footer>
+
+</main>
+<script src="assets/js/shell.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

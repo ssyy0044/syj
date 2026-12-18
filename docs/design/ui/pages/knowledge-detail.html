@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识库详情 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="knowledge-detail">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="knowledge.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回知识库列表</a>
+
+      <section class="panel detail-hero">
+        <div class="detail-hero-top">
+          <div class="detail-identity">
+            <span class="detail-ico"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span>
+            <div>
+              <div class="detail-name">
+                产品手册 2026
+                <span class="badge badge-success">就绪</span>
+                <span class="badge badge-info no-dot">混合检索</span>
+              </div>
+              <p class="detail-desc">产品功能、定价与版本说明文档，供智能客服 Agent 检索引用。</p>
+              <div class="detail-meta">
+                <span><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg>text-embedding-3-large</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>创建者 admin</span>
+                <span><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>更新于 2026-12-18 10:15</span>
+              </div>
+            </div>
+          </div>
+          <div class="page-actions">
+            <a class="btn btn-secondary" href="knowledge-create.html"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑配置</a>
+            <a class="btn btn-secondary" href="knowledge-test.html"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>检索测试</a>
+            <a class="btn btn-primary" href="knowledge-documents.html"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>上传文档</a>
+            <button type="button" class="icon-btn" title="删除知识库" aria-label="删除知识库" data-confirm="将级联删除该知识库下的全部 128 个文档与 1,284 个分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-sub="产品手册 2026" data-confirm-done="已删除知识库「产品手册 2026」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+          </div>
+        </div>
+
+        <div class="kb-hero-stats">
+          <div class="mini-stat">
+            <div class="label">文档数</div>
+            <div class="value">128</div>
+          </div>
+          <div class="mini-stat">
+            <div class="label">分段数</div>
+            <div class="value">1,284</div>
+          </div>
+          <div class="mini-stat">
+            <div class="label">平均分段长度</div>
+            <div class="value">386 <small class="muted">字</small></div>
+          </div>
+          <div class="mini-stat">
+            <div class="label">最近索引完成</div>
+            <div class="value">10:15</div>
+          </div>
+        </div>
+      </section>
+
+      <div class="quick-grid mt-16">
+        <a class="quick-tile" href="knowledge-documents.html">
+          <span class="quick-tile-head"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+          <strong>文档管理</strong>
+          <span>上传、重试与删除文档</span>
+        </a>
+        <a class="quick-tile" href="knowledge-segments.html">
+          <span class="quick-tile-head"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+          <strong>分段管理</strong>
+          <span>查看、编辑与删除分段</span>
+        </a>
+        <a class="quick-tile" href="knowledge-test.html">
+          <span class="quick-tile-head"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+          <strong>检索测试</strong>
+          <span>验证召回结果与相似度分数</span>
+        </a>
+        <a class="quick-tile" href="knowledge-create.html">
+          <span class="quick-tile-head"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow-right"></use></svg></span>
+          <strong>编辑配置</strong>
+          <span>调整分段策略与检索策略</span>
+        </a>
+      </div>
+
+      <div class="grid-2-1 mt-16">
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">最近文档</div>
+            <a class="text-action" href="knowledge-documents.html">查看全部文档</a>
+          </div>
+          <div class="panel-body flush">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>文件名</th>
+                    <th>类型</th>
+                    <th>状态</th>
+                    <th class="right">分段数</th>
+                    <th>上传时间</th>
+                    <th class="right">操作</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div class="cell-main">
+                        <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                        <span>产品功能总览.pdf<span class="cell-sub">2.4 MB · 42,310 字</span></span>
+                      </div>
+                    </td>
+                    <td><span class="tag">pdf</span></td>
+                    <td><span class="badge badge-success">已完成</span></td>
+                    <td class="right num">186</td>
+                    <td class="num muted">2026-12-18 10:12</td>
+                    <td class="right"><a class="text-action" href="knowledge-segments.html">查看分段</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-main">
+                        <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                        <span>定价与套餐说明.docx<span class="cell-sub">860 KB · 12,840 字</span></span>
+                      </div>
+                    </td>
+                    <td><span class="tag">docx</span></td>
+                    <td><span class="badge badge-success">已完成</span></td>
+                    <td class="right num">64</td>
+                    <td class="num muted">2026-12-18 10:12</td>
+                    <td class="right"><a class="text-action" href="knowledge-segments.html">查看分段</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-main">
+                        <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                        <span>快速上手指南.md<span class="cell-sub">128 KB · 9,260 字</span></span>
+                      </div>
+                    </td>
+                    <td><span class="tag">md</span></td>
+                    <td><span class="badge badge-success">已完成</span></td>
+                    <td class="right num">48</td>
+                    <td class="num muted">2026-12-17 16:40</td>
+                    <td class="right"><a class="text-action" href="knowledge-segments.html">查看分段</a></td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div class="cell-main">
+                        <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                        <span>API 接入文档.pdf<span class="cell-sub">5.1 MB · 86,420 字</span></span>
+                      </div>
+                    </td>
+                    <td><span class="tag">pdf</span></td>
+                    <td><span class="badge badge-success">已完成</span></td>
+                    <td class="right num">312</td>
+                    <td class="num muted">2026-12-17 14:22</td>
+                    <td class="right"><a class="text-action" href="knowledge-segments.html">查看分段</a></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">配置摘要</div>
+            <a class="text-action" href="knowledge-create.html">编辑</a>
+          </div>
+          <div class="panel-body">
+            <dl class="kv">
+              <dt>向量化模型</dt>
+              <dd class="mono">text-embedding-3-large</dd>
+              <dt>分段方式</dt>
+              <dd>固定长度（fixed）</dd>
+              <dt>分段大小</dt>
+              <dd class="num">500 字</dd>
+              <dt>分段重叠</dt>
+              <dd class="num">50 字</dd>
+              <dt>检索方式</dt>
+              <dd>混合检索（hybrid）</dd>
+              <dt>Top K</dt>
+              <dd class="num">5</dd>
+              <dt>相似度阈值</dt>
+              <dd class="num">0.7</dd>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>创建 Agent · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="agent-create">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="agents.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回 Agent 列表</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">新建 Agent</h1>
+          <p class="page-desc">配置基本信息、模型参数、Prompt、知识库与工具；保存后可发布为首个版本。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="agents.html">取消</a>
+          <a class="btn btn-secondary" href="agent-test.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>对话测试
+          </a>
+        </div>
+      </div>
+
+      <form class="form-layout" data-demo-form data-toast="Agent 草稿已保存，初始版本 v0.1（原型演示）">
+        <aside class="form-aside" aria-label="表单分区">
+          <div class="form-aside-title">配置分区</div>
+          <a class="form-nav-item is-current" href="#sec-basic"><i class="ico"></i>基本信息</a>
+          <a class="form-nav-item" href="#sec-model"><i class="ico"></i>模型参数</a>
+          <a class="form-nav-item" href="#sec-prompt"><i class="ico"></i>Prompt 设置</a>
+          <a class="form-nav-item" href="#sec-rag"><i class="ico"></i>知识库检索</a>
+          <a class="form-nav-item" href="#sec-tools"><i class="ico"></i>工具调用</a>
+          <a class="form-nav-item" href="#sec-advanced"><i class="ico"></i>高级设置</a>
+          <div class="form-nav-tip">
+            <strong>配置结构说明</strong>
+            Agent 的 <code>config</code> 为 JSON 五段结构：<code>model</code> / <code>prompt</code> / <code>rag</code> / <code>tools</code> / <code>advanced</code>，每段可独立更新。
+          </div>
+        </aside>
+
+        <div class="form-main">
+          <section class="panel" id="sec-basic">
+            <div class="form-section-head">
+              <span class="section-index">01</span>
+              <div>
+                <div class="section-title">基本信息</div>
+                <div class="section-sub">名称、类型与默认关联模型</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="agent-name">Agent 名称 <span class="req">*</span></label>
+                  <input class="input" id="agent-name" type="text" placeholder="例如：智能客服 Agent" value="智能客服 Agent">
+                </div>
+                <div class="field">
+                  <label for="agent-type">类型 <span class="req">*</span></label>
+                  <select class="select" id="agent-type">
+                    <option selected>对话型（conversation）</option>
+                    <option>工具型（tool）</option>
+                    <option>分析型（analysis）</option>
+                    <option>创作型（creative）</option>
+                    <option>工作流（workflow）</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label for="agent-desc">描述</label>
+                  <textarea class="textarea" id="agent-desc" placeholder="简要描述 Agent 的用途与适用场景">处理客户咨询与问题解答，7×24 小时在线服务，支持知识库检索与订单查询。</textarea>
+                </div>
+                <div class="field">
+                  <label for="agent-model">关联模型 <span class="req">*</span></label>
+                  <select class="select" id="agent-model">
+                    <option selected>GPT-4o（OpenAI）</option>
+                    <option>GPT-4o mini（OpenAI）</option>
+                    <option>Claude Sonnet 4.5（Anthropic）</option>
+                    <option>DeepSeek-V3（DeepSeek）</option>
+                    <option>Qwen-Max（阿里云）</option>
+                  </select>
+                  <span class="form-hint">模型需在「模型管理」中已启用；删除模型时该关联将被置空。</span>
+                </div>
+                <div class="field">
+                  <label for="agent-tags">标签</label>
+                  <input class="input" id="agent-tags" type="text" placeholder="用逗号分隔，如：客服, 售后" value="客服, 售后">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="sec-model">
+            <div class="form-section-head">
+              <span class="section-index">02</span>
+              <div>
+                <div class="section-title">模型参数</div>
+                <div class="section-sub">覆盖模型默认生成参数，仅对当前 Agent 生效</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid cols-3">
+                <div class="field">
+                  <label for="agent-temp">Temperature</label>
+                  <input class="input" id="agent-temp" type="number" min="0" max="2" step="0.1" value="0.7">
+                  <span class="form-hint">取值 0–2，越高回答越多样</span>
+                </div>
+                <div class="field">
+                  <label for="agent-topp">Top P</label>
+                  <input class="input" id="agent-topp" type="number" min="0" max="1" step="0.05" value="1.0">
+                  <span class="form-hint">核采样阈值，默认 1.0</span>
+                </div>
+                <div class="field">
+                  <label for="agent-maxtokens">Max Tokens</label>
+                  <input class="input" id="agent-maxtokens" type="number" min="1" step="128" value="2048">
+                  <span class="form-hint">单次回复最大生成长度</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="sec-prompt">
+            <div class="form-section-head">
+              <span class="section-index">03</span>
+              <div>
+                <div class="section-title">Prompt 设置</div>
+                <div class="section-sub">系统提示词与可选的 Prompt 模板引用</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="agent-system-prompt">System Prompt</label>
+                  <textarea class="textarea min-h-110" id="agent-system-prompt">你是一个专业、友好的客服人员，负责处理客户咨询。回答时优先引用知识库内容，涉及订单问题时调用订单查询工具，无法确认的信息请如实说明并转人工。</textarea>
+                  <span class="form-hint">支持变量占位：<code>{{user_name}}</code>、<code>{{date}}</code></span>
+                </div>
+                <div class="field">
+                  <label for="agent-prompt-template">关联 Prompt 模板</label>
+                  <select class="select" id="agent-prompt-template">
+                    <option selected>客服问候模板（通用） · v3</option>
+                    <option>售后处理话术 · v2</option>
+                    <option>不关联模板</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="agent-context">上下文轮数</label>
+                  <input class="input" id="agent-context" type="number" value="10">
+                  <span class="form-hint">携带最近 N 轮对话历史</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="sec-rag">
+            <div class="form-section-head">
+              <span class="section-index">04</span>
+              <div>
+                <div class="section-title">知识库检索</div>
+                <div class="section-sub">启用 RAG 后，Agent 会先检索知识库再生成回答</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="switch-row no-top">
+                <div>
+                  <div class="switch-row-title">启用知识库检索</div>
+                  <div class="switch-row-desc">检索命中后会在回答中附带引用来源</div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="true" aria-label="启用知识库检索"></button>
+              </div>
+              <div class="field mt-16">
+                <span class="field-label">选择知识库</span>
+                <div class="check-pill-row">
+                  <label class="check-pill"><input type="checkbox" checked><span>产品手册 2026</span></label>
+                  <label class="check-pill"><input type="checkbox" checked><span>技术支持 FAQ</span></label>
+                  <label class="check-pill"><input type="checkbox"><span>内部规范库</span></label>
+                  <label class="check-pill"><input type="checkbox"><span>客户案例集</span></label>
+                </div>
+              </div>
+              <div class="form-grid cols-3 mt-16">
+                <div class="field">
+                  <label for="agent-rag-strategy">检索策略</label>
+                  <select class="select" id="agent-rag-strategy">
+                    <option selected>混合检索（hybrid）</option>
+                    <option>向量检索（vector）</option>
+                    <option>全文检索（fulltext）</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="agent-topk">Top K</label>
+                  <input class="input" id="agent-topk" type="number" min="1" max="20" value="5">
+                </div>
+                <div class="field">
+                  <label for="agent-sim">相似度阈值</label>
+                  <input class="input" id="agent-sim" type="number" min="0" max="1" step="0.05" value="0.7">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="sec-tools">
+            <div class="form-section-head">
+              <span class="section-index">05</span>
+              <div>
+                <div class="section-title">工具调用</div>
+                <div class="section-sub">允许 Agent 在对话中调用已注册的工具</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="switch-row no-top">
+                <div>
+                  <div class="switch-row-title">启用工具调用</div>
+                  <div class="switch-row-desc">模型根据 Function Calling 定义决定何时调用工具</div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="true" aria-label="启用工具调用"></button>
+              </div>
+              <div class="field mt-16">
+                <span class="field-label">选择工具</span>
+                <div class="check-pill-row">
+                  <label class="check-pill"><input type="checkbox" checked><span>订单查询 API</span></label>
+                  <label class="check-pill"><input type="checkbox" checked><span>知识库检索</span></label>
+                  <label class="check-pill"><input type="checkbox"><span>邮件发送</span></label>
+                  <label class="check-pill"><input type="checkbox" checked><span>工单创建</span></label>
+                  <label class="check-pill"><input type="checkbox"><span>天气查询</span></label>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="sec-advanced">
+            <div class="form-section-head">
+              <span class="section-index">06</span>
+              <div>
+                <div class="section-title">高级设置</div>
+                <div class="section-sub">欢迎语、推荐问题与会话限制</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="agent-welcome">欢迎语</label>
+                  <input class="input" id="agent-welcome" type="text" value="你好！我是智能客服，有什么可以帮助你的吗？">
+                </div>
+                <div class="field span-2">
+                  <label for="agent-suggested">推荐问题</label>
+                  <input class="input" id="agent-suggested" type="text" value="产品价格, 功能介绍, 技术支持">
+                  <span class="form-hint">用逗号分隔，将展示在对话测试页的快捷问题区</span>
+                </div>
+                <div class="field">
+                  <label for="agent-maxturns">最大轮数</label>
+                  <input class="input" id="agent-maxturns" type="number" value="20">
+                </div>
+                <div class="field">
+                  <label for="agent-timeout">超时时间（秒）</label>
+                  <input class="input" id="agent-timeout" type="number" value="30">
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <span class="left">保存后状态为「草稿」，初始版本 v0.1</span>
+            <a class="btn btn-secondary" href="agents.html">取消</a>
+            <button type="submit" class="btn btn-secondary">保存草稿</button>
+            <button type="button" class="btn btn-primary" data-modal-open="publish-modal">
+              <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>发布 Agent
+            </button>
+          </div>
+        </div>
+      </form>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="publish-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="publish-title">发布 Agent</div>
+        <div class="modal-sub">将当前配置保存为 v0.1 版本快照</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="new-agent-changelog">变更说明 <span class="req">*</span></label>
+        <textarea class="textarea" id="new-agent-changelog" placeholder="例如：初始版本，支持知识库检索与订单查询"></textarea>
+        <span class="form-hint">发布后 Agent 状态重置为「已停止」，需要手动启动。</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+      <button type="button" class="btn btn-primary" data-modal-close data-toast="已发布版本 v0.1（原型演示）">确认发布</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent 管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="agents">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">Agent 管理</h1>
+          <p class="page-desc">创建、配置、发布并监控智能 Agent 的运行状态，支持版本快照与回滚。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="agent-monitor.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-activity"></use></svg>运行监控
+          </a>
+          <a class="btn btn-primary" href="agent-create.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建 Agent
+          </a>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="Agent 概览">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-bot"></use></svg>Agent 总数</div>
+          <div class="metric-value">12</div>
+          <div class="metric-meta"><span>覆盖 5 种类型</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>运行中</div>
+          <div class="metric-value">8</div>
+          <div class="metric-meta"><span class="delta up">+1</span><span>本周新增</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg>已停止</div>
+          <div class="metric-value">3</div>
+          <div class="metric-meta"><span>可随时手动启动</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>异常</div>
+          <div class="metric-value">1</div>
+          <div class="metric-meta"><span>邮件处理 Agent 需排查</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">Agent 列表</div>
+          <span class="muted small">共 12 个 Agent</span>
+        </div>
+        <div class="panel-body flush-bottom">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input type="search" placeholder="搜索 Agent 名称或描述…" data-filter-target="#agents-table" aria-label="搜索 Agent">
+            </div>
+            <select class="filter-select" data-filter-target="#agents-table" data-filter-key="type" aria-label="类型筛选">
+              <option value="">全部类型</option>
+              <option value="conversation">对话型</option>
+              <option value="tool">工具型</option>
+              <option value="analysis">分析型</option>
+              <option value="creative">创作型</option>
+              <option value="workflow">工作流</option>
+            </select>
+            <select class="filter-select" data-filter-target="#agents-table" data-filter-key="status" aria-label="状态筛选">
+              <option value="">全部状态</option>
+              <option value="active">运行中</option>
+              <option value="inactive">已停止</option>
+              <option value="error">异常</option>
+              <option value="draft">草稿</option>
+            </select>
+            <span class="grow"></span>
+            <button type="button" class="btn btn-secondary btn-sm" data-toast="已导出 Agent 列表（原型演示）">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>导出
+            </button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="agents-table">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>类型</th>
+                <th>状态</th>
+                <th>关联模型</th>
+                <th>版本</th>
+                <th class="right">成功率</th>
+                <th class="right">近 7 天调用</th>
+                <th class="right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-type="conversation" data-status="active">
+                <td>
+                  <a class="cell-main" href="agent-detail.html">
+                    <span class="avatar avatar-sm">客</span>
+                    <span>智能客服 Agent<span class="cell-sub">处理客户咨询与问题解答，7×24 在线服务</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-outline no-dot">对话型</span></td>
+                <td><span class="badge badge-success">运行中</span></td>
+                <td>GPT-4o</td>
+                <td class="num">v1.2</td>
+                <td class="right num">98.5%</td>
+                <td class="right num">12,847</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="icon-btn" title="停止" aria-label="停止" data-loading data-toast="已停止「智能客服 Agent」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg></button>
+                    <a class="icon-btn" href="agent-create.html" title="编辑" aria-label="编辑"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除" data-confirm="删除后将同时移除该 Agent 的全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-sub="智能客服 Agent" data-confirm-done="已删除「智能客服 Agent」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-type="tool" data-status="active">
+                <td>
+                  <a class="cell-main" href="agent-detail.html">
+                    <span class="avatar avatar-sm avatar-teal">代</span>
+                    <span>代码审查 Agent<span class="cell-sub">自动检查代码质量、安全与最佳实践</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-outline no-dot">工具型</span></td>
+                <td><span class="badge badge-success">运行中</span></td>
+                <td>Claude Sonnet 4.5</td>
+                <td class="num">v2.1</td>
+                <td class="right num">97.1%</td>
+                <td class="right num">8,432</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="icon-btn" title="停止" aria-label="停止" data-loading data-toast="已停止「代码审查 Agent」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg></button>
+                    <a class="icon-btn" href="agent-create.html" title="编辑" aria-label="编辑"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除" data-confirm="删除后将同时移除该 Agent 的全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-sub="代码审查 Agent" data-confirm-done="已删除「代码审查 Agent」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-type="analysis" data-status="active">
+                <td>
+                  <a class="cell-main" href="agent-detail.html">
+                    <span class="avatar avatar-sm">数</span>
+                    <span>数据分析 Agent<span class="cell-sub">自然语言查询数据并生成洞察报告</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-outline no-dot">分析型</span></td>
+                <td><span class="badge badge-success">运行中</span></td>
+                <td>GPT-4o</td>
+                <td class="num">v1.4</td>
+                <td class="right num">95.2%</td>
+                <td class="right num">6,215</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="icon-btn" title="停止" aria-label="停止" data-loading data-toast="已停止「数据分析 Agent」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg></button>
+                    <a class="icon-btn" href="agent-create.html" title="编辑" aria-label="编辑"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除" data-confirm="删除后将同时移除该 Agent 的全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-sub="数据分析 Agent" data-confirm-done="已删除「数据分析 Agent」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-type="creative" data-status="active">
+                <td>
+                  <a class="cell-main" href="agent-detail.html">
+                    <span class="avatar avatar-sm avatar-teal">翻</span>
+                    <span>翻译助手 Agent<span class="cell-sub">多语言文档与实时对话翻译</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-outline no-dot">创作型</span></td>
+                <td><span class="badge badge-success">运行中</span></td>
+                <td>GPT-4o mini</td>
+                <td class="num">v1.0</td>
+                <td class="right num">99.1%</td>
+                <td class="right num">4,908</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="icon-btn" title="停止" aria-label="停止" data-loading data-toast="已停止「翻译助手 Agent」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg></button>
+                    <a class="icon-btn" href="agent-create.html" title="编辑" aria-label="编辑"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除" data-confirm="删除后将同时移除该 Agent 的全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-sub="翻译助手 Agent" data-confirm-done="已删除「翻译助手 Agent」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-type="creative" data-status="inactive">
+                <td>
+                  <a class="cell-main" href="agent-detail.html">
+                    <span class="avatar avatar-sm avatar-neutral">内</span>
+                    <span>内容生成 Agent<span class="cell-sub">营销文案与内容创作助手</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-outline no-dot">创作型</span></td>
+                <td><span class="badge badge-neutral">已停止</span></td>
+                <td>Claude Sonnet 4.5</td>
+                <td class="num">v1.3</td>
+                <td class="right num">92.8%</td>
+                <td class="right num">3,746</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="icon-btn" title="启动" aria-label="启动" data-loading data-toast="已启动「内容生成 Agent」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+                    <a class="icon-btn" href="agent-create.html" title="编辑" aria-label="编辑"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除" data-confirm="删除后将同时移除该 Agent 的全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-sub="内容生成 Agent" data-confirm-done="已删除「内容生成 Agent」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-type="workflow" data-status="active">
+                <td>
+                  <a class="cell-main" href="agent-detail.html">
+                    <span class="avatar avatar-sm">工</span>
+                    <span>工单处理 Agent<span class="cell-sub">自动分类并流转客服工单</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-outline no-dot">工作流</span></td>
+                <td><span class="badge badge-success">运行中</span></td>
+                <td>DeepSeek-V3</td>
+                <td class="num">v1.1</td>
+                <td class="right num">96.3%</td>
+                <td class="right num">2,681</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="icon-btn" title="停止" aria-label="停止" data-loading data-toast="已停止「工单处理 Agent」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-stop"></use></svg></button>
+                    <a class="icon-btn" href="agent-create.html" title="编辑" aria-label="编辑"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除" data-confirm="删除后将同时移除该 Agent 的全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-sub="工单处理 Agent" data-confirm-done="已删除「工单处理 Agent」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-type="workflow" data-status="error">
+                <td>
+                  <a class="cell-main" href="agent-detail.html">
+                    <span class="avatar avatar-sm avatar-neutral">邮</span>
+                    <span>邮件处理 Agent<span class="cell-sub">邮件摘要、分类与自动回复草稿</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-outline no-dot">工作流</span></td>
+                <td><span class="badge badge-danger">异常</span></td>
+                <td>Qwen-Max</td>
+                <td class="num">v0.9</td>
+                <td class="right num">84.6%</td>
+                <td class="right num">1,920</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="icon-btn" title="启动" aria-label="启动" data-loading data-toast="已重新启动「邮件处理 Agent」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+                    <a class="icon-btn" href="agent-create.html" title="编辑" aria-label="编辑"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除" data-confirm="删除后将同时移除该 Agent 的全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-sub="邮件处理 Agent" data-confirm-done="已删除「邮件处理 Agent」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-type="conversation" data-status="inactive">
+                <td>
+                  <a class="cell-main" href="agent-detail.html">
+                    <span class="avatar avatar-sm avatar-neutral">会</span>
+                    <span>会议纪要 Agent<span class="cell-sub">录音转写并生成结构化会议纪要</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-outline no-dot">对话型</span></td>
+                <td><span class="badge badge-neutral">已停止</span></td>
+                <td>GPT-4o mini</td>
+                <td class="num">v1.2</td>
+                <td class="right num">94.7%</td>
+                <td class="right num">1,312</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="icon-btn" title="启动" aria-label="启动" data-loading data-toast="已启动「会议纪要 Agent」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+                    <a class="icon-btn" href="agent-create.html" title="编辑" aria-label="编辑"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除" data-confirm="删除后将同时移除该 Agent 的全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-sub="会议纪要 Agent" data-confirm-done="已删除「会议纪要 Agent」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-type="conversation" data-status="draft">
+                <td>
+                  <a class="cell-main" href="agent-detail.html">
+                    <span class="avatar avatar-sm avatar-neutral">知</span>
+                    <span>知识问答 Agent<span class="cell-sub">基于企业知识库的问答助手</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-outline no-dot">对话型</span></td>
+                <td><span class="badge badge-outline no-dot">草稿</span></td>
+                <td class="muted">未关联</td>
+                <td class="num">v0.1</td>
+                <td class="right num muted">—</td>
+                <td class="right num muted">—</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="agent-create.html" title="编辑" aria-label="编辑"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除" data-confirm="删除后将同时移除该 Agent 的全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-sub="知识问答 Agent" data-confirm-done="已删除「知识问答 Agent」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-type="analysis" data-status="inactive">
+                <td>
+                  <a class="cell-main" href="agent-detail.html">
+                    <span class="avatar avatar-sm avatar-teal">合</span>
+                    <span>合同审阅 Agent<span class="cell-sub">识别合同风险条款并给出修改建议</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-outline no-dot">分析型</span></td>
+                <td><span class="badge badge-neutral">已停止</span></td>
+                <td>Claude Sonnet 4.5</td>
+                <td class="num">v1.2</td>
+                <td class="right num">96.0%</td>
+                <td class="right num">2,104</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="icon-btn" title="启动" aria-label="启动" data-loading data-toast="已启动「合同审阅 Agent」（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg></button>
+                    <a class="icon-btn" href="agent-create.html" title="编辑" aria-label="编辑"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></a>
+                    <button type="button" class="icon-btn" title="发布" aria-label="发布" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除" data-confirm="删除后将同时移除该 Agent 的全部版本记录，且不可恢复。" data-confirm-title="删除 Agent" data-confirm-sub="合同审阅 Agent" data-confirm-done="已删除「合同审阅 Agent」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-filter-empty" id="agents-table-empty" hidden>没有匹配的 Agent，请调整搜索或筛选条件。</div>
+        </div>
+        <div class="table-foot">
+          <span>共 12 条，当前显示 1–10 条</span>
+          <div class="pagination">
+            <button type="button" class="page-btn" disabled aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" class="page-btn is-active">1</button>
+            <button type="button" class="page-btn">2</button>
+            <button type="button" class="page-btn" aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- 发布弹窗 -->
+<div class="modal-layer" id="publish-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="publish-title">发布新版本</div>
+        <div class="modal-sub">当前配置将保存为版本快照</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="agent-changelog">变更说明 <span class="req">*</span></label>
+        <textarea class="textarea" id="agent-changelog" placeholder="例如：优化退款流程回答，新增订单查询工具调用"></textarea>
+        <span class="form-hint">发布后将生成新版本号，Agent 状态重置为「已停止」，需要手动启动。</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+      <button type="button" class="btn btn-primary" data-modal-close data-toast="已发布版本 v1.3，请手动启动 Agent（原型演示）">确认发布</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

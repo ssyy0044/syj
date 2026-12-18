@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>运行监控 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="agent-monitor">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="agent-detail.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回 Agent 详情</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">运行监控 · 智能客服 Agent</h1>
+          <p class="page-desc">观测调用量、成功率、延迟与错误分布，指标每 60 秒自动刷新。</p>
+        </div>
+        <div class="page-actions">
+          <div class="segmented" role="group" aria-label="时间范围">
+            <button type="button" class="segmented-btn is-active">近 24 小时</button>
+            <button type="button" class="segmented-btn">近 7 天</button>
+          </div>
+          <button type="button" class="btn btn-secondary" data-loading data-toast="监控数据已刷新（原型演示）"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>刷新</button>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="运行指标">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg>调用次数</div>
+          <div class="metric-value">12,847</div>
+          <div class="metric-meta"><span class="delta up">+12.6%</span><span>较昨日</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>成功率</div>
+          <div class="metric-value">98.5<small>%</small></div>
+          <div class="metric-meta"><span class="delta up">+0.4%</span><span>较昨日</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>平均延迟</div>
+          <div class="metric-value">1.2<small>s</small></div>
+          <div class="metric-meta"><span class="delta up">-0.2s</span><span>较昨日</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>错误率</div>
+          <div class="metric-value">1.5<small>%</small></div>
+          <div class="metric-meta"><span class="delta down">+0.3%</span><span>较昨日</span></div>
+        </div>
+      </section>
+
+      <div class="grid-2-1 mb-16">
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">调用量趋势</div>
+              <div class="panel-sub">近 24 小时每 3 小时调用次数</div>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="legend-swatch"></i>调用次数</span>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="chart">
+              <svg viewBox="0 0 640 224" role="img" aria-label="近 24 小时调用量趋势图">
+                <defs>
+                  <linearGradient id="mon-area" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#4c97c8" stop-opacity=".26"/>
+                    <stop offset="1" stop-color="#4c97c8" stop-opacity=".02"/>
+                  </linearGradient>
+                </defs>
+                <line class="grid-line" x1="48" y1="190" x2="632" y2="190"/>
+                <line class="grid-line" x1="48" y1="150" x2="632" y2="150"/>
+                <line class="grid-line" x1="48" y1="110" x2="632" y2="110"/>
+                <line class="grid-line" x1="48" y1="70" x2="632" y2="70"/>
+                <line class="grid-line" x1="48" y1="30" x2="632" y2="30"/>
+                <text class="axis-text" x="38" y="194" text-anchor="end">0</text>
+                <text class="axis-text" x="38" y="154" text-anchor="end">1k</text>
+                <text class="axis-text" x="38" y="114" text-anchor="end">2k</text>
+                <text class="axis-text" x="38" y="74" text-anchor="end">3k</text>
+                <text class="axis-text" x="38" y="34" text-anchor="end">4k</text>
+                <path d="M48 154 L121 170 L194 174 L267 126 L340 78 L413 66 L486 114 L559 146 L632 166 L632 190 L48 190 Z" fill="url(#mon-area)"/>
+                <path d="M48 154 L121 170 L194 174 L267 126 L340 78 L413 66 L486 114 L559 146 L632 166" fill="none" stroke="#2b7db4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+                <line class="axis-line" x1="48" y1="190" x2="632" y2="190"/>
+                <g fill="#ffffff" stroke="#2b7db4" stroke-width="2">
+                  <circle cx="48" cy="154" r="3.4"/>
+                  <circle cx="121" cy="170" r="3.4"/>
+                  <circle cx="194" cy="174" r="3.4"/>
+                  <circle cx="267" cy="126" r="3.4"/>
+                  <circle cx="340" cy="78" r="3.4"/>
+                  <circle cx="413" cy="66" r="4.4"/>
+                  <circle cx="486" cy="114" r="3.4"/>
+                  <circle cx="559" cy="146" r="3.4"/>
+                  <circle cx="632" cy="166" r="3.4"/>
+                </g>
+                <circle cx="413" cy="66" r="8.5" fill="none" stroke="#7fb6da" stroke-width="1.4" opacity=".7"/>
+                <g class="axis-text" text-anchor="middle">
+                  <text x="48" y="212">00:00</text>
+                  <text x="121" y="212">03:00</text>
+                  <text x="194" y="212">06:00</text>
+                  <text x="267" y="212">09:00</text>
+                  <text x="340" y="212">12:00</text>
+                  <text x="413" y="212">15:00</text>
+                  <text x="486" y="212">18:00</text>
+                  <text x="559" y="212">21:00</text>
+                  <text x="632" y="212">24:00</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">错误类型分布</div>
+              <div class="panel-sub">近 24 小时共 193 次失败调用</div>
+            </div>
+          </div>
+          <div class="panel-body">
+            <div class="meter-row mb-12">
+              <span class="meter-label">模型超时</span>
+              <div class="progress"><div class="progress-bar ochre w-42"></div></div>
+              <span class="meter-value">42%</span>
+            </div>
+            <div class="meter-row mb-12">
+              <span class="meter-label">工具调用失败</span>
+              <div class="progress"><div class="progress-bar ochre w-27"></div></div>
+              <span class="meter-value">27%</span>
+            </div>
+            <div class="meter-row mb-12">
+              <span class="meter-label">知识库无结果</span>
+              <div class="progress"><div class="progress-bar w-18"></div></div>
+              <span class="meter-value">18%</span>
+            </div>
+            <div class="meter-row mb-16">
+              <span class="meter-label">参数校验失败</span>
+              <div class="progress"><div class="progress-bar w-13"></div></div>
+              <span class="meter-value">13%</span>
+            </div>
+            <div class="banner warn">
+              <svg class="icon" aria-hidden="true"><use href="#i-alert"></use></svg>
+              <span>模型超时占比最高，建议将超时时间从 30 秒调整为 45 秒，或切换至延迟更低的模型。</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-2-1">
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">最近调用记录</div>
+            <span class="muted small">最近 6 条</span>
+          </div>
+          <div class="panel-body flush">
+            <div class="table-wrap">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>时间</th>
+                    <th>Trace ID</th>
+                    <th>用户</th>
+                    <th>状态</th>
+                    <th class="right">耗时</th>
+                    <th class="right">Token</th>
+                    <th>模型</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="num muted">14:32:08</td>
+                    <td class="mono">trace_8f2a91</td>
+                    <td>用户 8421</td>
+                    <td><span class="badge badge-success">成功</span></td>
+                    <td class="right num">1.1s</td>
+                    <td class="right num">820</td>
+                    <td>GPT-4o</td>
+                  </tr>
+                  <tr>
+                    <td class="num muted">14:31:42</td>
+                    <td class="mono">trace_8f2a63</td>
+                    <td>用户 1936</td>
+                    <td><span class="badge badge-success">成功</span></td>
+                    <td class="right num">0.9s</td>
+                    <td class="right num">640</td>
+                    <td>GPT-4o</td>
+                  </tr>
+                  <tr>
+                    <td class="num muted">14:30:17</td>
+                    <td class="mono">trace_8f29ee</td>
+                    <td>用户 6608</td>
+                    <td><span class="badge badge-danger">超时</span></td>
+                    <td class="right num">30.0s</td>
+                    <td class="right num">1,204</td>
+                    <td>GPT-4o</td>
+                  </tr>
+                  <tr>
+                    <td class="num muted">14:28:55</td>
+                    <td class="mono">trace_8f29a0</td>
+                    <td>用户 3302</td>
+                    <td><span class="badge badge-success">成功</span></td>
+                    <td class="right num">1.4s</td>
+                    <td class="right num">1,460</td>
+                    <td>GPT-4o</td>
+                  </tr>
+                  <tr>
+                    <td class="num muted">14:27:19</td>
+                    <td class="mono">trace_8f2912</td>
+                    <td>用户 7741</td>
+                    <td><span class="badge badge-success">成功</span></td>
+                    <td class="right num">1.0s</td>
+                    <td class="right num">520</td>
+                    <td>GPT-4o</td>
+                  </tr>
+                  <tr>
+                    <td class="num muted">14:26:03</td>
+                    <td class="mono">trace_8f28c4</td>
+                    <td>用户 5519</td>
+                    <td><span class="badge badge-warn">工具失败</span></td>
+                    <td class="right num">2.2s</td>
+                    <td class="right num">980</td>
+                    <td>GPT-4o</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <div class="panel-title">服务健康</div>
+          </div>
+          <div class="panel-body">
+            <dl class="kv">
+              <dt>模型服务</dt>
+              <dd><span class="status-dot success"></span> 正常 · 平均 0.8s</dd>
+              <dt>知识库检索</dt>
+              <dd><span class="status-dot success"></span> 正常 · 平均 0.2s</dd>
+              <dt>工具调用</dt>
+              <dd><span class="status-dot warn"></span> 3 个工具中 1 个偶发超时</dd>
+              <dt>平均首字延迟</dt>
+              <dd class="num">0.42s</dd>
+              <dt>限流触发</dt>
+              <dd class="num">0 次</dd>
+            </dl>
+            <div class="mt-16">
+              <div class="meter-row mb-8">
+                <span class="meter-label">服务可用性</span>
+                <div class="progress"><div class="progress-bar teal w-99"></div></div>
+                <span class="meter-value">99.98%</span>
+              </div>
+              <div class="meter-row mb-8">
+                <span class="meter-label">延迟达标率</span>
+                <div class="progress"><div class="progress-bar w-97"></div></div>
+                <span class="meter-value">97.2%</span>
+              </div>
+              <div class="meter-row">
+                <span class="meter-label">成功率</span>
+                <div class="progress"><div class="progress-bar w-98"></div></div>
+                <span class="meter-value">98.5%</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

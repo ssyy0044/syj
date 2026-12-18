@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用户管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="system-users">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">用户管理</h1>
+          <p class="page-desc">管理系统用户账号、角色分配与启用状态；角色变更后用户刷新页面即可生效。</p>
+        </div>
+        <div class="page-actions">
+          <button type="button" class="btn btn-primary" data-modal-open="user-modal"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建用户</button>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="用户概览">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>用户总数</div>
+          <div class="metric-value">18</div>
+          <div class="metric-meta"><span>本月新增 2 人</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>活跃用户</div>
+          <div class="metric-value">16</div>
+          <div class="metric-meta"><span>最近 7 天登录</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>已禁用</div>
+          <div class="metric-value">2</div>
+          <div class="metric-meta"><span>禁用后 token 立即失效</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>角色数</div>
+          <div class="metric-value">4</div>
+          <div class="metric-meta"><span>3 个内置 · 1 个自定义</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">用户列表</div>
+          <span class="muted small">共 18 个用户</span>
+        </div>
+        <div class="panel-body flush-bottom">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input type="search" placeholder="搜索用户名或邮箱…" data-filter-target="#users-table" aria-label="搜索用户">
+            </div>
+            <select class="filter-select" data-filter-target="#users-table" data-filter-key="role" aria-label="角色筛选">
+              <option value="">全部角色</option>
+              <option value="admin">管理员</option>
+              <option value="operator">运营人员</option>
+              <option value="viewer">只读用户</option>
+              <option value="custom">自定义角色</option>
+            </select>
+            <select class="filter-select" data-filter-target="#users-table" data-filter-key="status" aria-label="状态筛选">
+              <option value="">全部状态</option>
+              <option value="active">启用</option>
+              <option value="disabled">禁用</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="users-table">
+            <thead>
+              <tr>
+                <th>用户</th>
+                <th>角色</th>
+                <th>状态</th>
+                <th>最后登录</th>
+                <th>创建时间</th>
+                <th class="right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-role="admin" data-status="active">
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar avatar-sm">管</span>
+                    <span><span class="cell-title">admin</span><span class="cell-sub">admin@example.com</span></span>
+                  </div>
+                </td>
+                <td><span class="badge badge-info">管理员</span></td>
+                <td><span class="badge badge-success">启用</span></td>
+                <td class="num muted">2026-12-18 09:12</td>
+                <td class="num muted">2026-01-05</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <span class="muted xsmall">当前登录用户</span>
+                  </div>
+                </td>
+              </tr>
+              <tr data-role="operator" data-status="active">
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar avatar-sm avatar-teal">运</span>
+                    <span><span class="cell-title">operator</span><span class="cell-sub">operator@example.com</span></span>
+                  </div>
+                </td>
+                <td><span class="badge badge-info">运营人员</span></td>
+                <td><span class="badge badge-success">启用</span></td>
+                <td class="num muted">2026-12-18 08:40</td>
+                <td class="num muted">2026-02-11</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-modal-open="assign-modal">分配角色</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除用户" data-confirm="删除后该用户将无法登录，且操作不可恢复。" data-confirm-title="删除用户" data-confirm-sub="operator · operator@example.com" data-confirm-done="已删除用户 operator（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-role="viewer" data-status="active">
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar avatar-sm avatar-neutral">只</span>
+                    <span><span class="cell-title">viewer</span><span class="cell-sub">viewer@example.com</span></span>
+                  </div>
+                </td>
+                <td><span class="badge badge-neutral">只读用户</span></td>
+                <td><span class="badge badge-success">启用</span></td>
+                <td class="num muted">2026-12-17 17:05</td>
+                <td class="num muted">2026-12-17</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-modal-open="assign-modal">分配角色</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除用户" data-confirm="删除后该用户将无法登录，且操作不可恢复。" data-confirm-title="删除用户" data-confirm-sub="viewer · viewer@example.com" data-confirm-done="已删除用户 viewer（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-role="operator" data-status="active">
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar avatar-sm avatar-teal">张</span>
+                    <span><span class="cell-title">zhangsan</span><span class="cell-sub">zhangsan@example.com</span></span>
+                  </div>
+                </td>
+                <td><span class="badge badge-info">运营人员</span></td>
+                <td><span class="badge badge-success">启用</span></td>
+                <td class="num muted">2026-12-18 10:02</td>
+                <td class="num muted">2026-03-22</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-modal-open="assign-modal">分配角色</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除用户" data-confirm="删除后该用户将无法登录，且操作不可恢复。" data-confirm-title="删除用户" data-confirm-sub="zhangsan · zhangsan@example.com" data-confirm-done="已删除用户 zhangsan（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-role="viewer" data-status="disabled">
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar avatar-sm avatar-neutral">李</span>
+                    <span><span class="cell-title">lisi</span><span class="cell-sub">lisi@example.com</span></span>
+                  </div>
+                </td>
+                <td><span class="badge badge-neutral">只读用户</span></td>
+                <td><span class="badge badge-neutral">禁用</span></td>
+                <td class="num muted">2026-12-10 09:30</td>
+                <td class="num muted">2026-04-18</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-modal-open="assign-modal">分配角色</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除用户" data-confirm="删除后该用户将无法登录，且操作不可恢复。" data-confirm-title="删除用户" data-confirm-sub="lisi · lisi@example.com" data-confirm-done="已删除用户 lisi（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-role="custom" data-status="active">
+                <td>
+                  <div class="user-cell">
+                    <span class="avatar avatar-sm avatar-teal">王</span>
+                    <span><span class="cell-title">wangwu</span><span class="cell-sub">wangwu@example.com</span></span>
+                  </div>
+                </td>
+                <td><span class="badge badge-outline no-dot">内容运营</span></td>
+                <td><span class="badge badge-success">启用</span></td>
+                <td class="num muted">2026-12-16 14:22</td>
+                <td class="num muted">2026-06-01</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <button type="button" class="text-action" data-modal-open="assign-modal">分配角色</button>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除用户" data-confirm="删除后该用户将无法登录，且操作不可恢复。" data-confirm-title="删除用户" data-confirm-sub="wangwu · wangwu@example.com" data-confirm-done="已删除用户 wangwu（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-filter-empty" id="users-table-empty" hidden>没有匹配的用户，请调整搜索或筛选条件。</div>
+        </div>
+        <div class="table-foot">
+          <span>共 18 条，当前显示 1–6 条</span>
+          <div class="pagination">
+            <button type="button" class="page-btn" disabled aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" class="page-btn is-active">1</button>
+            <button type="button" class="page-btn">2</button>
+            <button type="button" class="page-btn">3</button>
+            <button type="button" class="page-btn" aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="user-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="user-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="user-title">新建用户</div>
+        <div class="modal-sub">创建账号并分配初始角色</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <form data-demo-form data-toast="用户已创建（原型演示）">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="field">
+            <label for="new-username">用户名 <span class="req">*</span></label>
+            <input class="input" id="new-username" type="text" placeholder="例如：zhangsan">
+          </div>
+          <div class="field">
+            <label for="new-email">邮箱 <span class="req">*</span></label>
+            <input class="input" id="new-email" type="email" placeholder="name@example.com">
+          </div>
+          <div class="field span-2">
+            <label for="new-password">初始密码 <span class="req">*</span></label>
+            <input class="input" id="new-password" type="password" placeholder="至少 6 位" autocomplete="new-password">
+          </div>
+          <div class="field span-2">
+            <span class="field-label">初始角色</span>
+            <div class="check-pill-row">
+              <label class="check-pill"><input type="checkbox"><span>管理员 admin</span></label>
+              <label class="check-pill"><input type="checkbox" checked><span>运营人员 operator</span></label>
+              <label class="check-pill"><input type="checkbox"><span>只读用户 viewer</span></label>
+            </div>
+            <span class="form-hint">仅超级管理员可分配「管理员」角色（提权保护）。</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+        <button type="submit" class="btn btn-primary">创建用户</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal-layer" id="assign-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="assign-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="assign-title">分配角色</div>
+        <div class="modal-sub">为 zhangsan 选择角色，可多选</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="check-pill-row">
+        <label class="check-pill"><input type="checkbox"><span>管理员 admin</span></label>
+        <label class="check-pill"><input type="checkbox" checked><span>运营人员 operator</span></label>
+        <label class="check-pill"><input type="checkbox"><span>只读用户 viewer</span></label>
+        <label class="check-pill"><input type="checkbox"><span>内容运营（自定义）</span></label>
+      </div>
+      <div class="banner mt-16">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>
+        <span>提权保护：非超级管理员不得为其他用户分配「管理员」角色，违规操作返回业务码 403。</span>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+      <button type="button" class="btn btn-primary" data-modal-close data-toast="已保存用户角色（原型演示）">保存</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

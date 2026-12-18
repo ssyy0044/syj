@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>添加模型 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="model-create">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="models.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回模型列表</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">添加模型</h1>
+          <p class="page-desc">登记模型标识、所属供应商、能力标签与计费价格；保存后即可在 Agent 中选用。</p>
+        </div>
+      </div>
+
+      <form class="form-layout" data-demo-form data-toast="模型已保存（原型演示）">
+        <aside class="form-aside" aria-label="表单分区">
+          <div class="form-aside-title">配置分区</div>
+          <a class="form-nav-item is-current" href="#sec-basic"><i class="ico"></i>基本信息</a>
+          <a class="form-nav-item" href="#sec-cap"><i class="ico"></i>能力与规格</a>
+          <a class="form-nav-item" href="#sec-price"><i class="ico"></i>价格与默认</a>
+          <div class="form-nav-tip">
+            <strong>字段说明</strong>
+            <code>model_id</code> 为调用模型时使用的唯一标识，需与供应商侧保持一致，保存前会校验唯一性。
+          </div>
+        </aside>
+
+        <div class="form-main">
+          <section class="panel" id="sec-basic">
+            <div class="form-section-head">
+              <span class="section-index">01</span>
+              <div>
+                <div class="section-title">基本信息</div>
+                <div class="section-sub">模型显示名称、调用标识与所属供应商</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="model-name">模型名称 <span class="req">*</span></label>
+                  <input class="input" id="model-name" type="text" placeholder="例如：GPT-4o" value="GPT-4o">
+                </div>
+                <div class="field">
+                  <label for="model-id">模型标识（model_id） <span class="req">*</span></label>
+                  <input class="input input-mono" id="model-id" type="text" placeholder="例如：gpt-4o" value="gpt-4o">
+                  <span class="form-hint">需全局唯一，重复时后端返回错误码 <code>41001</code></span>
+                </div>
+                <div class="field">
+                  <label for="model-provider">所属供应商 <span class="req">*</span></label>
+                  <select class="select" id="model-provider">
+                    <option selected>OpenAI</option>
+                    <option>Anthropic</option>
+                    <option>DeepSeek</option>
+                    <option>阿里云</option>
+                    <option>Google</option>
+                    <option>本地 Ollama</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="model-status">状态</label>
+                  <select class="select" id="model-status">
+                    <option selected>可用（available）</option>
+                    <option>停用（disabled）</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label for="model-desc">描述</label>
+                  <textarea class="textarea" id="model-desc" placeholder="模型特点、适用场景等">OpenAI 旗舰多模态模型，支持函数调用、视觉理解与流式输出，适用于复杂对话与工具编排场景。</textarea>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="sec-cap">
+            <div class="form-section-head">
+              <span class="section-index">02</span>
+              <div>
+                <div class="section-title">能力与规格</div>
+                <div class="section-sub">能力标签用于 Agent 配置时的模型筛选与提示</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="field">
+                <span class="field-label">能力标签</span>
+                <div class="check-pill-row">
+                  <label class="check-pill"><input type="checkbox" checked><span>function_call</span></label>
+                  <label class="check-pill"><input type="checkbox" checked><span>vision</span></label>
+                  <label class="check-pill"><input type="checkbox" checked><span>streaming</span></label>
+                  <label class="check-pill"><input type="checkbox"><span>long_context</span></label>
+                  <label class="check-pill"><input type="checkbox"><span>reasoning</span></label>
+                  <label class="check-pill"><input type="checkbox"><span>embedding</span></label>
+                </div>
+              </div>
+              <div class="form-grid mt-16">
+                <div class="field">
+                  <label for="model-context">上下文长度</label>
+                  <div class="input-affix">
+                    <input class="input" id="model-context" type="number" min="1" value="128000">
+                    <span class="affix">tokens</span>
+                  </div>
+                  <span class="form-hint">列表页按 K 缩写展示，如 128K</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="panel" id="sec-price">
+            <div class="form-section-head">
+              <span class="section-index">03</span>
+              <div>
+                <div class="section-title">价格与默认模型</div>
+                <div class="section-sub">价格按每 1K tokens 计，用于成本估算</div>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div class="form-grid cols-3">
+                <div class="field">
+                  <label for="model-input-price">输入价格</label>
+                  <input class="input" id="model-input-price" type="number" min="0" step="0.00001" value="0.005">
+                </div>
+                <div class="field">
+                  <label for="model-output-price">输出价格</label>
+                  <input class="input" id="model-output-price" type="number" min="0" step="0.00001" value="0.015">
+                </div>
+                <div class="field">
+                  <label for="model-currency">货币</label>
+                  <select class="select" id="model-currency">
+                    <option selected>USD（$）</option>
+                    <option>CNY（¥）</option>
+                  </select>
+                </div>
+              </div>
+              <div class="switch-row mt-16">
+                <div>
+                  <div class="switch-row-title">设为默认模型</div>
+                  <div class="switch-row-desc">同一时刻仅一个模型为默认模型；保存后会自动取消其他模型的默认标识。</div>
+                </div>
+                <button type="button" class="switch" role="switch" aria-checked="false" aria-label="设为默认模型"></button>
+              </div>
+            </div>
+          </section>
+
+          <div class="form-actions">
+            <span class="left">保存后可随时在模型列表中测试连接</span>
+            <a class="btn btn-secondary" href="models.html">取消</a>
+            <button type="submit" class="btn btn-primary"><svg class="icon" aria-hidden="true"><use href="#i-save"></use></svg>保存模型</button>
+          </div>
+        </div>
+      </form>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

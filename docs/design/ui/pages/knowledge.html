@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识库管理 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="knowledge">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">知识库管理</h1>
+          <p class="page-desc">管理 RAG 知识库、文档与向量分段，配置分段策略与检索策略。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-primary" href="knowledge-create.html">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建知识库
+          </a>
+        </div>
+      </div>
+
+      <section class="metrics mb-16" aria-label="知识库概览">
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg>知识库总数</div>
+          <div class="metric-value">8</div>
+          <div class="metric-meta"><span>4 个就绪</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>文档总数</div>
+          <div class="metric-value">3,456</div>
+          <div class="metric-meta"><span class="delta up">+12</span><span>本周新增</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-database"></use></svg>分段总数</div>
+          <div class="metric-value">156,820</div>
+          <div class="metric-meta"><span>平均 386 字 / 段</span></div>
+        </div>
+        <div class="metric">
+          <div class="metric-label"><svg class="icon" aria-hidden="true"><use href="#i-server"></use></svg>存储空间</div>
+          <div class="metric-value">12.3<small>GB</small></div>
+          <div class="metric-meta"><span>本地文件存储</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">知识库列表</div>
+          <span class="muted small">共 8 个知识库</span>
+        </div>
+        <div class="panel-body flush-bottom">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <input type="search" placeholder="搜索知识库名称或描述…" data-filter-target="#kb-table" aria-label="搜索知识库">
+            </div>
+            <select class="filter-select" data-filter-target="#kb-table" data-filter-key="status" aria-label="状态筛选">
+              <option value="">全部状态</option>
+              <option value="ready">就绪</option>
+              <option value="indexing">索引中</option>
+              <option value="error">异常</option>
+              <option value="empty">空</option>
+            </select>
+            <select class="filter-select" data-filter-target="#kb-table" data-filter-key="strategy" aria-label="检索策略筛选">
+              <option value="">全部检索策略</option>
+              <option value="hybrid">混合检索</option>
+              <option value="vector">向量检索</option>
+              <option value="fulltext">全文检索</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="kb-table">
+            <thead>
+              <tr>
+                <th>名称</th>
+                <th>状态</th>
+                <th class="right">文档数</th>
+                <th class="right">分段数</th>
+                <th>向量化模型</th>
+                <th>检索策略</th>
+                <th>创建者</th>
+                <th class="right">操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-status="ready" data-strategy="hybrid">
+                <td>
+                  <a class="cell-main" href="knowledge-detail.html">
+                    <span class="avatar avatar-sm"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"></use></svg></span>
+                    <span>产品手册 2026<span class="cell-sub">产品功能、定价与版本说明</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-success">就绪</span></td>
+                <td class="right num">128</td>
+                <td class="right num">1,284</td>
+                <td><span class="tag">text-embedding-3-large</span></td>
+                <td>混合检索</td>
+                <td>admin</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="knowledge-detail.html" title="查看详情" aria-label="查看详情"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></a>
+                    <a class="icon-btn" href="knowledge-test.html" title="检索测试" aria-label="检索测试"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除知识库" data-confirm="将级联删除该知识库下的全部 128 个文档与 1,284 个分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-sub="产品手册 2026" data-confirm-done="已删除知识库「产品手册 2026」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ready" data-strategy="hybrid">
+                <td>
+                  <a class="cell-main" href="knowledge-detail.html">
+                    <span class="avatar avatar-sm avatar-teal"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"></use></svg></span>
+                    <span>技术支持 FAQ<span class="cell-sub">常见问题与故障排查手册</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-success">就绪</span></td>
+                <td class="right num">342</td>
+                <td class="right num">3,860</td>
+                <td><span class="tag">text-embedding-3-large</span></td>
+                <td>混合检索</td>
+                <td>admin</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="knowledge-detail.html" title="查看详情" aria-label="查看详情"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></a>
+                    <a class="icon-btn" href="knowledge-test.html" title="检索测试" aria-label="检索测试"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除知识库" data-confirm="将级联删除该知识库下的全部 342 个文档与 3,860 个分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-sub="技术支持 FAQ" data-confirm-done="已删除知识库「技术支持 FAQ」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ready" data-strategy="vector">
+                <td>
+                  <a class="cell-main" href="knowledge-detail.html">
+                    <span class="avatar avatar-sm"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"></use></svg></span>
+                    <span>内部规范库<span class="cell-sub">公司内部流程与合规制度</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-success">就绪</span></td>
+                <td class="right num">86</td>
+                <td class="right num">1,420</td>
+                <td><span class="tag">text-embedding-3-large</span></td>
+                <td>向量检索</td>
+                <td>operator</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="knowledge-detail.html" title="查看详情" aria-label="查看详情"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></a>
+                    <a class="icon-btn" href="knowledge-test.html" title="检索测试" aria-label="检索测试"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除知识库" data-confirm="将级联删除该知识库下的全部 86 个文档与 1,420 个分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-sub="内部规范库" data-confirm-done="已删除知识库「内部规范库」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="ready" data-strategy="hybrid">
+                <td>
+                  <a class="cell-main" href="knowledge-detail.html">
+                    <span class="avatar avatar-sm avatar-teal"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"></use></svg></span>
+                    <span>客户案例集<span class="cell-sub">行业客户成功案例与复盘</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-success">就绪</span></td>
+                <td class="right num">54</td>
+                <td class="right num">918</td>
+                <td><span class="tag">text-embedding-3-large</span></td>
+                <td>混合检索</td>
+                <td>operator</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="knowledge-detail.html" title="查看详情" aria-label="查看详情"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></a>
+                    <a class="icon-btn" href="knowledge-test.html" title="检索测试" aria-label="检索测试"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除知识库" data-confirm="将级联删除该知识库下的全部 54 个文档与 918 个分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-sub="客户案例集" data-confirm-done="已删除知识库「客户案例集」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="indexing" data-strategy="vector">
+                <td>
+                  <a class="cell-main" href="knowledge-detail.html">
+                    <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"></use></svg></span>
+                    <span>售后政策库<span class="cell-sub">退换货与保修政策文档</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-info">索引中</span></td>
+                <td class="right num">12</td>
+                <td class="right num muted">—</td>
+                <td><span class="tag">text-embedding-3-large</span></td>
+                <td>向量检索</td>
+                <td>operator</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="knowledge-detail.html" title="查看详情" aria-label="查看详情"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></a>
+                    <a class="icon-btn" href="knowledge-test.html" title="检索测试" aria-label="检索测试"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除知识库" data-confirm="将级联删除该知识库下的全部 12 个文档与相关分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-sub="售后政策库" data-confirm-done="已删除知识库「售后政策库」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="empty" data-strategy="hybrid">
+                <td>
+                  <a class="cell-main" href="knowledge-detail.html">
+                    <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"></use></svg></span>
+                    <span>市场素材库<span class="cell-sub">尚未上传文档</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-neutral">空</span></td>
+                <td class="right num">0</td>
+                <td class="right num">0</td>
+                <td><span class="tag">text-embedding-3-large</span></td>
+                <td>混合检索</td>
+                <td>admin</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="knowledge-detail.html" title="查看详情" aria-label="查看详情"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></a>
+                    <a class="icon-btn" href="knowledge-documents.html" title="上传文档" aria-label="上传文档"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除知识库" data-confirm="该知识库暂无文档，删除后不可恢复。" data-confirm-title="删除知识库" data-confirm-sub="市场素材库" data-confirm-done="已删除知识库「市场素材库」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+              <tr data-status="error" data-strategy="vector">
+                <td>
+                  <a class="cell-main" href="knowledge-detail.html">
+                    <span class="avatar avatar-sm avatar-neutral"><svg class="icon icon-sm" aria-hidden="true"><use href="#i-book"></use></svg></span>
+                    <span>历史归档<span class="cell-sub">2024 年归档资料，解析时发生错误</span></span>
+                  </a>
+                </td>
+                <td><span class="badge badge-danger">异常</span></td>
+                <td class="right num">23</td>
+                <td class="right num">640</td>
+                <td><span class="tag">text-embedding-3-large</span></td>
+                <td>向量检索</td>
+                <td>admin</td>
+                <td class="right">
+                  <div class="row-actions">
+                    <a class="icon-btn" href="knowledge-detail.html" title="查看详情" aria-label="查看详情"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></a>
+                    <a class="icon-btn" href="knowledge-test.html" title="检索测试" aria-label="检索测试"><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg></a>
+                    <button type="button" class="icon-btn" title="删除" aria-label="删除知识库" data-confirm="将级联删除该知识库下的全部 23 个文档与 640 个分段，且不可恢复。" data-confirm-title="删除知识库" data-confirm-sub="历史归档" data-confirm-done="已删除知识库「历史归档」（原型演示）" data-remove-row><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="table-filter-empty" id="kb-table-empty" hidden>没有匹配的知识库，请调整搜索或筛选条件。</div>
+        </div>
+        <div class="table-foot">
+          <span>共 8 条，当前显示 1–7 条</span>
+          <div class="pagination">
+            <button type="button" class="page-btn" disabled aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+            <button type="button" class="page-btn is-active">1</button>
+            <button type="button" class="page-btn">2</button>
+            <button type="button" class="page-btn" aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>

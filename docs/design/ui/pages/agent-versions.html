@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>版本历史 · 辰光 Agent</title>
+<link rel="stylesheet" href="../assets/css/tokens.css">
+<link rel="stylesheet" href="../assets/css/shell.css">
+<link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/pages.css">
+</head>
+<body data-page="agent-versions">
+<div class="app">
+  <aside class="sidebar" data-sidebar></aside>
+  <div class="sidebar-scrim" data-nav-close></div>
+  <div class="app-main">
+    <header class="topbar"><div class="topbar-inner" data-topbar></div></header>
+    <main class="page" id="page-root">
+
+      <a class="back-link" href="agent-detail.html"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"></use></svg>返回 Agent 详情</a>
+
+      <div class="page-head">
+        <div class="page-head-main">
+          <h1 class="page-title">版本历史 · 智能客服 Agent</h1>
+          <p class="page-desc">每次发布都会生成配置快照；回滚只切换当前版本，不会删除后续版本记录。</p>
+        </div>
+        <div class="page-actions">
+          <a class="btn btn-secondary" href="agent-test.html"><svg class="icon" aria-hidden="true"><use href="#i-chat"></use></svg>对话测试</a>
+          <button type="button" class="btn btn-primary" data-modal-open="publish-modal"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>发布新版本</button>
+        </div>
+      </div>
+
+      <div class="banner mb-16">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+        <span>回滚需要 <code class="code-inline">agent:publish</code> 权限；发布与回滚均会切换当前版本标识，历史版本保留用于审计与追溯。</span>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div class="panel-title">版本列表</div>
+          <span class="muted small">共 3 个版本</span>
+        </div>
+        <div class="panel-body flush">
+          <div class="table-wrap">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>版本号</th>
+                  <th>变更说明</th>
+                  <th>发布人</th>
+                  <th>发布时间</th>
+                  <th>状态</th>
+                  <th class="right">操作</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="num num-strong">v1.2</td>
+                  <td>优化退款流程回答，新增订单查询工具调用</td>
+                  <td>admin</td>
+                  <td class="num muted">2026-12-17 16:42</td>
+                  <td><span class="badge badge-success">当前版本</span></td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="text-action" data-modal-open="snapshot-modal"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>查看快照</button>
+                      <button type="button" class="text-action" disabled aria-disabled="true">已是当前</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="num num-strong">v1.1</td>
+                  <td>接入产品手册知识库，调整 temperature 至 0.7</td>
+                  <td>operator</td>
+                  <td class="num muted">2026-12-05 10:18</td>
+                  <td><span class="badge badge-neutral">历史版本</span></td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="text-action" data-modal-open="snapshot-modal"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>查看快照</button>
+                      <button type="button" class="text-action" data-confirm="回滚后当前配置将恢复为 v1.1 的快照，Agent 需要重新启动。" data-confirm-title="回滚到 v1.1" data-confirm-sub="智能客服 Agent" data-confirm-ok="确认回滚" data-confirm-danger="false" data-confirm-done="已回滚到 v1.1（原型演示）">回滚</button>
+                    </div>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="num num-strong">v1.0</td>
+                  <td>初始版本：客服问候 Prompt + FAQ 知识库</td>
+                  <td>admin</td>
+                  <td class="num muted">2026-11-20 09:30</td>
+                  <td><span class="badge badge-neutral">历史版本</span></td>
+                  <td class="right">
+                    <div class="row-actions">
+                      <button type="button" class="text-action" data-modal-open="snapshot-modal"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>查看快照</button>
+                      <button type="button" class="text-action" data-confirm="回滚后当前配置将恢复为 v1.0 的快照，Agent 需要重新启动。" data-confirm-title="回滚到 v1.0" data-confirm-sub="智能客服 Agent" data-confirm-ok="确认回滚" data-confirm-danger="false" data-confirm-done="已回滚到 v1.0（原型演示）">回滚</button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div class="table-foot">
+          <span>版本号按 v0.1 → v0.2 → … 递增</span>
+          <a class="link" href="agent-detail.html">返回 Agent 详情</a>
+        </div>
+      </section>
+
+      <dl class="kv panel mt-16">
+        <dt>版本规则</dt>
+        <dd>首次发布为 v0.1，后续每次发布版本号递增；发布时记录变更说明、发布人与发布时间。</dd>
+        <dt>发布影响</dt>
+        <dd>发布后 Agent 状态重置为「已停止」，需要手动启动后才会接收调用。</dd>
+        <dt>回滚影响</dt>
+        <dd>回滚会将当前配置恢复为所选版本的快照，并切换「当前版本」标识，不删除任何历史记录。</dd>
+      </dl>
+
+    </main>
+  </div>
+</div>
+
+<div class="modal-layer" id="snapshot-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="snapshot-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="snapshot-title">配置快照 · v1.2</div>
+        <div class="modal-sub">2026-12-17 16:42 · admin · 优化退款流程回答，新增订单查询工具调用</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <pre class="code-block">{
+  "model": { "modelId": "gpt-4o", "temperature": 0.7, "maxTokens": 2048, "topP": 1.0 },
+  "prompt": {
+    "systemPrompt": "你是一个专业、友好的客服人员，负责处理客户咨询……",
+    "promptTemplateId": "prompt-cs-greeting"
+  },
+  "rag": { "enabled": true, "knowledgeBaseIds": ["kb-product-2026", "kb-support-faq"], "topK": 5 },
+  "tools": { "enabled": true, "toolIds": ["tool-order-query", "tool-kb-search", "tool-ticket-create"] },
+  "advanced": { "welcomeMessage": "你好！我是智能客服，有什么可以帮助你的吗？", "maxTurns": 20, "timeout": 30 }
+}</pre>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-modal-close>关闭</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-layer" id="publish-modal" hidden>
+  <div class="modal-backdrop"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="publish-title">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="publish-title">发布新版本</div>
+        <div class="modal-sub">当前配置将保存为版本快照 v1.3</div>
+      </div>
+      <button type="button" class="icon-btn" data-modal-close aria-label="关闭"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label for="ver-changelog">变更说明 <span class="req">*</span></label>
+        <textarea class="textarea" id="ver-changelog" placeholder="例如：补充会员权益相关回答"></textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-secondary" data-modal-close>取消</button>
+      <button type="button" class="btn btn-primary" data-modal-close data-toast="已发布版本 v1.3（原型演示）">确认发布</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/shell.js"></script>
+<script src="../assets/js/app.js"></script>
+</body>
+</html>
