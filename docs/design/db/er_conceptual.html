@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>辰光 Agent 平台 · 概念数据模型</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #f5f5f5; width: 100%; height: 100%; }
+  body { display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  svg { display: block; width: 100vw; height: 100vh; }
+</style>
+</head>
+<body>
+<svg viewBox="0 0 2400 1500" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er-conceptual-title er-conceptual-desc">
+  <title id="er-conceptual-title">辰光 Agent 平台 · 概念数据模型 (ER Diagram)</title>
+  <desc id="er-conceptual-desc">Conceptual entity-relationship diagram of the Chenguang Agent Platform: RBAC, model, prompt, knowledge base, tools and agent aggregates.</desc>
+  <rect width="100%" height="100%" fill="#f5f5f5"/>
+  <text x="1200.0" y="58" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="500" letter-spacing="2.4" fill="#4f5d75">CONCEPTUAL ER · 辰光 AGENT 平台 · 概念数据模型</text>
+  <text x="1200.0" y="104" text-anchor="middle" font-family="'Instrument Serif', 'Noto Serif SC', 'Songti SC', 'SimSun', Georgia, serif" font-size="34" font-weight="400" fill="#2d3142">辰光 Agent 平台 · 概念数据模型</text>
+  <line x1="1130.0" y1="122" x2="1270.0" y2="122" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="120" y="140" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" letter-spacing="0.8" fill="#5a6580">图例： # 主键 · → 外键 · M:N / 1:N 基数 · 虚线为配置逻辑引用（无数据库外键）</text>
+  <rect x="120" y="170" width="320" height="184" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 126,170 H 434 Q 440,170 440,176 V 210 H 120 V 176 Q 120,170 126,170 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="120" y1="210" x2="440" y2="210" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="134" y="185" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="134" y="203" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">User</text>
+  <text x="134" y="226" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="426" y="226" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="134" y="248" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">username</text>
+  <text x="426" y="248" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="134" y="270" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">email</text>
+  <text x="426" y="270" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(100)</text>
+  <text x="134" y="292" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">is_active</text>
+  <text x="426" y="292" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">boolean</text>
+  <text x="134" y="314" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">is_superuser</text>
+  <text x="426" y="314" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">boolean</text>
+  <text x="134" y="336" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">last_login</text>
+  <text x="426" y="336" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">datetime</text>
+  <rect x="120" y="500" width="320" height="140" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 126,500 H 434 Q 440,500 440,506 V 540 H 120 V 506 Q 120,500 126,500 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="120" y1="540" x2="440" y2="540" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="134" y="515" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="134" y="533" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">Role</text>
+  <text x="134" y="556" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="426" y="556" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="134" y="578" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">code</text>
+  <text x="426" y="578" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(100)</text>
+  <text x="134" y="600" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">name</text>
+  <text x="426" y="600" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(100)</text>
+  <text x="134" y="622" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">description</text>
+  <text x="426" y="622" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(200)</text>
+  <rect x="120" y="800" width="320" height="140" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 126,800 H 434 Q 440,800 440,806 V 840 H 120 V 806 Q 120,800 126,800 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="120" y1="840" x2="440" y2="840" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="134" y="815" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="134" y="833" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">Permission</text>
+  <text x="134" y="856" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="426" y="856" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="134" y="878" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">code</text>
+  <text x="426" y="878" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(100)</text>
+  <text x="134" y="900" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">name</text>
+  <text x="426" y="900" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(100)</text>
+  <text x="134" y="922" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">description</text>
+  <text x="426" y="922" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(200)</text>
+  <rect x="600" y="170" width="340" height="206" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 606,170 H 934 Q 940,170 940,176 V 210 H 600 V 176 Q 600,170 606,170 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="600" y1="210" x2="940" y2="210" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="614" y="185" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="614" y="203" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">LLMModel</text>
+  <text x="614" y="226" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="926" y="226" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="614" y="248" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">name</text>
+  <text x="926" y="248" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(100)</text>
+  <text x="614" y="270" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">model_id</text>
+  <text x="926" y="270" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(100)</text>
+  <text x="614" y="292" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">→ provider_id</text>
+  <text x="926" y="292" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="614" y="314" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">capabilities</text>
+  <text x="926" y="314" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(500)</text>
+  <text x="614" y="336" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">context_length</text>
+  <text x="926" y="336" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">int</text>
+  <text x="614" y="358" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">input/output_price</text>
+  <text x="926" y="358" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">decimal(10,6)</text>
+  <rect x="1020" y="170" width="300" height="162" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 1026,170 H 1314 Q 1320,170 1320,176 V 210 H 1020 V 176 Q 1020,170 1026,170 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="1020" y1="210" x2="1320" y2="210" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="1034" y="185" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="1034" y="203" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">ModelProvider</text>
+  <text x="1034" y="226" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="1306" y="226" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1034" y="248" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">name</text>
+  <text x="1306" y="248" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(100)</text>
+  <text x="1034" y="270" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">type</text>
+  <text x="1306" y="270" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1034" y="292" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">status</text>
+  <text x="1306" y="292" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1034" y="314" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">endpoint</text>
+  <text x="1306" y="314" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(500)</text>
+  <rect x="600" y="570" width="340" height="184" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 606,570 H 934 Q 940,570 940,576 V 610 H 600 V 576 Q 600,570 606,570 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="600" y1="610" x2="940" y2="610" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="614" y="585" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="614" y="603" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">KnowledgeBase</text>
+  <text x="614" y="626" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="926" y="626" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="614" y="648" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">name</text>
+  <text x="926" y="648" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(200)</text>
+  <text x="614" y="670" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">status</text>
+  <text x="926" y="670" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="614" y="692" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">embedding_model</text>
+  <text x="926" y="692" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(100)</text>
+  <text x="614" y="714" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">chunk/retrieval</text>
+  <text x="926" y="714" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(20) · int · float</text>
+  <text x="614" y="736" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">created_by</text>
+  <text x="926" y="736" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(100)</text>
+  <rect x="1020" y="530" width="320" height="184" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 1026,530 H 1334 Q 1340,530 1340,536 V 570 H 1020 V 536 Q 1020,530 1026,530 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="1020" y1="570" x2="1340" y2="570" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="1034" y="545" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="1034" y="563" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">Document</text>
+  <text x="1034" y="586" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="1326" y="586" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1034" y="608" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">→ knowledge_base_id</text>
+  <text x="1326" y="608" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1034" y="630" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">file_name</text>
+  <text x="1326" y="630" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(500)</text>
+  <text x="1034" y="652" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">file_type</text>
+  <text x="1326" y="652" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1034" y="674" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">status</text>
+  <text x="1326" y="674" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1034" y="696" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">segment_count</text>
+  <text x="1326" y="696" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">int</text>
+  <rect x="1020" y="850" width="320" height="184" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 1026,850 H 1334 Q 1340,850 1340,856 V 890 H 1020 V 856 Q 1020,850 1026,850 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="1020" y1="890" x2="1340" y2="890" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="1034" y="865" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="1034" y="883" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">Segment</text>
+  <text x="1034" y="906" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="1326" y="906" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1034" y="928" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">→ knowledge_base_id</text>
+  <text x="1326" y="928" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1034" y="950" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">→ document_id</text>
+  <text x="1326" y="950" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1034" y="972" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">position</text>
+  <text x="1326" y="972" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">int</text>
+  <text x="1034" y="994" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">content</text>
+  <text x="1326" y="994" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">text</text>
+  <text x="1034" y="1016" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">hit_count</text>
+  <text x="1326" y="1016" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">int</text>
+  <rect x="1520" y="170" width="340" height="184" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 1526,170 H 1854 Q 1860,170 1860,176 V 210 H 1520 V 176 Q 1520,170 1526,170 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="1520" y1="210" x2="1860" y2="210" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="1534" y="185" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="1534" y="203" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">Prompt</text>
+  <text x="1534" y="226" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="1846" y="226" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1534" y="248" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">name</text>
+  <text x="1846" y="248" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(200)</text>
+  <text x="1534" y="270" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">category</text>
+  <text x="1846" y="270" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1534" y="292" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">content</text>
+  <text x="1846" y="292" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">text</text>
+  <text x="1534" y="314" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">version</text>
+  <text x="1846" y="314" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1534" y="336" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">status</text>
+  <text x="1846" y="336" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <rect x="1980" y="170" width="300" height="162" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 1986,170 H 2274 Q 2280,170 2280,176 V 210 H 1980 V 176 Q 1980,170 1986,170 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="1980" y1="210" x2="2280" y2="210" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="1994" y="185" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="1994" y="203" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">PromptVersion</text>
+  <text x="1994" y="226" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="2266" y="226" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1994" y="248" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">→ prompt_id</text>
+  <text x="2266" y="248" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1994" y="270" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">version</text>
+  <text x="2266" y="270" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1994" y="292" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">content</text>
+  <text x="2266" y="292" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">text</text>
+  <text x="1994" y="314" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">is_current</text>
+  <text x="2266" y="314" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">boolean</text>
+  <rect x="1520" y="590" width="340" height="228" rx="6" fill="rgba(191,69,32,0.04)" stroke="#bf4520" stroke-width="1.2"/>
+  <path d="M 1526,590 H 1854 Q 1860,590 1860,596 V 630 H 1520 V 596 Q 1520,590 1526,590 Z" fill="rgba(191,69,32,0.10)"/>
+  <line x1="1520" y1="630" x2="1860" y2="630" stroke="rgba(191,69,32,0.40)" stroke-width="1"/>
+  <text x="1534" y="605" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#bf4520">ENTITY · AGGREGATE ROOT</text>
+  <text x="1534" y="623" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">Agent</text>
+  <text x="1534" y="646" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="1846" y="646" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1534" y="668" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">name</text>
+  <text x="1846" y="668" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(200)</text>
+  <text x="1534" y="690" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">type</text>
+  <text x="1846" y="690" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1534" y="712" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">status</text>
+  <text x="1846" y="712" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1534" y="734" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">→ model_id</text>
+  <text x="1846" y="734" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1534" y="756" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">config</text>
+  <text x="1846" y="756" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">json</text>
+  <text x="1534" y="778" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">version</text>
+  <text x="1846" y="778" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1534" y="800" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">success_rate</text>
+  <text x="1846" y="800" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">decimal(5,2)</text>
+  <rect x="1980" y="650" width="300" height="162" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 1986,650 H 2274 Q 2280,650 2280,656 V 690 H 1980 V 656 Q 1980,650 1986,650 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="1980" y1="690" x2="2280" y2="690" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="1994" y="665" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="1994" y="683" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">AgentVersion</text>
+  <text x="1994" y="706" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="2266" y="706" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1994" y="728" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">→ agent_id</text>
+  <text x="2266" y="728" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1994" y="750" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">version</text>
+  <text x="2266" y="750" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1994" y="772" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">config</text>
+  <text x="2266" y="772" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">json</text>
+  <text x="1994" y="794" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">is_current</text>
+  <text x="2266" y="794" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">boolean</text>
+  <rect x="1980" y="1010" width="300" height="184" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1.2"/>
+  <path d="M 1986,1010 H 2274 Q 2280,1010 2280,1016 V 1050 H 1980 V 1016 Q 1980,1010 1986,1010 Z" fill="rgba(45,49,66,0.04)"/>
+  <line x1="1980" y1="1050" x2="2280" y2="1050" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+  <text x="1994" y="1025" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="8" font-weight="500" letter-spacing="1.4" fill="#4f5d75">ENTITY</text>
+  <text x="1994" y="1043" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142">Tool</text>
+  <text x="1994" y="1066" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve"># id</text>
+  <text x="2266" y="1066" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">bigint</text>
+  <text x="1994" y="1088" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">name</text>
+  <text x="2266" y="1088" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(200)</text>
+  <text x="1994" y="1110" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">type</text>
+  <text x="2266" y="1110" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1994" y="1132" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">status</text>
+  <text x="2266" y="1132" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">varchar(50)</text>
+  <text x="1994" y="1154" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">config</text>
+  <text x="2266" y="1154" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">json</text>
+  <text x="1994" y="1176" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="11.5" fill="#2d3142" xml:space="preserve">function_definition</text>
+  <text x="2266" y="1176" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10.5" fill="#5a6580">json</text>
+  <path d="M 280.0,354 L 280.0,500" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 280.0,640 L 280.0,800" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 940,230 L 1020,230" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 940,340 L 972,340 Q 980,340 980,348 L 980,792 Q 980,800 988,800 L 1520,800" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 1690.0,354 L 1690.0,590" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="6,5" stroke-linecap="round"/>
+  <path d="M 1520,770 L 1488,770 Q 1480,770 1480,778 L 1480,1112 Q 1480,1120 1472,1120 L 778,1120 Q 770,1120 770,1112 L 770,754" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="6,5" stroke-linecap="round"/>
+  <path d="M 1860,790 L 1892,790 Q 1900,790 1900,798 L 1900,1062 Q 1900,1070 1908,1070 L 1980,1070" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="6,5" stroke-linecap="round"/>
+  <path d="M 1860,240 L 1980,240" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 1860,710 L 1980,710" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 940,640 L 1020,640" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-linecap="round"/>
+  <path d="M 1180,714 L 1180,850" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-linecap="round"/>
+  <rect x="271.0" y="360.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="280.0" y="371.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">M</text>
+  <rect x="271.0" y="478.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="280.0" y="489.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">N</text>
+  <rect x="259.0" y="418.0" width="42.0" height="18" rx="2" fill="#f5f5f5"/>
+  <text x="280.0" y="431.2" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" font-weight="500" fill="#4f5d75">拥有</text>
+  <rect x="271.0" y="646.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="280.0" y="657.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">M</text>
+  <rect x="271.0" y="778.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="280.0" y="789.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">N</text>
+  <rect x="259.0" y="711.0" width="42.0" height="18" rx="2" fill="#f5f5f5"/>
+  <text x="280.0" y="724.2" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" font-weight="500" fill="#4f5d75">授予</text>
+  <rect x="945.0" y="208.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="954" y="219.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">N</text>
+  <rect x="997.0" y="208.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1006" y="219.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">1</text>
+  <rect x="959.0" y="221.0" width="42.0" height="18" rx="2" fill="#f5f5f5"/>
+  <text x="980.0" y="234.2" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" font-weight="500" fill="#4f5d75">属于</text>
+  <rect x="938.8" y="318.5" width="34.4" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="956" y="329.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">0..1</text>
+  <rect x="1495.0" y="778.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1504" y="789.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">N</text>
+  <rect x="1217.0" y="791.0" width="66.0" height="18" rx="2" fill="#f5f5f5"/>
+  <text x="1250.0" y="804.2" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" font-weight="500" fill="#4f5d75">绑定模型</text>
+  <rect x="1672.8" y="362.5" width="34.4" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1690.0" y="373.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">0..1</text>
+  <rect x="1681.0" y="566.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1690.0" y="577.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">N</text>
+  <rect x="1657.0" y="463.0" width="66.0" height="18" rx="2" fill="#f5f5f5"/>
+  <text x="1690.0" y="476.2" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" font-weight="500" fill="#4f5d75">逻辑引用</text>
+  <rect x="1495.0" y="748.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1504" y="759.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">M</text>
+  <rect x="761.0" y="762.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="770" y="773.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">N</text>
+  <rect x="1067.0" y="1111.0" width="66.0" height="18" rx="2" fill="#f5f5f5"/>
+  <text x="1100.0" y="1124.2" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" font-weight="500" fill="#4f5d75">逻辑引用</text>
+  <rect x="1867.0" y="768.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1876" y="779.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">M</text>
+  <rect x="1955.0" y="1048.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1964" y="1059.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">N</text>
+  <rect x="1867.0" y="951.0" width="66.0" height="18" rx="2" fill="#f5f5f5"/>
+  <text x="1900.0" y="964.2" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" font-weight="500" fill="#4f5d75">逻辑引用</text>
+  <rect x="1865.0" y="218.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1874" y="229.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">1</text>
+  <rect x="1957.0" y="218.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1966" y="229.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">N</text>
+  <rect x="1899.0" y="231.0" width="42.0" height="18" rx="2" fill="#f5f5f5"/>
+  <text x="1920.0" y="244.2" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" font-weight="500" fill="#4f5d75">版本</text>
+  <rect x="1865.0" y="688.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1874" y="699.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">1</text>
+  <rect x="1957.0" y="688.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1966" y="699.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">N</text>
+  <rect x="1899.0" y="701.0" width="42.0" height="18" rx="2" fill="#f5f5f5"/>
+  <text x="1920.0" y="714.2" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" font-weight="500" fill="#4f5d75">版本</text>
+  <rect x="945.0" y="618.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="954" y="629.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">1</text>
+  <rect x="997.0" y="618.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1006" y="629.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">N</text>
+  <rect x="959.0" y="631.0" width="42.0" height="18" rx="2" fill="#f5f5f5"/>
+  <text x="980.0" y="644.2" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" font-weight="500" fill="#4f5d75">包含</text>
+  <rect x="1171.0" y="720.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1180" y="731.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">1</text>
+  <rect x="1171.0" y="828.5" width="18" height="15" rx="2" fill="#f5f5f5" stroke="rgba(45,49,66,0.12)" stroke-width="0.8"/>
+  <text x="1180" y="839.4" text-anchor="middle" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="10" font-weight="600" fill="#4f5d75">N</text>
+  <rect x="1159.0" y="773.0" width="42.0" height="18" rx="2" fill="#f5f5f5"/>
+  <text x="1180.0" y="786.2" text-anchor="middle" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" font-weight="500" fill="#4f5d75">切分</text>
+  <line x1="120" y1="1380" x2="2280" y2="1380" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+  <text x="120" y="1414" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="9" letter-spacing="1.8" fill="#4f5d75">LEGEND</text>
+  <rect x="260" y="1402" width="20" height="14" rx="2" fill="rgba(191,69,32,0.04)" stroke="#bf4520" stroke-width="1"/>
+  <text x="290" y="1413" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" fill="#4f5d75">核心聚合根（Agent）</text>
+  <rect x="484.0" y="1402" width="20" height="14" rx="2" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <text x="514.0" y="1413" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" fill="#4f5d75">实体 / 聚合</text>
+  <line x1="657.6" y1="1409" x2="679.6" y2="1409" stroke="#4f5d75" stroke-width="1.2"/>
+  <text x="687.6" y="1413" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" fill="#4f5d75">1:N / M:N 关系</text>
+  <line x1="857.6" y1="1409" x2="879.6" y2="1409" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="887.6" y="1413" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" fill="#4f5d75">逻辑引用（JSON 配置，无外键）</text>
+  <text x="1141.6" y="1413" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="12" font-weight="600" fill="#2d3142"># →</text>
+  <text x="1171.6" y="1413" font-family="'Geist', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif" font-size="12" fill="#4f5d75"># 主键   → 外键</text>
+  <text x="2280" y="1414" text-anchor="end" font-family="'Geist Mono', 'Cascadia Mono', 'Consolas', ui-monospace, monospace" font-size="9" letter-spacing="0.8" fill="#5a6580">chenguang · conceptual data model · v1.0</text>
+</svg>
+</body>
+</html>
